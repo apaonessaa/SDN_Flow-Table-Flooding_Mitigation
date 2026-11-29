@@ -32,7 +32,7 @@ delle righe di validation e test. Aggiungi in utils.py (senza rompere le chiamat
         return (X_train, X_val, X_test, y_train, y_val, y_test, profiles_train,
                 scenarios_train, scenarios_val, scenarios_test)
 
-Uso (dalla cartella ftf_detector):
+Uso:
 
     python sweep_ftf_threshold.py --subdir 2_100 --expected-acc 0.87
 """
@@ -304,7 +304,7 @@ def main():
     cols = ["point", "tau", "val_accuracy", "test_accuracy", "test_precision", "test_recall",
             "test_fpr", "test_fnr", "test_f1"]
     print("\nPunti di funzionamento (tau scelto su validation, metriche su test):")
-    print(table[[c for c in cols if c in table.columns]].to_string(index=False, float_format="%.3f"))
+    print(table[[c for c in cols if c in table.columns]].to_string(index=False, float_format="%.4f"))
 
     with open(os.path.join(out_dir, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)

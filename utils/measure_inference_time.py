@@ -4,7 +4,7 @@ FeatBERT, TempBERT), per FTF e per MFR, con LO STESSO metodo.
 
 Cosa viene cronometrato (stessa definizione per tutti):
   - input: righe/finestre REALI del test set, già pre-elaborate (scaler, finestre) fuori dal cronometro;
-  - alberi e boosting: model.predict(X) su un batch di n righe;
+  - alberi e boosting: model.predict(X) su un array float32 già pronto;
   - FeatBERT / TempBERT: forward pass del modello + argmax su un batch di n righe/finestre;
   - batch di dimensioni diverse (n = 1, 8, ..., 1024), `WARMUP` esecuzioni scartate e `REPS` cronometrate.
 Non sono inclusi: lettura dei dati, QuantileTransformer, costruzione delle finestre, estrazione delle feature,
@@ -24,6 +24,7 @@ import os
 import platform
 import sys
 import time
+import warnings
 
 import joblib
 import numpy as np
@@ -47,7 +48,7 @@ from training.feat_bert import FeatBert
 TASKS = [("ftf", "2_100"), ("mfr", "2")]  # (task, sottocartella del modello/dataset)
 MODELS = ["Decision Tree", "Random Forest", "XGBoost", "CatBoost", "FeatBERT", "TempBERT"]
 BATCH_SIZES = [1, 8, 32, 128, 512, 1024]
-REPS = 30        # esecuzioni cronometrate per ogni batch
+REPS = 100       # esecuzioni cronometrate per ogni batch
 WARMUP = 5       # esecuzioni iniziali scartate (allocazioni, cache fredde)
 THREADS = 1      # stessi thread per tutti i modelli (None = default della libreria); riportato nel CSV
 SEED = 0         # seed del campionamento delle righe del batch (non influenza il tempo del modello)
@@ -74,6 +75,8 @@ MODEL_FILES = {
         "TempBERT": os.path.join("temp_bert", "model.pt"),
     },
 }
+
+warnings.filterwarnings("ignore", message=".*does not have valid feature names.*")
 
 def models_dir(task, sub):
     return os.path.join(root, "models", f"{task}_detector", sub)
@@ -177,12 +180,11 @@ def load_pool(task, sub):
 def measure_model(task, sub, model_name, X_pool, groups, y_pool, batch_sizes, threads):
     path = resolve_file(task, sub, model_name)
     rng = np.random.default_rng(SEED)
-    n_params, runners = np.nan, {}
+    runners = {}
     acc = np.nan
 
     if model_name in ("FeatBERT", "TempBERT"):
         model, scaler, params, features = load_nn(model_name, path)
-        n_params = int(sum(p.numel() for p in model.parameters()))
         if model_name == "TempBERT":
             seq, valid = make_windows(X_pool, groups, features, scaler, params["window"])
             pool_n = len(seq)
@@ -211,16 +213,16 @@ def measure_model(task, sub, model_name, X_pool, groups, y_pool, batch_sizes, th
     else:
         model = load_tabular(path)
         acc = float((np.asarray(model.predict(X_pool)).ravel() == y_pool.values).mean())
-        print(f"[{model_name}] best_iteration: {getattr(model, 'best_iteration', 'n/d')}")
         is_cat = "CatBoost" in type(model).__name__
         if threads and not is_cat and hasattr(model, "set_params"):
             try:
                 model.set_params(n_jobs=threads)
             except Exception:
                 pass
+        X_np = np.ascontiguousarray(X_pool.values, dtype=np.float32)
         for n in batch_sizes:
-            idx = rng.choice(len(X_pool), n, replace=len(X_pool) < n)
-            X = X_pool.iloc[idx]
+            idx = rng.choice(len(X_np), n, replace=len(X_np) < n)
+            X = X_np[idx]
             if is_cat:
                 runners[n] = lambda X=X: model.predict(X, thread_count=threads or -1)
             else:
@@ -236,7 +238,7 @@ def measure_model(task, sub, model_name, X_pool, groups, y_pool, batch_sizes, th
             "per_sample_ms": float(ts.mean() / n),
             "reps": REPS, "warmup": WARMUP, "threads": threads if threads else -1,
             "device": DEVICE, "cpu": platform.processor() or platform.machine(),
-            "n_params": n_params, "model_file_kb": round(os.path.getsize(path) / 1024, 1),
+            "model_file_kb": round(os.path.getsize(path) / 1024, 1),
             "test_accuracy_check": acc,
         })
     return rows
@@ -253,9 +255,11 @@ def build_summary(df):
         big = d.iloc[-1]
         out.append({
             "task": task, "subdir": sub, "model": model,
-            f"t_batch{int(one.batch)}_mean_ms": one.mean_ms, f"t_batch{int(one.batch)}_p95_ms": one.p95_ms,
+            f"t_batch{int(one.batch)}_mean_ms": one.mean_ms,
+            f"t_batch{int(one.batch)}_p95_ms": one.p95_ms,
+            f"t_batch{int(big.batch)}_mean_ms": big.mean_ms,
             f"per_sample_ms_batch{int(big.batch)}": big.per_sample_ms,
-            "n_params": one.n_params, "model_file_kb": one.model_file_kb,
+            "model_file_kb": one.model_file_kb,
             "threads": one.threads, "device": one.device,
         })
     return pd.DataFrame(out)
@@ -315,7 +319,7 @@ def main():
     summary = build_summary(new)
     summary.to_csv(SUMMARY_CSV, index=False)
     print("\nRiepilogo:")
-    print(summary.to_string(index=False, float_format="%.3f"))
+    print(summary.to_string(index=False, float_format="%.4f"))
     print(f"\nSalvato in:\n  {INFERENCE_CSV}\n  {SUMMARY_CSV}")
 
 

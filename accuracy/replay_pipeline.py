@@ -109,7 +109,15 @@ def main():
     ftf_att = probs[(probs.label == 1) & probs.scenario_id.isin(common)][["scenario_id", "round", "p_attack"]]
     ftf_norm = probs[(probs.label == 0) & probs.scenario_id.isin(common)]
     assert not ftf_att.duplicated(["scenario_id", "round"]).any(), "round duplicati nella serie d'attacco di FTF"
-
+    # Run normali (proxy): regole benigne delle run d'attacco, appaiate per (scenario_id, round)
+    # alle decisioni di FTF sulla serie normale dello stesso scenario.
+    ben = rules[rules.scenario_id.isin(common) & (rules.y == 0)][["scenario_id", "round", "p_mfr"]]
+    nb = ben.merge(
+        ftf_norm[["scenario_id", "round", "p_attack"]]
+        .drop_duplicates(["scenario_id", "round"])
+        .rename(columns={"p_attack": "p_attack_norm"}),
+        on=["scenario_id", "round"], how="inner")
+    print(f"Run normali (proxy): {len(nb)}/{len(ben)} regole benigne appaiate")
     rules = rules[rules.scenario_id.isin(common)].merge(ftf_att, on=["scenario_id", "round"], how="left")
     cov = float(rules.p_attack.notna().mean())
     print(f"Copertura del join per (scenario_id, round): {cov:.1%} delle regole")
@@ -138,7 +146,11 @@ def main():
         ftf_pos = rules.p_attack.values >= tau
         pipe = ftf_pos & (rules.p_mfr.values >= args.tau_mfr)
         c = confusion(rules.y.values, pipe)
-
+        if len(nb):
+            hit_norm = (nb.p_attack_norm.values >= tau) & (nb.p_mfr.values >= args.tau_mfr)
+            normal_proxy_fpr = float(hit_norm.mean())
+        else:
+            normal_proxy_fpr = np.nan
         r = rounds.copy()
         r["ftf_pos"] = r.p_attack >= tau
         r["t_ms"] = ftf_ms + r.ftf_pos * np.interp(r.n_rules, xs, ys)
@@ -156,6 +168,7 @@ def main():
             "ftf_test_accuracy": float(op.loc[name, "test_accuracy"]) if name in op.index else np.nan,
             "ftf_round_recall": float(with_mal.ftf_pos.mean()),
             "ftf_normal_alarm_rate": float((ftf_norm.p_attack >= tau).mean()),
+            "normal_proxy_fpr": normal_proxy_fpr,
             **{f"pipe_{k}": v for k, v in c.items()},
             "detection_delay_rounds_mean": float(np.nanmean(delays)) if np.isfinite(delays).any() else np.nan,
             "scenarios_never_detected": int(np.isnan(delays).sum()),
@@ -168,7 +181,7 @@ def main():
     res.to_csv(os.path.join(out_dir, "replay_pipeline.csv"), index=False)
 
     show = ["point", "tau_ftf", "ftf_test_accuracy", "ftf_round_recall", "ftf_normal_alarm_rate",
-            "pipe_precision", "pipe_recall", "pipe_fpr", "pipe_fnr", "pipe_f1",
+            "pipe_precision", "pipe_recall", "pipe_fpr", "normal_proxy_fpr", "pipe_fnr", "pipe_f1",
             "detection_delay_rounds_mean", "ftf_positive_rounds_pct", "t_round_mean_ms"]
     print("\nPipeline FTF+MFR (livello di regola, scenari di test in comune):")
     print(res[show].to_string(index=False, float_format="%.3f"))
