@@ -51,17 +51,20 @@ REPORT_COLUMNS = [
     "timestamp", "dpid", "round", "detection_run", "skipped",
     "flow_table_occupancy", "ftf_detected",
     "ftf_run", "ftf_pred", "mfr_run",
-    "n_malicious_rules", "n_malicious_real", "n_legit_rules", "n_fr_windows",
+    "n_malicious_rules", "n_malicious_real", "n_legit_rules", "n_legit_malicious", "n_fr_windows",
     "n_rules_wildcard",
     "n_eviction_msgs_wildcard", "n_eviction_msgs_strict", "n_eviction_msgs_total",
     "round_wall_s",
-    "prep_wall_s", "prep_cpu_s",
-    "infer_wall_s", "infer_cpu_s",
+    "prep_ftf_wall_s", "prep_ftf_cpu_s",
+    "prep_mfr_wall_s", "prep_mfr_cpu_s",
+    "infer_ftf_wall_s", "infer_ftf_cpu_s",
+    "infer_mfr_wall_s", "infer_mfr_cpu_s",
     "mitig_wall_s", "mitig_cpu_s",
     "n_blocked_pktin", "n_blocked_pairs",
     "n_pktin_total", "n_pktin_real", "n_blocked_pktin_real",
     "n_real_pairs_seen", "n_real_pairs_blocked_cum", "n_blocked_pairs_real",
-    "n_pktin_atk", "n_blocked_pktin_atk"
+    "n_pktin_atk", "n_blocked_pktin_atk",
+    "n_collateral_real_wildcard"
 ]
 
 _MAC_RE = re.compile(r'^(?:[0-9a-f]{2}:){5}[0-9a-f]{2}$')
@@ -381,9 +384,11 @@ class FTFMController(app_manager.RyuApp):
         fe = self.feature_ext[dpid]
 
         ftf_win = fr_snap = None
-        with tm.stage("prep"):
+
+        with tm.stage("prep_ftf"):
             self.w_round_per_ft[dpid].append(self._extract_ftf_vector(fe, stats))
 
+        with tm.stage("prep_mfr"):
             mfr_rows = self._scale(self.mfr, [fe.get_flow_feature(s) for s in stats])
             seen, hashes = self._fr_last_seen[dpid], []
             for stat, row in zip(stats, mfr_rows):
@@ -393,20 +398,22 @@ class FTFMController(app_manager.RyuApp):
                 hashes.append(h)
             self._prune_fr_windows(dpid, rnd)
 
-            occupancy = len(stats) / float(self.FLOW_TABLE_SIZE)
-            ready = fe.has_enough_data() and occupancy >= self.FLOW_TABLE_THRESHOLD
-            busy = dpid in self._detecting                      # inferenza/mitigazione precedente in corso
-            ftf_active = self._ftf_until.get(dpid) is not None
+        occupancy = len(stats) / float(self.FLOW_TABLE_SIZE)
+        ready = fe.has_enough_data() and occupancy >= self.FLOW_TABLE_THRESHOLD
+        busy = dpid in self._detecting                      # inferenza/mitigazione precedente in corso
+        ftf_active = self._ftf_until.get(dpid) is not None
 
-            run_ftf = ready and not busy and not ftf_active     # serve la detection FTF
-            run_mit = ftf_active and not busy                   # attacco gia' dichiarato: solo MFR
-            skipped = busy and (ready or ftf_active)
+        run_ftf = ready and not busy and not ftf_active     # serve la detection FTF
+        run_mit = ftf_active and not busy                   # attacco gia' dichiarato: solo MFR
+        skipped = busy and (ready or ftf_active)
 
-            # Snapshot prima di cedere il controllo: servono sia a run_ftf (la mitigazione
-            # parte subito se la FTF risulta positiva) sia a run_mit.
-            if run_ftf:
+        # Snapshot prima di cedere il controllo: servono sia a run_ftf (la mitigazione
+        # parte subito se la FTF risulta positiva) sia a run_mit.
+        if run_ftf:
+            with tm.stage("prep_ftf"):
                 ftf_win = pad_window(self.w_round_per_ft[dpid], self.ftf["window"], self.ftf["n_feat"])
-            if run_ftf or run_mit:
+        if run_ftf or run_mit:
+            with tm.stage("prep_mfr"):
                 fr_snap = [tuple(self.w_round_per_fr[dpid][h]) for h in hashes]
 
         res = None
@@ -437,14 +444,18 @@ class FTFMController(app_manager.RyuApp):
             n_malicious_rules=res.get("n_malicious_rules", 0),
             n_malicious_real=res.get("n_malicious_real", 0),
             n_legit_rules=res.get("n_legit_rules", 0),
+            n_legit_malicious=res.get("n_legit_malicious", 0),
             n_fr_windows=len(self.w_round_per_fr[dpid]),
             n_rules_wildcard=res.get("n_rules_wildcard", 0),
             n_eviction_msgs_wildcard=n_wc, n_eviction_msgs_strict=n_strict,
             n_eviction_msgs_total=n_wc + n_strict,
+            n_collateral_real_wildcard=res.get("n_collateral_real_wildcard", 0),
             round_wall_s=round(time.perf_counter() - t0, 4),
-            prep_wall_s=round(tm.wall["prep"], 4),   prep_cpu_s=round(tm.cpu["prep"], 4),
-            infer_wall_s=round(tm.wall["infer"], 4), infer_cpu_s=round(tm.cpu["infer"], 4),
-            mitig_wall_s=round(tm.wall["mitig"], 4), mitig_cpu_s=round(tm.cpu["mitig"], 4),
+            prep_ftf_wall_s=round(tm.wall["prep_ftf"], 4), prep_ftf_cpu_s=round(tm.cpu["prep_ftf"], 4),
+            prep_mfr_wall_s=round(tm.wall["prep_mfr"], 4), prep_mfr_cpu_s=round(tm.cpu["prep_mfr"], 4),
+            infer_ftf_wall_s=round(tm.wall["infer_ftf"], 4), infer_ftf_cpu_s=round(tm.cpu["infer_ftf"], 4),
+            infer_mfr_wall_s=round(tm.wall["infer_mfr"], 4), infer_mfr_cpu_s=round(tm.cpu["infer_mfr"], 4),
+            mitig_wall_s=round(tm.wall["mitig"], 4),   mitig_cpu_s=round(tm.cpu["mitig"], 4),
             n_blocked_pktin=self.n_blocked[dpid],
             n_blocked_pairs=sum(1 for k, u in self.blocked.items() if k[0] == dpid and u > ts0),
             n_pktin_total=self.n_pktin_total[dpid],
@@ -499,14 +510,11 @@ class FTFMController(app_manager.RyuApp):
     # Detection FTF, poi MFR + eviction durante la lease
     # ----------------------------------------------------------------- #
     def _detect(self, dpid, stats, ftf_win, tm):
-        """Ritorna 0/1, oppure None se lo switch e' sparito (inferenza non eseguita)."""
         if self.datapaths.get(dpid) is None:
             return None
-
-        with tm.stage("infer", cpu=False):
+        with tm.stage("infer_ftf", cpu=False):
             (ftf_pred,), _, c = self._infer(self.ftf["model"], [ftf_win])
-        tm.cpu["infer"] += c
-
+        tm.cpu["infer_ftf"] += c
         if ftf_pred:
             self.logger.info(f"[!] FTF Attack Detected on DPID={dpid:016x}")
         return ftf_pred
@@ -517,6 +525,7 @@ class FTFMController(app_manager.RyuApp):
 
         n_malicious = n_legit = n_rules_wildcard = n_wc_msgs = n_strict = 0
         n_mal_real = 0
+        n_collat = 0
 
         # --- parte 1: finestre per l'MFR
         with tm.stage("mitig"):
@@ -524,9 +533,9 @@ class FTFMController(app_manager.RyuApp):
                        for snap in fr_snap]
 
         # --- inferenza MFR
-        with tm.stage("infer", cpu=False):
+        with tm.stage("infer_mfr", cpu=False):
             mfr_preds, _, c = self._infer(self.mfr["model"], windows)
-        tm.cpu["infer"] += c
+        tm.cpu["infer_mfr"] += c
 
         # --- parte 2: classificazione + invio delle delete
         with tm.stage("mitig"):
@@ -535,18 +544,18 @@ class FTFMController(app_manager.RyuApp):
             n_malicious, n_legit = len(malicious_stats), len(legit_stats)
             n_mal_real = sum(1 for s in malicious_stats
                              if s.match['eth_src'].lower() in self.REAL_MACS)
-            datapath = self.datapaths.get(dpid)   # dopo l'attesa lo switch potrebbe essere sparito
+            n_legit_malicious = sum(1 for s in legit_stats
+                                    if s.match['eth_src'].lower() not in self.REAL_MACS)
+            datapath = self.datapaths.get(dpid)
             if datapath is not None and malicious_stats:
                 self.logger.info(f"[!] {n_malicious} regole malevole su DPID={dpid:016x}")
-                evicted, remaining, n_wc_msgs = self._evict_by_port(datapath, malicious_stats, legit_stats)
+                evicted, remaining, n_wc_msgs, n_collat = self._evict_by_port(datapath, malicious_stats, legit_stats)
                 n_rules_wildcard = len(evicted)
                 for stat in remaining:
                     self.delete_flow(datapath, stat.match, priority=stat.priority, strict=True)
                     n_strict += 1
                 self.logger.info('[EVICTION] dpid=%016x wildcard_msgs=%d covered=%d strict_msgs=%d',
                                  dpid, n_wc_msgs, n_rules_wildcard, n_strict)
-
-                # The Packet-In Blocker collects malicious stats to block
                 self._update_blocker(dpid, malicious_stats)
 
         return {
@@ -554,30 +563,34 @@ class FTFMController(app_manager.RyuApp):
             "n_rules_wildcard": n_rules_wildcard,
             "n_eviction_msgs_wildcard": n_wc_msgs,
             "n_eviction_msgs_strict": n_strict,
-            "n_malicious_real": n_mal_real
+            "n_malicious_real": n_mal_real,
+            "n_legit_malicious": n_legit_malicious,
+            "n_collateral_real_wildcard": n_collat
         }
 
     def _evict_by_port(self, datapath, malicious_stats, legit_stats):
-        """Ritorna (regole coperte da wildcard, regole rimaste per il delete
-        strict, numero di messaggi wildcard inviati)."""
+        """Ritorna (regole coperte da wildcard, regole rimaste per il delete strict,
+        messaggi wildcard, regole legittime con MAC reale cancellate come collaterale)."""
         by_port = defaultdict(list)
         for stat in malicious_stats:
             by_port[stat.match['in_port']].append(stat)
-        legit_by_port = defaultdict(int)
+        legit_by_port, legit_real_by_port = defaultdict(int), defaultdict(int)
         for stat in legit_stats:
             legit_by_port[stat.match['in_port']] += 1
+            if stat.match['eth_src'].lower() in self.REAL_MACS:
+                legit_real_by_port[stat.match['in_port']] += 1
 
-        evicted, remaining, n_wc_msgs = [], [], 0
+        evicted, remaining, n_wc_msgs, n_collat = [], [], 0, 0
         for in_port, group in by_port.items():
             collateral = legit_by_port.get(in_port, 0)
-            # Una sola regola malevola: il delete strict e' gia' ottimo (1 msg, 0 collateral).
             if len(group) < 2 or collateral > self.MAX_COLLATERAL_PORT:
                 remaining.extend(group)
                 continue
             parser = datapath.ofproto_parser
             self.delete_flow(datapath, parser.OFPMatch(in_port=in_port), priority=1, strict=False)
             n_wc_msgs += 1
+            n_collat += legit_real_by_port.get(in_port, 0)
             self.logger.info('[EVICTION-L0] Dpid=%016x discarded in_port=%s covered=%d collateral=%d',
                              datapath.id, in_port, len(group), collateral)
             evicted.extend(group)
-        return evicted, remaining, n_wc_msgs
+        return evicted, remaining, n_wc_msgs, n_collat
