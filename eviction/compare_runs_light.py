@@ -72,17 +72,18 @@ def occupancy_metrics(flows, victim, size, ph, a, out, warns):
         return
 
     t_sat = next((s for s, e, x in iv if x >= a.thr), None)
+
     if t_sat is None:
-        out["occ_above80_frac_post_sat"] = 0.0
-        out["occ_full_frac_post_sat"] = 0.0
+        out["occ_above80_pct_post_sat"] = 0.0
+        out["occ_full_pct_post_sat"] = 0.0
         warns.append("la tabella non ha mai raggiunto la soglia di saturazione nel flood")
     else:
         post = [(max(s, t_sat), e, x) for s, e, x in iv if e > t_sat]
         pdur = sum(e - s for s, e, _ in post)
-        out["occ_above80_frac_post_sat"] = (sum(e - s for s, e, x in post if x >= a.thr) / pdur
-                                             if pdur else NAN)
-        out["occ_full_frac_post_sat"] = (sum(e - s for s, e, x in post if x >= 0.99) / pdur
-                                          if pdur else NAN)
+        out["occ_above80_pct_post_sat"] = (100.0 * sum(e - s for s, e, x in post if x >= a.thr) / pdur
+                                           if pdur else NAN)
+        out["occ_full_pct_post_sat"] = (100.0 * sum(e - s for s, e, x in post if x >= 0.99) / pdur
+                                        if pdur else NAN)
 
     d = flows[(flows["switch"] == victim) & (flows["flows_total"] >= 0)].sort_values("ts")
     val = pd.DataFrame({
@@ -95,7 +96,7 @@ def occupancy_metrics(flows, victim, size, ph, a, out, warns):
     ivn_fl = ar.hold_intervals(val, "nv", f0, f1)
     v_pre = tw_mean(ivv_pre) if ivv_pre else NAN
     v_fl = tw_mean(ivv_fl) if ivv_fl else NAN
-    out["valid_flow_survival_ratio"] = (v_fl / v_pre) if v_pre and v_pre > 0 else NAN
+    out["valid_flow_survival_pct"] = (100.0 * v_fl / v_pre) if v_pre and v_pre > 0 else NAN
     out["invalid_flow_mean_flood"] = tw_mean(ivn_fl) if ivn_fl else NAN
 
 def latency_metrics(lat, ph, a, out, warns):
@@ -133,28 +134,31 @@ def latency_metrics(lat, ph, a, out, warns):
         out[f"ping_extra_loss_pct{suf}"] = (vl - cl) if not (math.isnan(vl) or math.isnan(cl)) else NAN
 
 def resource_metrics(res, acct, ph, out, warns):
-    """CPU e RAM di Ryu nel flood."""
-    f0, f1 = ph["flood"]
+    """CPU e RAM di Ryu nelle fasi flood e benigna."""
     if res is not None:
-        r = res[(res["name"] == "ryu") & (res.ts >= f0) & (res.ts < f1)]["cpu_pct"].dropna()
-        out["ryu_cpu_pct_mean_flood"] = float(r.mean()) if len(r) else NAN
-        rss = _num(res[res["name"] == "ryu"].copy(), ["rss_mb"])
-        out["ryu_ram_max_mb"] = float(rss["rss_mb"].max()) if len(rss) else NAN
+        ryu = _num(res[res["name"] == "ryu"].copy(), ["rss_mb"])
+        for name in ("flood", "benign"):
+            t0, t1 = ph[name]
+            w = ryu[(ryu.ts >= t0) & (ryu.ts < t1)]
+            cpu = w["cpu_pct"].dropna()
+            out[f"ryu_cpu_pct_mean_{name}"] = float(cpu.mean()) if len(cpu) else NAN
+            out[f"ryu_ram_max_mb_{name}"] = float(w["rss_mb"].max()) if len(w) else NAN
     else:
         warns.append("manca resources_<id>.csv")
 
     if acct is not None:
         d = acct[acct["name"] == "ryu"]
-        dur = f1 - f0
-        cpu_s = cum_diff(d, "user_s", f0, f1) + cum_diff(d, "sys_s", f0, f1)
-        out["ryu_cpu_cores_mean_flood"] = cpu_s / dur if dur > 0 else NAN
+        for name in ("flood", "benign"):
+            t0, t1 = ph[name]
+            cpu_s = cum_diff(d, "user_s", t0, t1) + cum_diff(d, "sys_s", t0, t1)
+            out[f"ryu_cpu_cores_mean_{name}"] = cpu_s / (t1 - t0) if t1 > t0 else NAN
     else:
         warns.append("manca cpuacct_<id>.csv")
 
 
 REPORT_COLS = {"timestamp", "dpid", "ftf_detected", "ftf_run", "ftf_pred", "mfr_run",
                "n_malicious_rules", "n_malicious_real", "n_eviction_msgs_total", "n_eviction_msgs_wildcard",
-               "n_eviction_msgs_strict", "n_rules_wildcard"}
+               "n_eviction_msgs_strict", "n_rules_wildcard", "n_collateral_real_wildcard"}
 
 
 def detection_metrics(rep, ph, victim, out, warns):
@@ -172,14 +176,14 @@ def detection_metrics(rep, ph, victim, out, warns):
         t0, t1 = ph[name]
         r = rep[(rep.timestamp >= t0) & (rep.timestamp < t1) & (rep.dpid == vd)]
         runs = float(r.ftf_run.sum())
-        out[f"ftf_pos_rate_{name}"] = float(r.ftf_pred.sum()) / runs if runs else NAN
-        out[f"mfr_active_frac_{name}"] = float((r.mfr_run == 1).mean()) if len(r) else NAN
+        out[f"ftf_pos_pct_{name}"] = 100.0 * float(r.ftf_pred.sum()) / runs if runs else NAN
+        out[f"mfr_active_pct_{name}"] = 100.0 * float((r.mfr_run == 1).mean()) if len(r) else NAN
         if name == "benign":
             out["mfr_flagged_rules_benign"] = float(r.n_malicious_rules.sum())
 
-    fb = out.get("mfr_active_frac_benign", NAN)
-    if not math.isnan(fb) and fb > 0.1:
-        warns.append(f"difesa MFR attiva in fase benigna ({fb:.2f}): possibili falsi positivi FTF")
+    fb = out.get("mfr_active_pct_benign", NAN)
+    if not math.isnan(fb) and fb > 10:
+        warns.append(f"difesa MFR attiva in fase benigna ({fb:.0f}% dei round): possibili falsi positivi FTF")
 
     t0, t1 = ph["flood"]
     r = rep[(rep.timestamp >= t0) & (rep.timestamp < t1) & (rep.dpid == vd)]
@@ -188,8 +192,11 @@ def detection_metrics(rep, ph, victim, out, warns):
     n_strict_msgs = float(r.n_eviction_msgs_strict.sum())
     n_wc_rules = float(r.n_rules_wildcard.sum())
     tot_m = float(r.n_malicious_rules.sum())
-    out["mfr_fp_frac_flood"] = float(r.n_malicious_real.sum()) / tot_m if tot_m > 0 else NAN
-
+    out["mfr_fp_pct_flood"] = (100.0 * float(r.n_malicious_real.sum()) / tot_m) if tot_m > 0 else NAN
+    coll = (float(r["n_collateral_real_wildcard"].sum())
+            if "n_collateral_real_wildcard" in r.columns else NAN)
+    out["collateral_wildcard_flood"] = coll
+    out["legit_removed_flood"] = (float(r.n_malicious_real.sum()) + coll) if not math.isnan(coll) else NAN
     out["eviction_rate_per_s_flood"] = float(r.n_eviction_msgs_total.sum()) / dur
     out["evicted_rules_flood"] = n_wc_rules + n_strict_msgs   # ogni strict toglie 1 regola
     out["evict_msgs_strict_flood"] = n_strict_msgs
@@ -289,30 +296,32 @@ def analyze_one(d, rid, a):
 # Le metriche: (sezione, chiave, etichetta, direzione: +1 piu'=meglio, -1 meno=meglio)
 # Ordine scelto per mettere avanti i punti di forza di FTFM (detection/eviction/blocker,
 # efficacia sulla tabella) e mostrare per ultimo il costo (latenza, CPU, RAM).
-# Le etichette vengono troncate a 52 caratteri in render().
+# Le etichette vengono troncate a 53 caratteri in render().
 # ---------------------------------------------------------------------------
 METRICS = [
     ("PUNTI DI FORZA - detection, eviction e blocker", None, None, None),
-    ("", "mfr_active_frac_flood", "round di flood con MFR attiva [frazione]", +1),
-    ("", "ftf_pos_rate_flood", "FTF: positivi/esecuzioni nel flood", +1),
-    ("", "mfr_active_frac_benign", "round benigni con MFR attiva (falsi pos.)", -1),
-    ("", "ftf_pos_rate_benign", "FTF: positivi/esecuzioni in fase benigna", -1),
+    ("", "mfr_active_pct_flood", "round di flood con MFR attiva [%]", +1),
+    ("", "ftf_pos_pct_flood", "FTF: positivi/esecuzioni nel flood [%]", +1),
+    ("", "mfr_active_pct_benign", "round benigni con MFR attiva (falsi pos.) [%]", -1),
+    ("", "ftf_pos_pct_benign", "FTF: positivi/esecuzioni in fase benigna [%]", -1),
     ("", "mfr_flagged_rules_benign", "regole flaggate da MFR in fase benigna", -1),
-    ("", "mfr_fp_frac_flood", "regole flaggate dall'MFR con MAC reale [frazione]", -1),
+    ("", "mfr_fp_pct_flood", "regole flaggate dall'MFR con MAC reale [%]", -1),
     ("", "eviction_rate_per_s_flood", "evizioni/s nel flood (reattivita' alla saturazione)", +1),
     ("", "evicted_rules_flood", "regole evictate nel flood (totale)", 0),
     ("", "evict_msgs_strict_flood", "messaggi di eviction STRICT nel flood", 0),
     ("", "evict_msgs_wildcard_flood", "messaggi di eviction NON STRICT nel flood", 0),
     ("", "rules_per_wildcard_msg_flood", "regole per messaggio NON STRICT (media)", 0),
+    ("", "collateral_wildcard_flood", "collaterale wildcard: regole legittime cancellate", -1),
+    ("", "legit_removed_flood", "regole legittime rimosse (MFR + wildcard)", -1),
     ("", "blocked_pktin_flood", "Packet-In senza flow-mod (blocker) nel flood", 0),
     ("", "real_pairs_blocked_pct_flood", "% coppie MAC reali bloccate (su quelle viste)", -1),
     ("", "real_pairs_blocked_mean_flood", "coppie MAC reali bloccate in media nello stesso round", -1),
     ("", "benign_blocked_pct_flood", "% Packet-In benigni senza flow-mod (costo)", -1),
     ("", "malicious_blocked_pct_flood", "% Packet-In malevoli bloccati", +1),
     ("EFFICACIA - stato della tabella e traffico legittimo", None, None, None),
-    ("", "occ_above80_frac_post_sat", "frazione di tempo >=80% dopo la 1a saturazione", -1),
-    ("", "occ_full_frac_post_sat", "frazione di tempo con tabella piena (>=99%)", -1),
-    ("", "valid_flow_survival_ratio", "flow valide: rapporto flood/pre (sopravvivenza)", +1),
+    ("", "occ_above80_pct_post_sat", "% di tempo >=80% dopo la 1a saturazione", -1),
+    ("", "occ_full_pct_post_sat", "% di tempo con tabella piena (>=99%)", -1),
+    ("", "valid_flow_survival_pct", "flow valide: sopravvivenza flood/pre [%]", +1),
     ("", "invalid_flow_mean_flood", "flow non valide medie in tabella nel flood", -1),
     ("COSTO - latenza, CPU e RAM", None, None, None),
     ("", "ping_victim_n", "ping via vittima: campioni", 0),
@@ -324,7 +333,7 @@ METRICS = [
     ("", "ping_control_loss_pct", "ping via controllo, perdita [%] (riferimento)", 0),
     ("", "ryu_cpu_pct_mean_flood", "CPU% media di Ryu nel flood", -1),
     ("", "ryu_cpu_cores_mean_flood", "core medi di Ryu nel flood", -1),
-    ("", "ryu_ram_max_mb", "RAM massima di Ryu [MB]", -1),
+    ("", "ryu_ram_max_mb_flood", "RAM massima di Ryu nel flood [MB]", -1),
     ("RIFERIMENTO - fase benigna (warmup, senza attacco)", None, None, None),
     ("", "ping_victim_n_benign", "ping via vittima: campioni (benigno)", 0),
     ("", "ping_victim_p95_ms_benign", "ping via vittima, p95 [ms] (benigno)", -1),
@@ -333,6 +342,9 @@ METRICS = [
     ("", "ping_control_p95_ms_benign", "ping via controllo, p95 [ms] (benigno)", -1),
     ("", "ping_control_p50_ms_benign", "ping via controllo, mediana [ms] (benigno)", -1),
     ("", "ping_control_loss_pct_benign", "ping via controllo, perdita [%] (benigno)", -1),
+    ("", "ryu_cpu_pct_mean_benign", "CPU% media di Ryu (benigno)", -1),
+    ("", "ryu_cpu_cores_mean_benign", "core medi di Ryu (benigno)", -1),
+    ("", "ryu_ram_max_mb_benign", "RAM massima di Ryu (benigno) [MB]", -1),
 ]
 
 
@@ -389,7 +401,7 @@ def render(df, lines, a):
     if min(n_by.get("ftfm", 0), n_by.get("baseline", 0)) < 5:
         out.append("ATTENZIONE: meno di 5 run per controller, i numeri sono indicativi.")
     out.append("")
-    hdr = (f"{'metrica':52s} {'baseline med [IQR]':>24s} {'ftfm med [IQR]':>24s} "
+    hdr = (f"{'metrica':53s} {'baseline med [IQR]':>24s} {'ftfm med [IQR]':>24s} "
            f"{'Δ appaiato med [CI95]':>40s}")
     for kind, x in lines:
         if kind == "H":
@@ -398,7 +410,7 @@ def render(df, lines, a):
         b = f"{f(x['baseline_median'])} [{f(x['baseline_q1'])}-{f(x['baseline_q3'])}]"
         t = f"{f(x['ftfm_median'])} [{f(x['ftfm_q1'])}-{f(x['ftfm_q3'])}]"
         dlt = (f"{f(x['diff_median'])} [{f(x['ci_lo'])}, {f(x['ci_hi'])}] n={x['pairs']}" if x["pairs"] else "-")
-        out.append(f"{x['label'][:52]:52s} {b:>24s} {t:>24s} {dlt:>40s}")
+        out.append(f"{x['label'][:53]:53s} {b:>24s} {t:>24s} {dlt:>40s}")
 
     out += ["", "== AVVISI PER RUN =="]
     for _, r in df.sort_values(["pair", "controller"]).iterrows():
