@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "attack",
+    "controller": "ftfm",
+    "point": "acc~0.80_fn",
+    "tau": 0.9831525659561158,
+    "profile": "aggressive",
+    "rep": 0,
+    "rid": 1796044409,
+    "rc": 1,
+    "dir": "/home/ubuntu/Desktop/SDN_Flow-Table-Flooding_Mitigation/accuracy/logs/ftfm"
+  }
+]
