@@ -83,7 +83,7 @@ def models_dir(task, sub):
 
 
 def dataset_path(task, sub):
-    return os.path.join(root, "feature_collector", "datasets", f"dataset_{task}_{sub}.csv")
+    return os.path.join(root, "training", "datasets", f"dataset_{task}_{sub}.csv")
 
 
 # ----------------------------------------------------------------------------

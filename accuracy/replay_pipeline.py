@@ -64,7 +64,7 @@ def main():
     ap.add_argument("--mfr-dataset", default=None, help="CSV del dataset MFR (default: dataset_mfr_<subdir>.csv)")
     ap.add_argument("--mfr-model-dir", default=os.path.join(root, "models", "mfr_detector"))
     ap.add_argument("--ftf-sweep-dir",
-                    default=os.path.join(root, "models", "ftf_detector", "2_100", "threshold_sweep"))
+                    default=os.path.join(root, "accuracy", "threshold_sweep"))
     ap.add_argument("--tau-mfr", type=float, default=0.5)
     ap.add_argument("--mfr-expected-acc", type=float, default=None)
     ap.add_argument("--out-dir", default=None)
@@ -74,7 +74,7 @@ def main():
     ftf_subdir = args.ftf_subdir
     os.makedirs(out_dir, exist_ok=True)
     dataset = args.mfr_dataset or os.path.join(
-        root, "feature_collector", "datasets", f"dataset_mfr_{mfr_subdir}.csv")
+        root, "training", "datasets", f"dataset_mfr_{mfr_subdir}.csv")
     model_dir = os.path.join(args.mfr_model_dir, mfr_subdir, "temp_bert")
 
     # ---------------- MFR: inferenza sul test ----------------
