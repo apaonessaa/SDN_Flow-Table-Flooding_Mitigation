@@ -39,7 +39,7 @@ import eviction.compare_runs_light as cl
 NAN = float("nan")
 SESSION_PATH = os.path.join(current, "logs", "sweep_session.json")
 OUT_PREFIX = os.path.join(current, "logs", "sweep_analysis")
-REPLAY_CSV = os.path.join(root, "models", "ftf_detector", "2_100", "threshold_sweep", "replay_pipeline.csv")
+REPLAY_CSV = os.path.join(current, "threshold_sweep", "replay_pipeline.csv")
 SKIP = 30.0   # scarto iniziale della fase benigna [s]
 
 # metriche mostrate nella tabella delle run con attacco: (colonna, etichetta)

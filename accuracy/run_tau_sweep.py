@@ -30,13 +30,13 @@ root = os.path.dirname(current)
 # ----------------------------------------------------------------------------
 TEST_ONLINE = os.path.join(current, "acc_test_online.py")
 SESSION_PATH = os.path.join(current, "logs", "sweep_session.json")
-TAU_JSON = os.path.join(root, "models", "ftf_detector", "2_100", "threshold_sweep", "selected_tau.json")
+TAU_JSON = os.path.join(current, "threshold_sweep", "selected_tau.json")
 
 POINTS = None                          # None = tutti i punti di selected_tau.json; oppure lista di nomi
-EXTRA_TAUS = {"tau_0.80": 0.80}        # punti aggiuntivi non presenti in selected_tau.json
-PROFILES = ["aggressive"]
-REPS = 1                               # ripetizioni per (punto, profilo)
-BENIGN_ONLY_REPS = 1                   # run solo-benigne per punto (falsi positivi senza attacco)
+EXTRA_TAUS = {}                        # punti aggiuntivi non presenti in selected_tau.json
+PROFILES = ["stealth", "aggressive"]
+REPS = 3                               # ripetizioni per (punto, profilo)
+BENIGN_ONLY_REPS = 3                   # run solo-benigne per punto (falsi positivi senza attacco)
 
 WARMUP = 60                            # s di solo traffico benigno prima dell'attacco
 TAIL = 30                              # s dopo la fine dell'attacco
