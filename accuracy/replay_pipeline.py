@@ -56,6 +56,13 @@ def confusion(y, pred):
         "accuracy": (tp + tn) / max(len(y), 1),
     }
 
+def pipeline_sweep(rules, taus, tau_mfr):
+    """Metriche della pipeline a livello di regola per ogni tau di FTF."""
+    y = rules.y.values.astype(int)
+    mfr_pos = rules.p_mfr.values >= tau_mfr
+    p_ftf = rules.p_attack.values
+    rows = [{"tau": float(t), **confusion(y, (p_ftf >= t) & mfr_pos)} for t in taus]
+    return pd.DataFrame(rows)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -124,7 +131,10 @@ def main():
     rules = rules.dropna(subset=["p_attack"]).reset_index(drop=True)
     if rules.empty:
         raise SystemExit("Join vuoto: controlla che 'round' abbia lo stesso significato nei due dataset.")
-
+    sw = pd.read_csv(os.path.join(args.ftf_sweep_dir, "sweep_test.csv"))
+    taus = np.unique(np.concatenate([sw.tau.values, [1.01]]))
+    pipeline_sweep(rules, taus, args.tau_mfr).to_csv(
+        os.path.join(out_dir, "replay_sweep.csv"), index=False)
     rounds = (rules.groupby(["scenario_id", "round"])
               .agg(n_rules=("y", "size"), n_mal=("y", "sum"), p_attack=("p_attack", "first"))
               .reset_index())
