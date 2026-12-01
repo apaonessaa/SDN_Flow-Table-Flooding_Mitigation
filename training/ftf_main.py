@@ -9,7 +9,7 @@ from temp_bert import *
 from mitigation.tempbert_arch import TempBert
 from ablation import run_featbert_ablation, run_tempbert_ablation
 
-MODELS_DIR = root + '/models/mfr_detector'
+MODELS_DIR = root + '/models/ftf_detector'
 os.makedirs(MODELS_DIR, exist_ok=True)
 
 SUBDIR = [
@@ -87,6 +87,10 @@ if __name__ == "__main__":
             train_tempBERT(X_train, X_val, X_test, y_train, y_val, y_test,
                     groups_train, groups_val, groups_test, results, best_tempBERT_params, 
                     features=FTF_FEATURES, model_dir=dataset_model_dir)
+            print("\n\n=== Ablation TempBERT ===")
+            run_tempbert_ablation(TempBert, prepare_seq, X_train, X_val, X_test, y_train, y_val, y_test, 
+                    groups_train, groups_val, groups_test, 
+                    best_tempBERT_params, out_dir=PLOTS_DIR, csv_name="tempbert_ablation.csv")
         
         print("\n\n=== Tuning FeatBERT ===")
         try:
@@ -106,13 +110,10 @@ if __name__ == "__main__":
             print("\n\n=== Training FeatBERT ===")
             train_featBERT(X_train, X_val, X_test, y_train, y_val, y_test, results, best_featBERT_params,
                         features=FTF_FEATURES, model_dir=dataset_model_dir)
+            print("\n\n=== Ablation FeatBERT ===")
+            run_featbert_ablation(X_train, X_val, X_test, y_train, y_val, y_test, 
+                    best_featBERT_params, out_dir=PLOTS_DIR, csv_name="featbert_ablation.csv")
         
-        print("\n\n=== Ablation FeatBERT ===")
-        run_featbert_ablation(X_train, X_val, X_test, y_train, y_val, y_test, best_featBERT_params, out_dir=PLOTS_DIR, csv_name="featbert_ablation.csv")
-        print("\n\n=== Ablation TempBERT ===")
-        run_tempbert_ablation(TempBert, prepare_seq, X_train, X_val, X_test, y_train, y_val, y_test, groups_train, groups_val, groups_test, 
-            best_tempBERT_params, out_dir=PLOTS_DIR, csv_name="tempbert_ablation.csv")
-
         print("\n\n=== Tuning Decision Tree ===")
         best_dt_params = tune_decision_tree(X_train, y_train, groups_train, profiles_train, plots_dir=PLOTS_DIR)
         save_best_params_csv(best_dt_params, os.path.join(dataset_model_dir, "best_params_decision_tree.csv"))
