@@ -1,14 +1,14 @@
 {
-  "best_value": 0.7663256822331866,
+  "best_value": 0.7685070607790209,
   "best_params": {
-    "num_attention_heads": 8,
-    "head_dim": 32,
-    "num_hidden_layers": 1,
-    "intermediate_size": 1024,
-    "dropout": 0.12938999080000846,
-    "learning_rate": 0.0009717775305059633,
-    "weight_decay": 8.61257919259488e-06,
-    "batch_size": 1024
+    "num_attention_heads": 4,
+    "head_dim": 8,
+    "num_hidden_layers": 2,
+    "intermediate_size": 64,
+    "dropout": 0.2907295051629232,
+    "learning_rate": 0.00024898345768763566,
+    "weight_decay": 7.165266507937093e-06,
+    "batch_size": 256
   },
-  "n_complete": 9
+  "n_complete": 11
 }
