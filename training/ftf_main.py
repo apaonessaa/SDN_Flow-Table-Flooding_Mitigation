@@ -9,33 +9,31 @@ from temp_bert import *
 from mitigation.tempbert_arch import TempBert
 from ablation import run_featbert_ablation, run_tempbert_ablation
 
-MODELS_DIR = root + '/models/ftf_detector'
+MODELS_DIR = root + '/models/mfr_detector'
 os.makedirs(MODELS_DIR, exist_ok=True)
 
 SUBDIR = [
-    #'2_10', '3_10', 
+    #'2_10', 
+    #'3_10', 
     #'4_10',
-    '2_100', 
+    #'2_100', 
     #'3_100', 
     #'4_100',
-    #'2_1000', 
-    #'3_1000', 
-    #'4_1000',
+    '2_1000', 
+    '3_1000', 
+    '4_1000',
 ]
 
 TRAINING_SETS = [
-    #root + '/feature_collector/datasets/dataset_ftf_1793987224_2_10.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_1793987224_3_10.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_1793987224_4_10.csv',
-    root + '/feature_collector/datasets/dataset_ftf_1793987224_2_100.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_1793987224_3_100.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_1793987224_4_100.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_1793987224_2_1000.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_1793987224_3_1000.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_1793987224_4_1000.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_4_10.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_4_100.csv',
-    #root + '/feature_collector/datasets/dataset_ftf_4_1000.csv',
+    #root + '/training/datasets/dataset_ftf_2_10.csv',
+    #root + '/training/datasets/dataset_ftf_3_10.csv',
+    #root + '/training/datasets/dataset_ftf_4_10.csv',
+    #root + '/training/datasets/dataset_ftf_2_100.csv',
+    #root + '/training/datasets/dataset_ftf_3_100.csv',
+    #root + '/training/datasets/dataset_ftf_4_100.csv',
+    root + '/training/datasets/dataset_ftf_2_1000.csv',
+    root + '/training/datasets/dataset_ftf_3_1000.csv',
+    root + '/training/datasets/dataset_ftf_4_1000.csv',
 ]
 
 def save_best_params_csv(params: dict, path: str, dataset: str = None):
@@ -43,10 +41,10 @@ def save_best_params_csv(params: dict, path: str, dataset: str = None):
     pd.DataFrame([row]).to_csv(path, index=False)
 
 if __name__ == "__main__":
+    rf_param_rows = []
+    dt_param_rows = []
     xgb_param_rows = []
     cb_param_rows = []
-    dt_param_rows = []
-    rf_param_rows = []
     featbert_param_rows = []
     tempbert_param_rows = []
 
@@ -70,32 +68,50 @@ if __name__ == "__main__":
         best_featBERT_params = None
         best_tempBERT_params = None
 
-        """
         print("\n\n=== Tuning TempBERT ===")
-        best_tempBERT_params = tune_tempBERT(
-            X_train, y_train, groups_train, profiles_train, 
-            plots_dir=PLOTS_DIR, trials_csv=os.path.join(dataset_model_dir, "trials_tempbert.csv"))
-        save_best_params_csv(best_tempBERT_params, os.path.join(dataset_model_dir, "best_params_tempbert.csv"))
-        tempbert_param_rows.append({"dataset": subdir, **best_tempBERT_params})
-        print("\n\n=== Training TempBERT ===")
-        train_tempBERT(X_train, X_val, X_test, y_train, y_val, y_test,
-                groups_train, groups_val, groups_test, results, best_tempBERT_params, 
-                features=FTF_FEATURES, model_dir=dataset_model_dir)
+        try:
+            best_tempBERT_params = tune_tempBERT(
+                X_train, y_train, groups_train, profiles_train,
+                plots_dir=PLOTS_DIR,
+                trials_csv=os.path.join(dataset_model_dir, "trials_tempbert.csv"),
+                storage_path=os.path.join(dataset_model_dir, "tempbert_study.db"),
+                best_params_path=os.path.join(dataset_model_dir, "best_params_tempbert_partial.json"))
+        except RuntimeError as e:
+            print(e)
+            best_tempBERT_params = None
+
+        if best_tempBERT_params is not None:
+            save_best_params_csv(best_tempBERT_params, os.path.join(dataset_model_dir, "best_params_tempbert.csv"))
+            tempbert_param_rows.append({"dataset": subdir, **best_tempBERT_params})
+            print("\n\n=== Training TempBERT ===")
+            train_tempBERT(X_train, X_val, X_test, y_train, y_val, y_test,
+                    groups_train, groups_val, groups_test, results, best_tempBERT_params, 
+                    features=FTF_FEATURES, model_dir=dataset_model_dir)
         
         print("\n\n=== Tuning FeatBERT ===")
-        best_featBERT_params = tune_featBERT(X_train, y_train, groups_train, profiles_train, plots_dir=PLOTS_DIR)
-        save_best_params_csv(best_featBERT_params, os.path.join(dataset_model_dir, "best_params_featbert.csv"))
-        featbert_param_rows.append({"dataset": subdir, **best_featBERT_params})
-        print("\n\n=== Training FeatBERT ===")
-        train_featBERT(X_train, X_val, X_test, y_train, y_val, y_test, results, best_featBERT_params, features=FTF_FEATURES, model_dir=dataset_model_dir)
-        """
-        """
+        try:
+            best_featBERT_params = tune_featBERT(
+                X_train, y_train, groups_train, profiles_train,
+                plots_dir=PLOTS_DIR,
+                trials_csv=os.path.join(dataset_model_dir, "trials_featbert.csv"),
+                storage_path=os.path.join(dataset_model_dir, "featbert_study.db"),
+                best_params_path=os.path.join(dataset_model_dir, "best_params_featbert_partial.json"))
+        except RuntimeError as e:
+            print(e)
+            best_featBERT_params = None
+
+        if best_featBERT_params is not None:
+            save_best_params_csv(best_featBERT_params, os.path.join(dataset_model_dir, "best_params_featbert.csv"))
+            featbert_param_rows.append({"dataset": subdir, **best_featBERT_params})
+            print("\n\n=== Training FeatBERT ===")
+            train_featBERT(X_train, X_val, X_test, y_train, y_val, y_test, results, best_featBERT_params,
+                        features=FTF_FEATURES, model_dir=dataset_model_dir)
+        
         print("\n\n=== Ablation FeatBERT ===")
         run_featbert_ablation(X_train, X_val, X_test, y_train, y_val, y_test, best_featBERT_params, out_dir=PLOTS_DIR, csv_name="featbert_ablation.csv")
         print("\n\n=== Ablation TempBERT ===")
         run_tempbert_ablation(TempBert, prepare_seq, X_train, X_val, X_test, y_train, y_val, y_test, groups_train, groups_val, groups_test, 
             best_tempBERT_params, out_dir=PLOTS_DIR, csv_name="tempbert_ablation.csv")
-        """
 
         print("\n\n=== Tuning Decision Tree ===")
         best_dt_params = tune_decision_tree(X_train, y_train, groups_train, profiles_train, plots_dir=PLOTS_DIR)
@@ -140,8 +156,8 @@ if __name__ == "__main__":
                 "random_forest": best_rf_params,
                 "xgboost": best_xgb_params,
                 "catboost": best_cb_params,
-                #"featBERT": best_featBERT_params,
-                #"tempBERT": best_tempBERT_params,
+                "featBERT": best_featBERT_params,
+                "tempBERT": best_tempBERT_params,
             },
             best_params_path,
         )
@@ -154,11 +170,9 @@ if __name__ == "__main__":
         os.path.join(MODELS_DIR, "best_params_xgboost_all_datasets.csv"))
     pd.DataFrame(cb_param_rows).set_index("dataset").to_csv(
         os.path.join(MODELS_DIR, "best_params_catboost_all_datasets.csv"))
-    """
     pd.DataFrame(featbert_param_rows).set_index("dataset").to_csv(
         os.path.join(MODELS_DIR, "best_params_featbert_all_datasets.csv"))
     pd.DataFrame(tempbert_param_rows).set_index("dataset").to_csv(
         os.path.join(MODELS_DIR, "best_params_tempbert_all_datasets.csv"))
-    """
 
     print(f"\n\nCSV aggregati dei best params (tutti i dataset) salvati in: {MODELS_DIR}")

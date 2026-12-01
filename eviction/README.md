@@ -37,4 +37,10 @@ $ sudo ovs-ofctl dump-flows -O OpenFlow14 s1 | wc -l
 $ cat controller_1788434572.log | grep -i anomaly | wc -l
 ```
 
+## Traffic analysis
+
+```bash
+$ python3 utils/analyze_pcaps.py -d "$PROJECT/eviction/pcaps/scenario_016/"
+```
+
 ---

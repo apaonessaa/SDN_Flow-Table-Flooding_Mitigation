@@ -17,9 +17,9 @@ SUBDIR = [
 ]
 
 TRAINING_SETS = [
-    '/tmp/dataset_ftf_2_100_top4.csv',
-    '/tmp/dataset_ftf_2_100_top8.csv',
-    '/tmp/dataset_ftf_2_100_top12.csv'
+    root + '/training/datasets/dataset_ftf_2_100_top4.csv',
+    root + '/training/datasets/dataset_ftf_2_100_top8.csv',
+    root + '/training/datasets/dataset_ftf_2_100_top12.csv',
 ]
 
 def save_best_params_csv(params: dict, path: str, dataset: str = None):
@@ -34,15 +34,18 @@ if __name__ == "__main__":
     featbert_param_rows = []
     tempbert_param_rows = []
 
-    BEST_FEATURES_TEMPBERT = [
-        'src_ip_entropy','src_mac_entropy','durations_entropy',
-        'ft_psi','mean_bytes','cvp','payload_entropy_cv',
-        'payload_entropy_mean','pkts_entropy','cvb',
-        'payload_size_entropy','dst_mac_entropy'
-    ]
-    N_TOP_FEATURES = [4, 8, len(BEST_FEATURES_TEMPBERT)]
+    BEST_FEATURES_TEMPBERT = {
+        4: ['src_ip_entropy','src_mac_entropy','mean_pkts','bytes_entropy'],
+        8: ['src_ip_entropy','src_mac_entropy','payload_entropy_cv',
+        'mean_pkts', 'bytes_entropy', 'mean_bytes', 
+        'durations_entropy', 'dst_ip_entropy'],
+        12: ['src_ip_entropy','src_mac_entropy','payload_entropy_cv',
+        'mean_pkts', 'bytes_entropy', 'mean_bytes', 
+        'durations_entropy', 'pkts_entropy', 'dst_ip_entropy',
+        'ft_psi', 'payload_size_entropy', 'payload_entropy_mean'],
+    }
     
-    for TRAINING_SET, subdir, n_top_features in zip(TRAINING_SETS, SUBDIR, N_TOP_FEATURES):
+    for TRAINING_SET, subdir, subset in zip(TRAINING_SETS, SUBDIR, BEST_FEATURES_TEMPBERT.keys()):
         print(f"\n\n########## Dataset: {subdir} ##########")
 
         dataset_model_dir = os.path.join(MODELS_DIR, subdir)
@@ -51,29 +54,35 @@ if __name__ == "__main__":
         PLOTS_DIR = os.path.join(dataset_model_dir, 'tuning_plots')
         os.makedirs(PLOTS_DIR, exist_ok=True)
 
-        print(BEST_FEATURES_TEMPBERT[:n_top_features])
+        print(BEST_FEATURES_TEMPBERT[subset])
 
         X_train, X_val, X_test, y_train, y_val, y_test, \
             profiles_train, groups_train, groups_val, groups_test = \
-                load_data_ftf(TRAINING_SET, ftf_features=BEST_FEATURES_TEMPBERT[:n_top_features])
+                load_data_ftf(TRAINING_SET, ftf_features=BEST_FEATURES_TEMPBERT[subset])
         
         results = []
 
         best_tempBERT_params = None
 
         print("\n\n=== Tuning TempBERT ===")
-        best_tempBERT_params = tune_tempBERT(
-            X_train, y_train, groups_train, profiles_train, 
-            plots_dir=PLOTS_DIR, trials_csv=os.path.join(dataset_model_dir, "trials_tempbert.csv"))
-
-        save_best_params_csv(best_tempBERT_params, os.path.join(dataset_model_dir, "best_params_tempbert.csv"))
-
-        tempbert_param_rows.append({"dataset": subdir, **best_tempBERT_params})
-        
-        print("\n\n=== Training TempBERT ===")
-        train_tempBERT(X_train, X_val, X_test, y_train, y_val, y_test,
-                groups_train, groups_val, groups_test, results, best_tempBERT_params, 
-                features=BEST_FEATURES_TEMPBERT[:n_top_features], model_dir=dataset_model_dir, label=subdir)
+        try:
+            best_tempBERT_params = tune_tempBERT(
+                X_train, y_train, groups_train, profiles_train,
+                plots_dir=PLOTS_DIR,
+                trials_csv=os.path.join(dataset_model_dir, "trials_tempbert.csv"),
+                storage_path=os.path.join(dataset_model_dir, "tempbert_study.db"),
+                best_params_path=os.path.join(dataset_model_dir, "best_params_tempbert_partial.json"))
+        except RuntimeError as e:
+            print(e)
+            best_tempBERT_params = None
+    
+        if best_tempBERT_params is not None:
+            save_best_params_csv(best_tempBERT_params, os.path.join(dataset_model_dir, "best_params_tempbert.csv"))
+            tempbert_param_rows.append({"dataset": subdir, **best_tempBERT_params})
+            print("\n\n=== Training TempBERT ===")
+            train_tempBERT(X_train, X_val, X_test, y_train, y_val, y_test,
+                    groups_train, groups_val, groups_test, results, best_tempBERT_params, 
+                    features=BEST_FEATURES_TEMPBERT[subset], model_dir=dataset_model_dir, label=subdir)
 
         comparison = pd.DataFrame(results).set_index("model")
         print(f"\n\n=== Confronto finale ({subdir}) ===")
