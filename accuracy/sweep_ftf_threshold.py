@@ -220,14 +220,14 @@ def main():
                          "legacy: soglie per recall/FPR target")
     ap.add_argument("--select-on", choices=["val", "test"], default="val",
                     help="split su cui scegliere tau (val: le metriche su test restano indipendenti)")
-    ap.add_argument("--targets", type=float, nargs="+", default=[0.85, 0.80, 0.75, 0.70, 0.65, 0.60, 0.55],
+    ap.add_argument("--targets", type=float, nargs="+", default=[0.80, 0.70, 0.60],
                     help="livelli di accuracy per --points accuracy")
     args = ap.parse_args()
 
     dataset = args.dataset or os.path.join(
-        root, "feature_collector", "datasets", f"dataset_ftf_{args.subdir}.csv")
+        root, "training", "datasets", f"dataset_ftf_{args.subdir}.csv")
     model_dir = os.path.join(args.models_dir, args.subdir, "temp_bert")
-    out_dir = os.path.join(args.models_dir, args.subdir, "threshold_sweep")
+    out_dir = os.path.join(root, "accuracy", "threshold_sweep")
     os.makedirs(out_dir, exist_ok=True)
 
     print(f"Dataset : {dataset}")
