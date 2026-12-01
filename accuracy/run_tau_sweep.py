@@ -34,7 +34,7 @@ TAU_JSON = os.path.join(current, "threshold_sweep", "selected_tau.json")
 
 POINTS = None                          # None = tutti i punti di selected_tau.json; oppure lista di nomi
 EXTRA_TAUS = {}                        # punti aggiuntivi non presenti in selected_tau.json
-PROFILES = ["stealth", "aggressive"]
+PROFILES = ["aggressive", "stealth"]
 REPS = 3                               # ripetizioni per (punto, profilo)
 BENIGN_ONLY_REPS = 3                   # run solo-benigne per punto (falsi positivi senza attacco)
 

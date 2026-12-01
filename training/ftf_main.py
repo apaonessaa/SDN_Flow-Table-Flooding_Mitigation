@@ -19,7 +19,7 @@ SUBDIR = [
     #'2_100', 
     #'3_100', 
     #'4_100',
-    '2_1000', 
+    #'2_1000', 
     '3_1000', 
     '4_1000',
 ]
@@ -31,7 +31,7 @@ TRAINING_SETS = [
     #root + '/training/datasets/dataset_ftf_2_100.csv',
     #root + '/training/datasets/dataset_ftf_3_100.csv',
     #root + '/training/datasets/dataset_ftf_4_100.csv',
-    root + '/training/datasets/dataset_ftf_2_1000.csv',
+    #root + '/training/datasets/dataset_ftf_2_1000.csv',
     root + '/training/datasets/dataset_ftf_3_1000.csv',
     root + '/training/datasets/dataset_ftf_4_1000.csv',
 ]

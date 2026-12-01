@@ -304,7 +304,7 @@ def main():
     cols = ["point", "tau", "val_accuracy", "test_accuracy", "test_precision", "test_recall",
             "test_fpr", "test_fnr", "test_f1"]
     print("\nPunti di funzionamento (tau scelto su validation, metriche su test):")
-    print(table[[c for c in cols if c in table.columns]].to_string(index=False, float_format="%.4f"))
+    print(table[[c for c in cols if c in table.columns]].to_string(index=False, float_format="%.5f"))
 
     with open(os.path.join(out_dir, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)

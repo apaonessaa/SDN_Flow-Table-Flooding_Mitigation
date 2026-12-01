@@ -63,7 +63,7 @@ CONTROLLER_APPS = {
     "baseline": "baseline_controller.py",
 }
 PROFILES = [
-    "aggressive", "moderate", "stealth"
+    "aggressive", "stealth"
 ]
 
 _RTT_RE = re.compile(r'time=([\d.]+) ms')
@@ -414,15 +414,14 @@ Profile = namedtuple('Profile', ['npkts','anp','anm'])
 def main(args) -> None:
     pcap_prefix = root + "/eviction/pcaps/scenario_016/"
     topo = TestOnlineTopology()
-    flow_table_size = 100
-    idle_timeout = 10
-    hard_timeout = 15
+    flow_table_size = 250
+    idle_timeout = 5
+    hard_timeout = 10
     k_factor = 2
 
     profiles = {
-        "aggressive": Profile(npkts=flow_table_size*3, anp=10, anm=100),
-        "moderate":   Profile(npkts=flow_table_size*3, anp=7, anm=50),
-        "stealth":    Profile(npkts=flow_table_size*3, anp=2,  anm=20),
+        "aggressive": Profile(npkts=375, anp=25, anm=50),
+        "stealth":    Profile(npkts=375, anp=5,  anm=15),
     }
 
     fill_time = None
