@@ -16,24 +16,24 @@ SUBDIR = [
     #'2_10', 
     #'3_10', 
     #'4_10',
-    #'2_100', 
+    '2_100', 
     #'3_100', 
     #'4_100',
     #'2_1000', 
-    '3_1000', 
-    '4_1000',
+    #'3_1000', 
+    #'4_1000',
 ]
 
 TRAINING_SETS = [
     #root + '/training/datasets/dataset_ftf_2_10.csv',
     #root + '/training/datasets/dataset_ftf_3_10.csv',
     #root + '/training/datasets/dataset_ftf_4_10.csv',
-    #root + '/training/datasets/dataset_ftf_2_100.csv',
+    root + '/training/datasets/dataset_ftf_2_100.csv',
     #root + '/training/datasets/dataset_ftf_3_100.csv',
     #root + '/training/datasets/dataset_ftf_4_100.csv',
     #root + '/training/datasets/dataset_ftf_2_1000.csv',
-    root + '/training/datasets/dataset_ftf_3_1000.csv',
-    root + '/training/datasets/dataset_ftf_4_1000.csv',
+    #root + '/training/datasets/dataset_ftf_3_1000.csv',
+    #root + '/training/datasets/dataset_ftf_4_1000.csv',
 ]
 
 def save_best_params_csv(params: dict, path: str, dataset: str = None):
@@ -91,7 +91,7 @@ if __name__ == "__main__":
             run_tempbert_ablation(TempBert, prepare_seq, X_train, X_val, X_test, y_train, y_val, y_test, 
                     groups_train, groups_val, groups_test, 
                     best_tempBERT_params, out_dir=PLOTS_DIR, csv_name="tempbert_ablation.csv")
-        
+
         print("\n\n=== Tuning FeatBERT ===")
         try:
             best_featBERT_params = tune_featBERT(
@@ -175,5 +175,4 @@ if __name__ == "__main__":
         os.path.join(MODELS_DIR, "best_params_featbert_all_datasets.csv"))
     pd.DataFrame(tempbert_param_rows).set_index("dataset").to_csv(
         os.path.join(MODELS_DIR, "best_params_tempbert_all_datasets.csv"))
-
     print(f"\n\nCSV aggregati dei best params (tutti i dataset) salvati in: {MODELS_DIR}")

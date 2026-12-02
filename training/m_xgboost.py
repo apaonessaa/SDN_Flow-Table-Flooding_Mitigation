@@ -71,7 +71,7 @@ def tune_xgboost(X_train, y_train, groups_train, profiles_train, plots_dir=None)
 
     return study.best_params
 
-def train_xgboost(X_train, X_val, X_test, y_train, y_val, y_test, results, best_params, features, model_dir:str):
+def train_xgboost(X_train, X_val, X_test, y_train, y_val, y_test, results, best_params, features, model_dir:str, label: str=''):
     n_pos = (y_train == 1).sum()
     n_neg = (y_train == 0).sum()
     scale_pos_weight = n_neg / max(n_pos, 1)
@@ -109,8 +109,10 @@ def train_xgboost(X_train, X_val, X_test, y_train, y_val, y_test, results, best_
         lambda X: model.predict(X), X_test, y_test, features
     )
     print(importances.sort_values(ascending=False))
-    #importances_pct = to_percent(importances)
-    #print(importances_pct.sort_values(ascending=False))
+    
+    out_dir = os.path.join(model_dir, "xgboost")
+    os.makedirs(out_dir, exist_ok=True)
+    save_importances_csv(importances, os.path.join(out_dir, "feature_importance.csv"), model_name=f"XGBoost{label}")
 
     out_path = os.path.join(model_dir, "xgboost_model.json")
     model.save_model(out_path)

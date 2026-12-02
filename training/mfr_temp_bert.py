@@ -203,7 +203,7 @@ def tune_tempBERT(X_train, y_train, groups_train, profiles_train, keys_train, pl
 
 
 def train_tempBERT(X_train, X_val, X_test, y_train, y_val, y_test,
-              keys_train, keys_val, keys_test, results, best_params, features, model_dir:str):
+              keys_train, keys_val, keys_test, results, best_params, features, model_dir:str, label: str=''):
     scaler, ((s_tr, m_tr), (s_va, m_va), (s_te, m_te)) = prepare_seq(
         X_train.values, keys_train.values,
         [(X_val.values, keys_val.values), (X_test.values, keys_test.values)],
@@ -223,11 +223,10 @@ def train_tempBERT(X_train, X_val, X_test, y_train, y_val, y_test,
         lambda seq, valid: predict_seq(model, seq, valid), s_te, m_te, y_test.values, features
     )
     print(importances.sort_values(ascending=False))
-    #importances_pct = to_percent(importances)
-    #print(importances_pct.sort_values(ascending=False))
 
     out_dir = os.path.join(model_dir, "temp_bert")
     os.makedirs(out_dir, exist_ok=True)
+    save_importances_csv(importances, os.path.join(out_dir, "feature_importance.csv"), model_name=f"TempBERT{label}")
 
     torch.save(model.state_dict(), os.path.join(out_dir, "model.pt"))
     joblib.dump({"scaler": scaler, "params": best_params, "features": features},

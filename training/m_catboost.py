@@ -69,7 +69,7 @@ def tune_catboost(X_train, y_train, groups_train, profiles_train, plots_dir=None
 
     return study.best_params
 
-def train_catboost(X_train, X_val, X_test, y_train, y_val, y_test, results, best_params, model_dir:str):
+def train_catboost(X_train, X_val, X_test, y_train, y_val, y_test, results, best_params, model_dir:str, label :str=''):
     params = {
         'iterations': 1000,
         'loss_function': 'Logloss',
@@ -107,8 +107,10 @@ def train_catboost(X_train, X_val, X_test, y_train, y_val, y_test, results, best
         lambda X: model.predict(X).ravel(), X_test, y_test, features
     )
     print(importances.sort_values(ascending=False))
-    #importances_pct = to_percent(importances)
-    #print(importances_pct.sort_values(ascending=False))
+
+    out_dir = os.path.join(model_dir, "catboost")
+    os.makedirs(out_dir, exist_ok=True)
+    save_importances_csv(importances, os.path.join(out_dir, "feature_importance.csv"), model_name=f"CatBoost{label}")
 
     out_path = os.path.join(model_dir, "catboost_model.cbm")
     model.save_model(out_path)

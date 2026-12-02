@@ -59,7 +59,7 @@ def tune_decision_tree(X_train, y_train, groups_train, profiles_train, plots_dir
     return study.best_params
 
 
-def train_decision_tree(X_train, X_test, y_train, y_test, results, best_params, features, model_dir: str):
+def train_decision_tree(X_train, X_test, y_train, y_test, results, best_params, features, model_dir: str, label: str=''):
     params = {
         'class_weight': 'balanced',
         'random_state': RANDOM_SEED,
@@ -85,8 +85,10 @@ def train_decision_tree(X_train, X_test, y_train, y_test, results, best_params, 
         lambda X: model.predict(X), X_test, y_test, features
     )
     print(importances.sort_values(ascending=False))
-    #importances_pct = to_percent(importances)
-    #print(importances_pct.sort_values(ascending=False))
+    
+    out_dir = os.path.join(model_dir, "decisiontree")
+    os.makedirs(out_dir, exist_ok=True)
+    save_importances_csv(importances, os.path.join(out_dir, "feature_importance.csv"), model_name=f"DecisionTree{label}")
 
     out_path = os.path.join(model_dir, "decision_tree_model.joblib")
     joblib.dump(model, out_path)

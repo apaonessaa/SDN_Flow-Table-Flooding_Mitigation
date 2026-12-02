@@ -13,14 +13,11 @@ MODELS_DIR = root + '/models/mfr_detector'
 os.makedirs(MODELS_DIR, exist_ok=True)
 
 SUBDIR = [
-    #'2', 
-    '3', '4',
+    '2', 
 ]
 
 TRAINING_SETS = [
-    #root + '/training/datasets/dataset_mfr_2.csv',
-    root + '/training/datasets/dataset_mfr_3.csv',
-    root + '/training/datasets/dataset_mfr_4.csv',
+    root + '/training/datasets/dataset_mfr_2.csv',
 ]
 
 def save_best_params_csv(params: dict, path: str, dataset: str = None):
@@ -66,12 +63,13 @@ if __name__ == "__main__":
             )
         except RuntimeError:
             continue
-        save_best_params_csv(best_tempBERT_params, os.path.join(dataset_model_dir, "best_params_tempbert.csv"))
-        tempbert_param_rows.append({"dataset": subdir, **best_tempBERT_params})
-        print("\n\n=== Training TempBERT ===")
-        train_tempBERT(X_train, X_val, X_test, y_train, y_val, y_test,
-                keys_train, keys_val, keys_test, results, best_tempBERT_params, features=MFR_FEATURES, model_dir=dataset_model_dir)
-        
+        if best_tempBERT_params is not None:
+            save_best_params_csv(best_tempBERT_params, os.path.join(dataset_model_dir, "best_params_tempbert.csv"))
+            tempbert_param_rows.append({"dataset": subdir, **best_tempBERT_params})
+            print("\n\n=== Training TempBERT ===")
+            train_tempBERT(X_train, X_val, X_test, y_train, y_val, y_test,
+                    keys_train, keys_val, keys_test, results, best_tempBERT_params, features=MFR_FEATURES, model_dir=dataset_model_dir)
+            
         print("\n\n=== Tuning FeatBERT ===")
         best_featBERT_params = tune_featBERT(X_train, y_train, groups_train, profiles_train, plots_dir=PLOTS_DIR)
         save_best_params_csv(best_featBERT_params, os.path.join(dataset_model_dir, "best_params_featbert.csv"))

@@ -240,7 +240,7 @@ def tune_featBERT(X_train, y_train, groups_train, profiles_train, plots_dir=None
     print(f"[FeatBERT] Migliori parametri: {study.best_params}")
     return study.best_params
 
-def train_featBERT(X_train, X_val, X_test, y_train, y_val, y_test, results, best_params, features, model_dir: str):
+def train_featBERT(X_train, X_val, X_test, y_train, y_val, y_test, results, best_params, features, model_dir: str, label: str=''):
     n_features = X_train.shape[1]
 
     x_tr, x_va, x_te, scaler = scale_features(X_train.values, X_val.values, X_test.values)
@@ -258,11 +258,11 @@ def train_featBERT(X_train, X_val, X_test, y_train, y_val, y_test, results, best
         lambda X: predict_feat(model, X), x_te, y_test.values, features
     )
     print(importances.sort_values(ascending=False))
-    #importances_pct = to_percent(importances)
-    #print(importances_pct.sort_values(ascending=False))
-
+  
     out_dir = os.path.join(model_dir, "feat_bert")
     os.makedirs(out_dir, exist_ok=True)
+
+    save_importances_csv(importances, os.path.join(out_dir, "feature_importance.csv"), model_name=f"FeatBERT{label}")
 
     torch.save(model.state_dict(), os.path.join(out_dir, "model.pt"))
     joblib.dump({"scaler": scaler, "params": best_params, "n_features": n_features, "features": features},
