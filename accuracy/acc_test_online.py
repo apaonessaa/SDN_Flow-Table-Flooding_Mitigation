@@ -54,7 +54,7 @@ from utils.sim_utils import *
 from eviction.resource_monitor import ResourceMonitor, find_ryu, find_by_name, pin_process
 from eviction.network_monitor import NetworkMonitor
 from eviction.test_attack.ftf_attack import FTFAttack
-from topology import TestOnlineTopology
+from accuracy.topology import TestOnlineTopology
 
 SET_FT_SIZE_PATH = root + "/config/set_ft_size.sh"
 

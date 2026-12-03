@@ -1,0 +1,62 @@
+loading app controller.py
+loading app ryu.controller.ofp_handler
+instantiating app controller.py of FTFMController
+REAL_MACS: 14 MAC caricati
+/home/ubuntu/Desktop/SDN_Flow-Table-Flooding_Mitigation/eviction/controller.py:101: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model.load_state_dict(torch.load(os.path.join(d, "model.pt"), map_location=device))
+TempBERT su cpu: FTF window=20 n_feat=19, MFR window=20 n_feat=6
+instantiating app ryu.controller.ofp_handler of OFPHandler
+Switch registrato: 0000000000000002
+Switch registrato: 0000000000000003
+Switch registrato: 0000000000000001
+[!] FTF Attack Detected on DPID=0000000000000002
+[!] 7 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=7
+[!] 3 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=3
+[!] 4 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=4
+[!] 2 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] FTF Attack Detected on DPID=0000000000000002
+[!] 75 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=6 covered=75 collateral=3
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=75 strict_msgs=0
+[!] 69 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=6 covered=69 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=69 strict_msgs=0
+[!] 58 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=6 covered=58 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=58 strict_msgs=0
+[!] 78 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=6 covered=74 collateral=3
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=74 strict_msgs=4
+[!] 74 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=6 covered=74 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=74 strict_msgs=0
+[!] 66 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=6 covered=66 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=66 strict_msgs=0
+[!] 43 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=6 covered=41 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=41 strict_msgs=2
+[!] FTF Attack Detected on DPID=0000000000000002
+[!] 59 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=6 covered=59 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=59 strict_msgs=0
+[!] 62 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=6 covered=60 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=60 strict_msgs=2
+[!] 5 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=5
+[!] 2 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] 3 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=3
+[!] 2 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] 1 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=1
+Switch disconnesso: 0000000000000001
+Switch disconnesso: 0000000000000003
+Switch disconnesso: 0000000000000002
