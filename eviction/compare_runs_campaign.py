@@ -4,7 +4,7 @@ compare_runs_campaign.py - analisi della campagna "attaccanti crescenti" (baseli
 
 Riusa da compare_runs_light.py (che resta invariato) i blocchi di metriche, la lista METRICS,
 summarize() e render(). Cambia:
-  * configurazione = (caso, profilo, A); le run A=0 (uniche, condivise) sono rilette in ogni (caso, profilo); le coppie baseline/FTFM sono appaiate per ripetizione;
+  * configurazione = (caso, profilo, A); le coppie baseline/FTFM sono appaiate per ripetizione;
   * switch bersaglio da meta["target_switches"]: caso 1 = s2, caso 2 = tutti. Le metriche per
     switch (occupazione, difesa, blocker, tempi) sono calcolate per ciascuno e poi aggregate:
     SOMMA per i conteggi (SUM_KEYS), MEDIA per percentuali e medie. Dettaglio per switch in
@@ -129,15 +129,9 @@ def aggregate(per_sw):
     return agg
 
 
-def analyze_one(d, rid, a, ref_case=None, ref_profile=None):
-    """ref_case/ref_profile: per le run A=0 (condivise) -> riletta come riferimento di quel
-    caso/profilo, con gli switch bersaglio di quel caso."""
+def analyze_one(d, rid, a):
     meta, flows, lat, _ev, res, rep, _atk = ar.load_run(d, rid)
     targets = meta.get("target_switches") or [meta.get("victim_switch") or "s2"]
-    if ref_case is not None:
-        meta = dict(meta, case=ref_case, profile=ref_profile)
-        targets = ([meta.get("core_switch", "s2")] if ref_case == 1
-                   else sorted(set((meta.get("host_switch") or {}).values())))
     size = float(meta["flow_table_size"])
     warm = meta.get("warmup")
     skip = a.skip if warm is None else max(0.0, min(a.skip, float(warm) - 25.0))
@@ -215,19 +209,15 @@ def main(argv=None):
         d, rid = s.rsplit(":", 1)
         specs.append({"dir": d, "rid": rid, "rep": None})
 
-    configs = sorted({(sp["case"], sp["profile"]) for sp in specs if sp.get("case") and not sp.get("ref")})
     rows, sw_rows = [], []
     for sp in specs:
-        # una run A=0 (ref) viene analizzata una volta per ogni (caso, profilo)
-        variants = configs if sp.get("ref") else [(None, None)]
-        for rc_, rp_ in variants:
-            try:
-                r, s = analyze_one(sp["dir"], str(sp["rid"]), a, rc_, rp_)
-                r["pair"] = sp.get("rep")
-                rows.append(r)
-                sw_rows += s
-            except Exception as e:
-                print(f"[ERRORE] {sp['dir']}:{sp['rid']}: {type(e).__name__}: {e}")
+        try:
+            r, s = analyze_one(sp["dir"], str(sp["rid"]), a)
+            r["pair"] = sp.get("rep")
+            rows.append(r)
+            sw_rows += s
+        except Exception as e:
+            print(f"[ERRORE] {sp['dir']}:{sp['rid']}: {type(e).__name__}: {e}")
     if not rows:
         return
     df = pd.DataFrame(rows)
