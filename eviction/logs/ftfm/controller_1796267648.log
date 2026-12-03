@@ -1,0 +1,1335 @@
+loading app controller.py
+loading app ryu.controller.ofp_handler
+instantiating app controller.py of FTFMController
+REAL_MACS: 15 MAC caricati
+/home/ubuntu/Desktop/SDN_Flow-Table-Flooding_Mitigation/eviction/controller.py:106: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model.load_state_dict(torch.load(os.path.join(d, "model.pt"), map_location=device))
+TempBERT su cpu:
+	FTF window=20 n_feat=19
+	MFR window=20 n_feat=6
+
+instantiating app ryu.controller.ofp_handler of OFPHandler
+Switch registrato: 0000000000000001
+Switch registrato: 0000000000000003
+Switch registrato: 0000000000000002
+Switch registrato: 0000000000000005
+Switch registrato: 0000000000000004
+[!] FTF Attack Detected on DPID=0000000000000001
+[!] FTF Attack Detected on DPID=0000000000000002
+[!] 175 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=63 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=56 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=56 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=175 strict_msgs=0
+[!] 192 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=73 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=63 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=56 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=192 strict_msgs=0
+[!] 227 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=82 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=72 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=73 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=227 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000005
+[!] 223 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=81 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=72 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=70 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=223 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000003
+[!] 192 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=63 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=66 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=63 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=192 strict_msgs=0
+[!] 209 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=73 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=73 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=63 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=209 strict_msgs=0
+[!] 241 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=68 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=82 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=91 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=241 strict_msgs=0
+[!] 243 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=75 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=81 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=87 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=243 strict_msgs=0
+[!] 94 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=35 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=33 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=26 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=94 strict_msgs=0
+[!] 90 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=36 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=25 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=90 strict_msgs=0
+[!] 68 regole malevole su DPID=0000000000000001
+[!] 87 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=37 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=27 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=22 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=86 strict_msgs=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=24 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=23 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=21 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=68 strict_msgs=0
+[!] 91 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=33 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=30 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=28 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=91 strict_msgs=0
+[!] 69 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=25 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=23 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=68 strict_msgs=1
+[!] 58 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=17 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=15 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=26 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=58 strict_msgs=0
+[!] 66 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=21 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=17 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=26 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=64 strict_msgs=2
+[!] 66 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=22 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=21 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=23 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=66 strict_msgs=0
+[!] 50 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=16 collateral=2
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=17 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=15 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=48 strict_msgs=2
+[!] 43 regole malevole su DPID=0000000000000001
+[!] 48 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=17 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=15 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=48 strict_msgs=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=15 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=15 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=11 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=41 strict_msgs=2
+[!] 42 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=13 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=11 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=16 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=40 strict_msgs=2
+[!] 48 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=16 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=17 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=15 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=48 strict_msgs=0
+[!] 22 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=8 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=8 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=6 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=22 strict_msgs=0
+[!] 23 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=9 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=6 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=6 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=21 strict_msgs=2
+[!] 22 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=8 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=6 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=8 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=22 strict_msgs=0
+[!] 22 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=6 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=8 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=8 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=22 strict_msgs=0
+[!] 38 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=11 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=11 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=38 strict_msgs=0
+[!] 38 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=11 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=11 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=38 strict_msgs=0
+[!] 33 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=11 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=11 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=11 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=33 strict_msgs=0
+[!] 33 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=11 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=11 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=11 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=33 strict_msgs=0
+[!] 49 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=19 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=16 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=49 strict_msgs=0
+[!] 38 regole malevole su DPID=0000000000000005
+[!] 50 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=15 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=19 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=50 strict_msgs=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=11 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=11 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=38 strict_msgs=0
+[!] 43 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=11 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=43 strict_msgs=0
+[!] 47 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=13 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=16 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=45 strict_msgs=2
+[!] 38 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=11 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=11 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=38 strict_msgs=0
+[!] 43 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=11 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=16 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=43 strict_msgs=0
+[!] 47 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=16 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=13 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=45 strict_msgs=2
+[!] 41 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=13 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=15 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=13 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=41 strict_msgs=0
+[!] 46 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=16 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=16 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=46 strict_msgs=0
+[!] 47 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=19 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=13 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=15 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=47 strict_msgs=0
+[!] 44 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=13 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=13 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=42 strict_msgs=2
+[!] 56 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=21 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=15 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=56 strict_msgs=0
+[!] 48 regole malevole su DPID=0000000000000003
+[!] 46 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=13 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=13 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=46 strict_msgs=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=13 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=15 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=20 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=48 strict_msgs=0
+[!] 50 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=15 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=15 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=50 strict_msgs=0
+[!] 62 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=21 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=21 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=62 strict_msgs=0
+[!] 48 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=21 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=12 collateral=2
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=15 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=48 strict_msgs=0
+[!] 60 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=20 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=20 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=60 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000004
+[!] 61 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=21 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=19 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=21 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=61 strict_msgs=0
+[!] 244 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=58 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=116 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=70 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=244 strict_msgs=0
+[!] 54 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=21 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=19 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=54 strict_msgs=0
+[!] 246 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=117 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=90 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=38 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=245 strict_msgs=1
+[!] 56 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=21 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=21 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=56 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000001
+[!] 236 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=118 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=92 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=25 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=235 strict_msgs=1
+[!] 183 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=54 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=45 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=84 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=183 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000002
+[!] 220 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=34 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=90 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=96 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=220 strict_msgs=0
+[!] 196 regole malevole su DPID=0000000000000001
+[!] FTF Attack Detected on DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=60 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=45 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=91 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=196 strict_msgs=0
+[!] 237 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=118 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=50 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=66 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=234 strict_msgs=3
+[!] 211 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=27 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=79 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=103 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=209 strict_msgs=2
+[!] FTF Attack Detected on DPID=0000000000000005
+[!] 234 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=78 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=72 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=83 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=233 strict_msgs=1
+[!] 244 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=81 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=77 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=86 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=244 strict_msgs=0
+[!] 194 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=89 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=73 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=32 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=194 strict_msgs=0
+[!] 60 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=23 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=18 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=19 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=60 strict_msgs=0
+[!] 108 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=47 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=23 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=38 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=108 strict_msgs=0
+[!] 97 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=18 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=40 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=1 covered=2 collateral=4
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=36 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=4 covered=96 strict_msgs=1
+[!] 170 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=62 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=57 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=51 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=170 strict_msgs=0
+[!] 160 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=61 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=62 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=37 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=160 strict_msgs=0
+[!] 181 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=106 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=36 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=39 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=181 strict_msgs=0
+[!] 74 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=44 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=1 covered=2 collateral=4
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=12 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=14 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=4 covered=72 strict_msgs=2
+[!] 209 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=44 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=84 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=81 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=209 strict_msgs=0
+[!] 237 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=90 collateral=2
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=87 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=60 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=237 strict_msgs=0
+[!] 105 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=43 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=32 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=29 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=104 strict_msgs=1
+[!] 87 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=23 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=15 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=48 collateral=2
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=86 strict_msgs=1
+[!] 103 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=31 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=31 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=40 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=102 strict_msgs=1
+[!] 88 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=34 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=40 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=14 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=88 strict_msgs=0
+[!] 42 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=15 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=13 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=42 strict_msgs=0
+[!] 98 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=38 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=29 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=96 strict_msgs=2
+[!] 119 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=66 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=27 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=24 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=117 strict_msgs=2
+[!] 182 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=84 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=59 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=37 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=180 strict_msgs=2
+[!] 156 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=85 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=39 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=32 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=156 strict_msgs=0
+[!] 49 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=21 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=14 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=49 strict_msgs=0
+[!] 65 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=25 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=21 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=19 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=65 strict_msgs=0
+[!] 46 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=13 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=41 strict_msgs=5
+[!] 74 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=32 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=23 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=19 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=74 strict_msgs=0
+[!] 71 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=27 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=4 covered=2 collateral=5
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=19 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=22 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=4 covered=70 strict_msgs=1
+[!] 90 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=34 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=44 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=9 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=87 strict_msgs=3
+[!] 64 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=28 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=25 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=11 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=64 strict_msgs=0
+[!] 54 regole malevole su DPID=0000000000000002
+[!] 51 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=11 collateral=0
+[!] 41 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=30 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=2 covered=2 collateral=3
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=6 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=38 strict_msgs=3
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=25 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=10 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=16 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=51 strict_msgs=3
+[EVICTION] dpid=0000000000000003 wildcard_msgs=2 covered=40 strict_msgs=11
+[!] 47 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=25 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=11 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=11 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=47 strict_msgs=0
+[!] 87 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=30 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=26 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=27 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=83 strict_msgs=4
+[!] 25 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=2 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=9 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=25 strict_msgs=0
+[!] 116 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=47 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=34 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=35 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=116 strict_msgs=0
+[!] 93 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=31 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=29 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=89 strict_msgs=4
+[!] 73 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=28 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=2 covered=57 strict_msgs=16
+[!] 66 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=17 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=24 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=25 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=66 strict_msgs=0
+[!] 75 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=24 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=73 strict_msgs=2
+[!] 35 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=11 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=12 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=12 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=35 strict_msgs=0
+[!] 49 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=17 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=8 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=24 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=49 strict_msgs=0
+[!] 79 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=35 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=28 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=79 strict_msgs=0
+[!] 54 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=25 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=15 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=54 strict_msgs=0
+[!] 44 regole malevole su DPID=0000000000000003
+[!] 44 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=8 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=8 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=26 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=42 strict_msgs=2
+[!] 50 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=8 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=12 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=30 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=50 strict_msgs=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=9 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=16 collateral=0
+[!] 26 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=18 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=8 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=2 covered=26 strict_msgs=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=2 covered=25 strict_msgs=19
+[!] 90 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=34 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=38 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=18 collateral=2
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=90 strict_msgs=0
+[!] 82 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=35 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=2 covered=64 strict_msgs=18
+[!] 87 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=36 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=33 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=18 collateral=2
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=87 strict_msgs=0
+[!] 99 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=38 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=43 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=18 collateral=2
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=99 strict_msgs=0
+[!] 61 regole malevole su DPID=0000000000000001
+[!] 107 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=44 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=51 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=12 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=107 strict_msgs=0
+[!] 75 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=38 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=33 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=4 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=75 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=16 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=13 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=32 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=61 strict_msgs=0
+[!] 123 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=32 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=49 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=42 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=123 strict_msgs=0
+[!] 239 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=117 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=69 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=53 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=239 strict_msgs=0
+[!] 78 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=26 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=23 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=78 strict_msgs=0
+[!] 59 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=19 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=21 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=19 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=59 strict_msgs=0
+[!] 240 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=58 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=62 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=120 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=240 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000001
+[!] 238 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=32 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=116 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=90 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=238 strict_msgs=0
+[!] 191 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=46 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=54 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=89 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=189 strict_msgs=2
+[!] FTF Attack Detected on DPID=0000000000000002
+[!] 219 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=34 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=85 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=96 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=215 strict_msgs=4
+[!] 175 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=80 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=48 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=46 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=174 strict_msgs=1
+[!] 240 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=59 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=79 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=101 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=239 strict_msgs=1
+[!] 214 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=75 collateral=2
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=89 collateral=2
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=49 collateral=3
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=213 strict_msgs=1
+[!] FTF Attack Detected on DPID=0000000000000003
+[!] 229 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=101 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=82 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=46 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=229 strict_msgs=0
+[!] 227 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=91 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=68 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=68 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=227 strict_msgs=0
+[!] 188 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=55 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=90 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=41 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=186 strict_msgs=2
+[!] FTF Attack Detected on DPID=0000000000000005
+[!] 170 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=50 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=56 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=64 collateral=3
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=170 strict_msgs=0
+[!] 187 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=63 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=70 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=54 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=187 strict_msgs=0
+[!] 231 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=51 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=80 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=100 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=231 strict_msgs=0
+[!] 101 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=33 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=38 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=30 collateral=3
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=101 strict_msgs=0
+[!] 104 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=61 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=27 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=14 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=102 strict_msgs=2
+[!] 221 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=87 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=91 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=43 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=221 strict_msgs=0
+[!] 124 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=62 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=25 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=37 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=124 strict_msgs=0
+[!] 136 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=52 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=53 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=31 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=136 strict_msgs=0
+[!] 105 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=42 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=26 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=35 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=103 strict_msgs=2
+[!] 240 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=78 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=101 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=61 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=240 strict_msgs=0
+[!] 241 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=88 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=87 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=64 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=239 strict_msgs=2
+[!] 216 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=58 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=59 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=99 collateral=2
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=216 strict_msgs=0
+[!] 162 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=62 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=46 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=54 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=162 strict_msgs=0
+[!] 164 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=41 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=46 collateral=2
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=75 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=162 strict_msgs=2
+[!] 203 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=81 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=65 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=57 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=203 strict_msgs=0
+[!] 85 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=26 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=16 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=43 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=85 strict_msgs=0
+[!] 230 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=91 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=87 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=52 collateral=3
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=230 strict_msgs=0
+[!] 132 regole malevole su DPID=0000000000000005
+[!] 108 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=32 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=27 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=47 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=106 strict_msgs=2
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=36 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=67 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=29 collateral=2
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=132 strict_msgs=0
+[!] 101 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=27 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=45 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=101 strict_msgs=0
+[!] 157 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=52 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=42 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=63 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=157 strict_msgs=0
+[!] 109 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=49 collateral=3
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=28 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=32 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=109 strict_msgs=0
+[!] 113 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=46 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=23 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=44 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=113 strict_msgs=0
+[!] 188 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=49 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=47 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=92 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=188 strict_msgs=0
+[!] 226 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=56 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=63 collateral=2
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=107 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=226 strict_msgs=0
+[!] 91 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=44 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=27 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=20 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=91 strict_msgs=0
+[!] 147 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=38 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=70 collateral=3
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=39 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=147 strict_msgs=0
+[!] 141 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=66 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=46 collateral=2
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=29 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=141 strict_msgs=0
+[!] 18 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=18 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=1 covered=18 strict_msgs=0
+[!] 125 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=28 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=44 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=53 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=125 strict_msgs=0
+[!] 69 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=32 collateral=2
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=18 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=19 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=69 strict_msgs=0
+[!] 64 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=28 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=22 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=14 collateral=2
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=64 strict_msgs=0
+[!] 14 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=14 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=1 covered=14 strict_msgs=0
+[!] 64 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=27 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=30 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=7 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=64 strict_msgs=0
+[!] 77 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=36 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=19 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=20 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=75 strict_msgs=2
+[!] 60 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=26 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=14 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=60 strict_msgs=0
+[!] 56 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=17 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=23 collateral=2
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=54 strict_msgs=2
+[!] 147 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=50 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=48 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=49 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=147 strict_msgs=0
+[!] 116 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=48 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=48 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=20 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=116 strict_msgs=0
+[!] 135 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=38 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=45 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=52 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=135 strict_msgs=0
+[!] 70 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=15 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=26 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=70 strict_msgs=0
+[!] 113 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=43 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=49 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=21 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=113 strict_msgs=0
+[!] 144 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=45 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=49 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=50 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=144 strict_msgs=0
+[!] 111 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=47 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=22 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=40 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=109 strict_msgs=2
+[!] 121 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=42 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=42 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=37 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=121 strict_msgs=0
+[!] 130 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=46 collateral=3
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=48 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=36 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=130 strict_msgs=0
+[!] 22 regole malevole su DPID=0000000000000001
+[!] 23 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=23 collateral=2
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=23 strict_msgs=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=4 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=18 collateral=2
+[EVICTION] dpid=0000000000000001 wildcard_msgs=2 covered=22 strict_msgs=0
+[!] 36 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=36 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=1 covered=36 strict_msgs=0
+[!] 74 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=57 collateral=2
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=17 collateral=2
+[EVICTION] dpid=0000000000000005 wildcard_msgs=2 covered=74 strict_msgs=0
+[!] 132 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=58 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=64 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=10 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=132 strict_msgs=0
+[!] 122 regole malevole su DPID=0000000000000005
+[!] FTF Attack Detected on DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=61 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=10 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=51 collateral=2
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=122 strict_msgs=0
+[!] 227 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=82 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=84 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=61 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=227 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000001
+[!] 77 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=23 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=25 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=77 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000002
+[!] 236 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=90 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=86 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=60 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=236 strict_msgs=0
+[!] 51 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=21 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=28 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=2 covered=49 strict_msgs=2
+[!] 214 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=76 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=77 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=61 collateral=2
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=214 strict_msgs=0
+[!] 151 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=50 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=55 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=44 collateral=3
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=149 strict_msgs=2
+[!] 175 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=60 collateral=2
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=61 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=54 collateral=4
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=175 strict_msgs=0
+[!] 241 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=82 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=83 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=72 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=1 covered=2 collateral=3
+[EVICTION] dpid=0000000000000004 wildcard_msgs=4 covered=239 strict_msgs=2
+[!] 184 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=61 collateral=2
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=52 collateral=4
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=69 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=182 strict_msgs=2
+[!] 228 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=78 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=86 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=62 collateral=2
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=226 strict_msgs=2
+[!] 236 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=118 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=58 collateral=2
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=60 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=236 strict_msgs=0
+[!] 144 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=53 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=60 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=29 collateral=2
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=142 strict_msgs=2
+[!] FTF Attack Detected on DPID=0000000000000003
+[!] 237 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=51 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=122 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=64 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=237 strict_msgs=0
+[!] 223 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=101 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=36 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=86 collateral=2
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=223 strict_msgs=0
+[!] 227 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=61 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=75 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=91 collateral=2
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=227 strict_msgs=0
+[!] FTF Attack Detected on DPID=0000000000000005
+[!] 214 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=67 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=61 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=86 collateral=1
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=214 strict_msgs=0
+[!] 207 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=64 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=74 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=69 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=207 strict_msgs=0
+[!] 125 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=31 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=36 collateral=3
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=58 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=125 strict_msgs=0
+[!] 235 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=56 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=92 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=86 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=234 strict_msgs=1
+[!] 221 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=46 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=104 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=71 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=221 strict_msgs=0
+[!] 227 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=67 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=73 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=87 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=227 strict_msgs=0
+[!] 206 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=50 collateral=4
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=80 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=76 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=206 strict_msgs=0
+[!] 224 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=124 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=82 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=18 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=224 strict_msgs=0
+[!] 125 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=36 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=67 collateral=3
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=22 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=125 strict_msgs=0
+[!] 154 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=35 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=60 collateral=3
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=59 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=154 strict_msgs=0
+[!] 188 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=50 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=53 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=85 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=188 strict_msgs=0
+[!] 243 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=83 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=71 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=89 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=243 strict_msgs=0
+[!] 220 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=56 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=83 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=79 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=218 strict_msgs=2
+[!] 179 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=72 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=50 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=54 collateral=2
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=176 strict_msgs=3
+[!] 207 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=68 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=71 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=66 collateral=2
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=205 strict_msgs=2
+[!] 132 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=59 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=45 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=26 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=130 strict_msgs=2
+[!] 120 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=31 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=69 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=20 collateral=2
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=120 strict_msgs=0
+[!] 156 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=36 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=54 collateral=3
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=64 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=154 strict_msgs=2
+[!] 190 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=74 collateral=4
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=62 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=52 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=188 strict_msgs=2
+[!] 235 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=94 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=95 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=46 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=235 strict_msgs=0
+[!] 91 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=31 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=59 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=2 covered=90 strict_msgs=1
+[!] 239 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=118 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=95 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=26 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=239 strict_msgs=0
+[!] 154 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=59 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=61 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=34 collateral=2
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=154 strict_msgs=0
+[!] 180 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=100 collateral=2
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=44 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=32 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=176 strict_msgs=4
+[!] 155 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=90 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=36 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=155 strict_msgs=0
+[!] 124 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=57 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=47 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=124 strict_msgs=0
+[!] 168 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=29 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=38 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=99 collateral=3
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=166 strict_msgs=2
+[!] 51 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=18 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=16 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=17 collateral=1
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=51 strict_msgs=0
+[!] 72 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=4 covered=2 collateral=5
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=26 collateral=2
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=21 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=23 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=4 covered=72 strict_msgs=0
+[!] 97 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=47 collateral=3
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=40 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=9 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=96 strict_msgs=1
+[!] 214 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=67 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=79 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=68 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=214 strict_msgs=0
+[!] 151 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=19 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=65 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=67 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=151 strict_msgs=0
+[!] 174 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=69 collateral=3
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=31 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=74 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=174 strict_msgs=0
+[!] 141 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=23 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=18 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=100 collateral=1
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=141 strict_msgs=0
+[!] 123 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=23 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=72 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=28 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=123 strict_msgs=0
+[!] 75 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=17 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=22 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=36 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=75 strict_msgs=0
+[!] 136 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=34 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=76 collateral=4
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=26 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=136 strict_msgs=0
+[!] 144 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=55 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=37 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=52 collateral=2
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=144 strict_msgs=0
+[!] 69 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=31 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=12 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=26 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=69 strict_msgs=0
+[!] 236 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=83 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=63 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=90 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=236 strict_msgs=0
+[!] 159 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=49 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=66 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=44 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=159 strict_msgs=0
+[!] 131 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=38 collateral=2
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=46 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=46 collateral=4
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=130 strict_msgs=1
+[!] 50 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=5 covered=20 collateral=0
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=21 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=9 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=3 covered=50 strict_msgs=0
+[!] 93 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=21 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=30 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=42 collateral=3
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=93 strict_msgs=0
+[!] 73 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=13 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=36 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=23 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=72 strict_msgs=1
+[!] 51 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=19 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=25 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=7 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=51 strict_msgs=0
+[!] 185 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=57 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=56 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=70 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=183 strict_msgs=2
+[!] 160 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=42 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=48 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=68 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=158 strict_msgs=2
+[!] FTF Attack Detected on DPID=0000000000000004
+[!] 112 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=62 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=49 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=2 covered=111 strict_msgs=1
+[!] FTF Attack Detected on DPID=0000000000000002
+[!] 226 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=7 covered=59 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=101 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=64 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=3 covered=224 strict_msgs=2
+[!] 119 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=52 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=57 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=10 collateral=1
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=119 strict_msgs=0
+[!] 189 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=60 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=59 collateral=1
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=68 collateral=4
+[EVICTION] dpid=0000000000000002 wildcard_msgs=3 covered=187 strict_msgs=2
+[!] FTF Attack Detected on DPID=0000000000000001
+[!] 163 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=100 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=63 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=2 covered=163 strict_msgs=0
+[!] 70 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=9 covered=17 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=52 collateral=0
+[EVICTION] dpid=0000000000000002 wildcard_msgs=2 covered=69 strict_msgs=1
+[!] 35 regole malevole su DPID=0000000000000003
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=5 covered=9 collateral=1
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=7 covered=10 collateral=0
+[EVICTION-L0] Dpid=0000000000000003 discarded in_port=6 covered=16 collateral=0
+[EVICTION] dpid=0000000000000003 wildcard_msgs=3 covered=35 strict_msgs=0
+[!] 39 regole malevole su DPID=0000000000000005
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=7 covered=14 collateral=0
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=5 covered=13 collateral=1
+[EVICTION-L0] Dpid=0000000000000005 discarded in_port=6 covered=12 collateral=0
+[EVICTION] dpid=0000000000000005 wildcard_msgs=3 covered=39 strict_msgs=0
+[!] 197 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=119 collateral=1
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=6 covered=78 collateral=3
+[EVICTION] dpid=0000000000000001 wildcard_msgs=2 covered=197 strict_msgs=0
+[!] 70 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=70 collateral=1
+[EVICTION] dpid=0000000000000001 wildcard_msgs=1 covered=70 strict_msgs=0
+[!] 156 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=8 covered=89 collateral=0
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=67 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=2 covered=156 strict_msgs=0
+[!] 151 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=81 collateral=1
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=70 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=2 covered=151 strict_msgs=0
+[!] 203 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=103 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=100 collateral=1
+[EVICTION] dpid=0000000000000004 wildcard_msgs=2 covered=203 strict_msgs=0
+[!] 127 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=127 collateral=1
+[EVICTION] dpid=0000000000000001 wildcard_msgs=1 covered=127 strict_msgs=0
+[!] 58 regole malevole su DPID=0000000000000002
+[EVICTION-L0] Dpid=0000000000000002 discarded in_port=10 covered=58 collateral=1
+[EVICTION] dpid=0000000000000002 wildcard_msgs=1 covered=58 strict_msgs=0
+[!] 31 regole malevole su DPID=0000000000000001
+[EVICTION-L0] Dpid=0000000000000001 discarded in_port=7 covered=31 collateral=0
+[EVICTION] dpid=0000000000000001 wildcard_msgs=1 covered=31 strict_msgs=0
+[!] 2 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] 84 regole malevole su DPID=0000000000000004
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=5 covered=48 collateral=0
+[EVICTION-L0] Dpid=0000000000000004 discarded in_port=6 covered=34 collateral=0
+[EVICTION] dpid=0000000000000004 wildcard_msgs=2 covered=82 strict_msgs=2
+[!] 2 regole malevole su DPID=0000000000000004
+[EVICTION] dpid=0000000000000004 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] 2 regole malevole su DPID=0000000000000001
+[EVICTION] dpid=0000000000000001 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] 3 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=3
+[!] 1 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=1
+[!] 2 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] 2 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] 2 regole malevole su DPID=0000000000000001
+[EVICTION] dpid=0000000000000001 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] 2 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=2
+[!] 1 regole malevole su DPID=0000000000000002
+[EVICTION] dpid=0000000000000002 wildcard_msgs=0 covered=0 strict_msgs=1
+Switch disconnesso: 0000000000000001
+Switch disconnesso: 0000000000000004
+Switch disconnesso: 0000000000000003
+Switch disconnesso: 0000000000000002
+Switch disconnesso: 0000000000000005

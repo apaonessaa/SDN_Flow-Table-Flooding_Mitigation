@@ -1,0 +1,10 @@
+Label: ftfm
+Intervallo: 1.0s
+Durata: 313.2s
+s1: picco totali=250  picco valide=49
+s2: picco totali=250  picco valide=85
+s3: picco totali=250  picco valide=35
+s4: picco totali=250  picco valide=44
+s5: picco totali=250  picco valide=34
+RTT ms min/avg/p95/max: 0.019 / 16.674 / 62.655 / 613.000
+Packet loss medio: 0.0%  (pacchetti persi: 0/438)

@@ -1,0 +1,865 @@
+case,profile,attackers,metric,label,direction,baseline_n,baseline_median,baseline_q1,baseline_q3,ftfm_n,ftfm_median,ftfm_q1,ftfm_q3,pairs,diff_median,ci_lo,ci_hi
+1,aggressive,0,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,0,,,,0,,,
+1,aggressive,0,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+1,aggressive,0,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,0,,,,0,,,
+1,aggressive,0,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,0,,,,0,,,
+1,aggressive,0,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,0,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,0,,,,0,,,
+1,aggressive,0,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,0,,,,0,,,
+1,aggressive,0,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,0,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,0,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,97.94652568346201,97.77354723057861,98.19892013553547,3,98.32154175298898,97.91677910747387,98.50317555104112,3,-0.12977283461994205,-0.4345092215032338,1.0842405713980412
+1,aggressive,0,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,0,ping_victim_n,ping via vittima: campioni,0,3,989.0,989.0,989.5,3,989.0,989.0,989.0,3,0.0,-1.0,0.0
+1,aggressive,0,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,8.54,8.34,8.6,3,8.85,8.535,9.0,3,0.1899999999999995,0.08000000000000007,0.6100000000000012
+1,aggressive,0,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,0.061,0.061,0.0615,3,0.064,0.0625,0.0645,3,0.0020000000000000018,0.0,0.0040000000000000036
+1,aggressive,0,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,0,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,3,4.28,4.205,4.51,3,4.5,4.475,4.83,3,0.16999999999999993,-0.2400000000000002,1.0300000000000002
+1,aggressive,0,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,3,0.0665,0.06275,0.06675,3,0.066,0.06575,0.07250000000000001,3,0.006500000000000006,-0.0005000000000000004,0.011999999999999997
+1,aggressive,0,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,0,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,2.383573141486811,2.37712829736211,2.40734412470024,3,5.581175059952039,5.527338129496403,5.597781774580335,3,3.197601918465228,3.0423860911270992,3.243705035971223
+1,aggressive,0,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.0238453577288873,0.023813638371562078,0.024071216948888464,3,0.05589480306758361,0.05541708333300077,0.05594195972231163,3,0.03204944533869632,0.03064228742952831,0.03220719736280278
+1,aggressive,0,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.2,46.18,46.230000000000004,3,487.99,487.45500000000004,488.055,3,441.83000000000004,440.72,441.86
+1,aggressive,0,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,36.0,36.0,36.5,3,36.0,36.0,36.5,3,0.0,-1.0,1.0
+1,aggressive,0,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,9.85,9.16,11.225,3,8.38,7.7250000000000005,9.440000000000001,3,-1.4699999999999989,-2.0999999999999996,-1.4000000000000004
+1,aggressive,0,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.055,0.052750000000000005,0.0595,3,0.0625,0.06025,0.06375,3,0.0030000000000000027,-0.0015000000000000013,0.014499999999999999
+1,aggressive,0,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,0,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,3,5.49,4.755,5.585,3,3.9,3.815,4.675,3,-0.22999999999999954,-1.7600000000000002,-0.11999999999999966
+1,aggressive,0,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,3,1.8595000000000002,1.8050000000000002,1.8610000000000002,3,1.7695,0.901,1.86575,3,0.018999999999999906,-1.8270000000000002,0.09949999999999992
+1,aggressive,0,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,0,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.591666666666667,2.575,2.595833333333333,3,5.671666666666666,5.59,5.726666666666667,3,3.079999999999999,2.9083333333333337,3.223333333333334
+1,aggressive,0,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025956476509747046,0.02579324086021395,0.025960314054208553,3,0.05689016743904857,0.056560781452686934,0.057364945173448104,3,0.03093369092930152,0.03026724386765523,0.03220971769716678
+1,aggressive,0,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.2,46.18,46.230000000000004,3,487.99,487.45500000000004,488.055,3,441.83000000000004,440.72,441.86
+1,aggressive,0,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,9.609609609609612,9.517267267267268,9.611411411411414,0,,,
+1,aggressive,0,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,4.054354354354355,4.036486486486487,4.0593093093093096,0,,,
+1,aggressive,0,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,0,,,,0,,,
+1,aggressive,0,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,0,,,,0,,,
+1,aggressive,0,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.675,9.4375,9.725000000000001,0,,,
+1,aggressive,0,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.9916666666666667,3.9375,4.120833333333333,0,,,
+1,aggressive,0,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,aggressive,0,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,aggressive,1,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,46.478873239436616,46.478873239436616,46.478873239436616,0,,,
+1,aggressive,1,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,1,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,1,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,0.28586680309119394,0.2687132490512545,0.2890700230421087,0,,,
+1,aggressive,1,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,1764.0,1761.0,1764.5,0,,,
+1,aggressive,1,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,18.0,15.0,18.5,0,,,
+1,aggressive,1,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,33.0,33.0,33.0,0,,,
+1,aggressive,1,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,52.90909090909091,52.90909090909091,52.90909090909091,0,,,
+1,aggressive,1,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,1,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,18.0,15.0,18.5,0,,,
+1,aggressive,1,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,8567.0,8496.0,8569.0,0,,,
+1,aggressive,1,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,2.0833333333333335,1.7361111111111112,2.0833333333333335,0,,,
+1,aggressive,1,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,0.2535211267605634,0.21830985915492956,0.39436619718309857,0,,,
+1,aggressive,1,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,0.4870920603994155,0.4349335900083202,0.5349496241773668,0,,,
+1,aggressive,1,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,78.37516028576663,78.1623902929111,78.53206851283826,0,,,
+1,aggressive,1,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+1,aggressive,1,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,1,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.01020408163265306,0.00851501009960298,0.01048447707694976,0,,,
+1,aggressive,1,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,18.0,15.0,18.5,0,,,
+1,aggressive,1,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,0.0,0.0,2.5,0,,,
+1,aggressive,1,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.010836845273931367,0.009048186702301435,0.011214639842578863,0,,,
+1,aggressive,1,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.0,0.0,0.0014277555682467161,0,,,
+1,aggressive,1,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,98.41088703199803,97.62472660754283,99.20544351599901,3,5.016967626276471,4.176718492792849,5.712910368591731,3,-93.50209682377839,-93.59114688909301,-93.39391940572156
+1,aggressive,1,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,78.90431446325498,77.71992891597937,79.2006832279281,3,0.0,0.0,0.0,3,-78.90431446325498,-79.49705199260121,-76.53554336870376
+1,aggressive,1,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,74.4663686566491,74.42905553734387,75.02416592193725,3,85.41982993754763,85.01966306618392,85.74571887598387,3,10.489644627194679,10.15312753817112,11.028087519508986
+1,aggressive,1,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,111.26313471376916,110.870192393275,111.27864749152542,3,26.918438607593735,26.263951621844193,27.409805203273926,3,-84.34469610617543,-85.68469563318703,-82.57607827382674
+1,aggressive,1,ping_victim_n,ping via vittima: campioni,0,3,210.0,209.5,210.5,3,212.0,212.0,212.0,3,2.0,1.0,3.0
+1,aggressive,1,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,14.2,14.0,14.25,3,15.7,14.899999999999999,16.549999999999997,3,1.5,0.29999999999999893,3.099999999999998
+1,aggressive,1,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,2.46,2.4450000000000003,2.51,3,0.0775,0.07075000000000001,0.08249999999999999,3,-2.3825,-2.496,-2.3425000000000002
+1,aggressive,1,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,1,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,3,7.02,6.734999999999999,7.105,3,14.5,10.51,16.95,3,8.05,-0.5,12.209999999999997
+1,aggressive,1,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,3,0.063,0.0605,0.07200000000000001,3,0.065,0.06375,0.067,3,0.0020000000000000018,-0.011999999999999997,0.004499999999999997
+1,aggressive,1,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,1,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,5.121264367816091,5.113473092998955,5.287060755336617,3,9.130704225352114,9.048125221919754,9.140211663237855,3,3.859864400305577,3.6778470824949716,4.0284547333075045
+1,aggressive,1,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.05123269150729572,0.05116187233033598,0.05286262758582437,3,0.09110895305730654,0.0907746268542681,0.09120954288156144,3,0.03934924749785341,0.03681756904146333,0.03987626155001082
+1,aggressive,1,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.43,46.41,46.465,3,515.93,514.13,516.035,3,469.42999999999995,465.90000000000003,469.75
+1,aggressive,1,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,36.0,35.5,36.0,3,36.0,35.5,36.0,3,0.0,-1.0,1.0
+1,aggressive,1,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,8.94,8.71,8.969999999999999,3,7.9,7.44,10.7,3,-1.0999999999999996,-1.959999999999999,5.02
+1,aggressive,1,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.053,0.051500000000000004,0.0535,3,0.051,0.05,0.05375,3,-0.0030000000000000027,-0.003999999999999997,0.006499999999999999
+1,aggressive,1,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,1,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,3,5.15,4.445,5.37,3,3.81,3.6799999999999997,4.14,3,-1.12,-1.3400000000000003,-0.1900000000000004
+1,aggressive,1,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,3,1.6755,1.615,1.72,3,1.5975000000000001,1.44075,1.6335000000000002,3,-0.006000000000000005,-0.4804999999999999,0.04300000000000015
+1,aggressive,1,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,1,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.6016666666666666,2.600833333333333,2.605833333333333,3,5.7299999999999995,5.656666666666666,5.791666666666666,3,3.128333333333333,2.983333333333333,3.2433333333333336
+1,aggressive,1,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025961607120187823,0.025941305745796922,0.025971159356667717,3,0.056576104519858096,0.05608483462374551,0.05688775362250592,3,0.030614497399670274,0.02961285313448531,0.031278398353747724
+1,aggressive,1,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.25,46.21,46.260000000000005,3,487.65,487.28499999999997,487.715,3,441.38,440.67,441.60999999999996
+1,aggressive,1,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,11.004225352112677,10.810563380281689,11.035211267605634,0,,,
+1,aggressive,1,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,4.6915492957746485,4.683802816901409,4.738028169014084,0,,,
+1,aggressive,1,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,36.2,28.416666666666668,49.98333333333334,0,,,
+1,aggressive,1,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,54.08181818181819,52.06515151515153,58.30303030303031,0,,,
+1,aggressive,1,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.375,9.208333333333332,9.408333333333333,0,,,
+1,aggressive,1,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.8833333333333337,3.8333333333333335,4.033333333333333,0,,,
+1,aggressive,1,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,aggressive,1,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,aggressive,2,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,51.35135135135135,50.67567567567568,54.05405405405405,0,,,
+1,aggressive,2,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,2,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,2,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,0.6300128037395516,0.5836832305984851,0.6538043819307656,0,,,
+1,aggressive,2,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,3506.0,3505.5,3613.5,0,,,
+1,aggressive,2,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,40.0,28.0,44.5,0,,,
+1,aggressive,2,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,77.0,77.0,80.5,0,,,
+1,aggressive,2,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,44.883116883116884,44.49512987012987,44.94805194805195,0,,,
+1,aggressive,2,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,0.0,0.0,4.5,0,,,
+1,aggressive,2,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,51.0,33.5,53.5,0,,,
+1,aggressive,2,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,19248.0,18779.5,19309.0,0,,,
+1,aggressive,2,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,8.333333333333334,5.208333333333334,8.680555555555557,0,,,
+1,aggressive,2,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,2.0,1.2162162162162162,2.1621621621621623,0,,,
+1,aggressive,2,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,33.01536830948596,17.02194315427547,36.98510350958169,0,,,
+1,aggressive,2,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,77.10284425945196,75.36117191402278,78.64902786927715,0,,,
+1,aggressive,2,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+1,aggressive,2,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.4,0.2,0.4857142857142857,0,,,
+1,aggressive,2,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.013405590416428978,0.008852754896470335,0.013978116178257286,0,,,
+1,aggressive,2,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,47.0,31.5,49.0,0,,,
+1,aggressive,2,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,10.0,9.5,11.0,0,,,
+1,aggressive,2,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.027876631079478055,0.017657515911659066,0.02858507027839497,0,,,
+1,aggressive,2,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.0026917900403768506,0.0026434728748597055,0.003076997155214392,0,,,
+1,aggressive,2,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,100.0,100.0,100.0,3,20.853675355749683,13.64051846364623,23.06233169813796,3,-79.14632464425031,-93.57263842845722,-74.72901195947377
+1,aggressive,2,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,95.057698277673,95.00015731114476,95.72217543521032,3,17.147999039451573,8.573999519725787,18.372545695405478,3,-77.79461730516496,-95.057698277673,-76.78956024138826
+1,aggressive,2,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,60.510141417751925,60.44271046135499,60.95388041143178,3,79.25619253112956,78.23998187598775,82.33487594501213,3,17.85857312601791,16.713629803094022,25.038279853936665
+1,aggressive,2,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,136.06739572894708,135.78561890334007,136.26585135121135,3,46.58641614602176,38.654171769056774,48.672848469585944,3,-88.91742593171129,-105.34546833685529,-85.70502618032552
+1,aggressive,2,ping_victim_n,ping via vittima: campioni,0,3,221.0,219.0,222.5,3,222.0,222.0,222.5,3,1.0,-2.0,6.0
+1,aggressive,2,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,15.2,14.399999999999999,15.25,3,25.2,24.049999999999997,55.6,3,10.0,7.599999999999998,72.4
+1,aggressive,2,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,3.05,2.9,3.1525,3,0.1015,0.0865,0.46275,3,-2.6785,-3.1534999999999997,-2.226
+1,aggressive,2,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,2,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,3,11.0,8.085,11.75,3,22.2,20.35,40.35,3,13.33,9.7,47.5
+1,aggressive,2,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,3,0.0845,0.08425,0.76225,3,0.072,0.0695,0.0745,3,-0.012500000000000011,-1.373,-0.007000000000000006
+1,aggressive,2,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,2,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,10.626902173913043,10.592696369975389,10.843506488618571,3,12.421505376344086,12.337231182795698,12.515873981972582,3,1.6260548153342675,1.3613945730199877,2.05175202156334
+1,aggressive,2,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.10620496760824664,0.10585593388205217,0.10828510393071761,3,0.12486455382123919,0.12427969843238545,0.12604458141828623,3,0.017489875435285074,0.01449931356805062,0.02171770885947559
+1,aggressive,2,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.88,46.765,46.915000000000006,3,522.61,516.955,522.665,3,475.73,464.65000000000003,475.77000000000004
+1,aggressive,2,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,36.0,36.0,36.0,3,36.0,36.0,36.5,3,0.0,0.0,1.0
+1,aggressive,2,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,7.78,7.5600000000000005,8.125,3,7.41,7.255,7.775,3,-0.3700000000000001,-1.370000000000001,0.8000000000000007
+1,aggressive,2,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.0535,0.05,0.056999999999999995,3,0.0655,0.06075,0.06675,3,0.009500000000000001,0.0050000000000000044,0.014500000000000006
+1,aggressive,2,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,2,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,3,4.62,3.95,5.050000000000001,3,4.99,4.87,6.085,3,1.4700000000000002,-0.4900000000000002,2.5599999999999996
+1,aggressive,2,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,3,1.6675,0.851,1.8537499999999998,3,1.8195,1.78525,1.827,3,0.1519999999999999,-0.2889999999999995,1.8
+1,aggressive,2,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,2,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.568333333333334,2.5675000000000003,2.5800683060109293,3,5.708333333333333,5.684166666666666,5.724658469945355,3,3.141666666666666,3.0916666666666663,3.1491803278688533
+1,aggressive,2,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025678586947538155,0.025652968651553684,0.025686086271968514,3,0.05717347202097705,0.05671256044208438,0.057215876089948964,3,0.031494885073438894,0.03062429850762249,0.031564694562522005
+1,aggressive,2,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.16,46.14,46.19499999999999,3,487.68,487.58000000000004,487.985,3,441.52,441.25,442.17
+1,aggressive,2,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,11.312162162162164,11.106081081081083,11.404054054054054,0,,,
+1,aggressive,2,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,5.248648648648649,5.157432432432432,5.256081081081081,0,,,
+1,aggressive,2,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,22.2,19.990000000000002,27.200000000000003,0,,,
+1,aggressive,2,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,68.57368421052631,68.5594611528822,70.18413940256045,0,,,
+1,aggressive,2,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.425,9.354166666666668,9.579166666666667,0,,,
+1,aggressive,2,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,4.025,3.9333333333333336,4.091666666666667,0,,,
+1,aggressive,2,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,aggressive,2,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,aggressive,3,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,58.108108108108105,58.001422475106686,58.108108108108105,0,,,
+1,aggressive,3,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,3,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,3,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,0.8824157615698377,0.8648742540200256,0.897016595799656,0,,,
+1,aggressive,3,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,5673.0,5621.5,5674.5,0,,,
+1,aggressive,3,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,34.0,31.5,37.0,0,,,
+1,aggressive,3,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,130.0,130.0,131.0,0,,,
+1,aggressive,3,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,42.75757575757576,42.67109557109557,43.05571095571096,0,,,
+1,aggressive,3,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,4.0,2.0,4.5,0,,,
+1,aggressive,3,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,40.0,38.0,41.0,0,,,
+1,aggressive,3,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,29144.0,29050.0,29164.5,0,,,
+1,aggressive,3,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,6.944444444444445,5.902777777777778,7.291666666666667,0,,,
+1,aggressive,3,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,1.1973684210526316,1.1865220483641536,1.5176031294452348,0,,,
+1,aggressive,3,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,10.46770601336303,6.041975675558431,15.01646170233369,0,,,
+1,aggressive,3,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,79.51402281117417,79.21596405705,79.62713053199343,0,,,
+1,aggressive,3,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+1,aggressive,3,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,aggressive,3,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.006463195691202872,0.005963838282759907,0.006931386429110949,0,,,
+1,aggressive,3,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,36.0,33.5,39.0,0,,,
+1,aggressive,3,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,32.0,23.0,53.5,0,,,
+1,aggressive,3,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.017467248908296942,0.016456594060526148,0.019270503530917162,0,,,
+1,aggressive,3,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.0056477232615601836,0.00406148539315633,0.009509545353368789,0,,,
+1,aggressive,3,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,100.0,100.0,100.0,3,16.343736946419963,14.558154221815347,17.736088490352017,3,-83.65626305358003,-87.22742850278927,-80.87155996571593
+1,aggressive,3,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,97.64005686617227,97.00195003102354,97.71898310396459,3,8.075442733826906,6.072959040305822,9.23267550954487,3,-89.56461413234537,-92.29336784909009,-87.40800105649407
+1,aggressive,3,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,54.91987795603999,54.484120431453135,55.180975693978056,3,81.85335559867787,80.86100815073208,83.38423270305387,3,26.933477642637875,25.820297795920006,29.473036375513736
+1,aggressive,3,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,144.01345286916123,143.934018081817,144.1424797209699,3,49.293057637115616,48.57990692453774,51.247393179139976,3,-94.97844893566295,-95.98782708251292,-90.8117241479969
+1,aggressive,3,ping_victim_n,ping via vittima: campioni,0,3,224.0,222.5,224.0,3,222.0,222.0,225.0,3,-2.0,-2.0,7.0
+1,aggressive,3,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,17.4,16.799999999999997,18.0,3,33.9,33.3,61.5,3,16.500000000000004,16.5,70.5
+1,aggressive,3,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,3.545,3.51,3.6675,3,0.1495,0.11649999999999999,0.3785,3,-3.4615,-3.6405,-2.8675
+1,aggressive,3,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,3,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,3,7.68,6.29,12.19,3,22.1,21.65,48.150000000000006,3,17.200000000000003,4.5,66.52000000000001
+1,aggressive,3,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,3,0.071,0.065,0.0715,3,0.091,0.06975,0.7805,3,0.020000000000000004,-0.023499999999999993,1.411
+1,aggressive,3,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,3,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,15.985405405405404,15.565490906456052,16.058745483451364,3,15.4343163538874,15.232791600124292,15.580842387470017,3,-0.2580369843527688,-0.6977692076099267,-0.11430956114551805
+1,aggressive,3,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.15963086394434928,0.1554752793636378,0.16063174528816743,3,0.1555902226723059,0.15336360161283916,0.15713882349005176,3,-0.0009434396365516629,-0.0060424039596796986,-0.0001827142295539319
+1,aggressive,3,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.93,46.92,46.985,3,521.75,518.7149999999999,522.29,3,474.82,468.63999999999993,475.9200000000001
+1,aggressive,3,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,37.0,36.5,37.0,3,36.0,36.0,36.0,3,-1.0,-1.0,0.0
+1,aggressive,3,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,8.02,7.385,8.6,3,10.0,9.105,12.8,3,0.8200000000000003,0.19000000000000128,8.85
+1,aggressive,3,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.057999999999999996,0.055999999999999994,0.057999999999999996,3,0.0515,0.05075,0.0535,3,-0.003999999999999997,-0.006500000000000006,-0.0024999999999999953
+1,aggressive,3,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,3,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,3,4.15,4.11,4.4350000000000005,3,4.63,4.075,5.455,3,0.47999999999999954,-0.5500000000000003,1.5600000000000005
+1,aggressive,3,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,3,1.715,1.641,1.724,3,1.6855,1.5382500000000001,1.71225,3,-0.02950000000000008,-0.34199999999999986,0.17199999999999993
+1,aggressive,3,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,aggressive,3,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.58,2.506666666666667,2.6575,3,5.683333333333334,5.675833333333333,5.810833333333333,3,3.2500000000000004,2.9333333333333336,3.3583333333333334
+1,aggressive,3,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025654628600351434,0.02498099884186266,0.02646002367458123,3,0.05654140126964458,0.056035178523111615,0.057715998299506854,3,0.03122158669320476,0.029275982520833552,0.03323596672901769
+1,aggressive,3,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.16,46.16,46.2,3,487.65,487.475,487.765,3,441.40999999999997,441.14,441.72
+1,aggressive,3,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,11.713157894736842,11.642389758179231,11.807930298719771,0,,,
+1,aggressive,3,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,5.512162162162162,5.5094594594594595,5.66529160739687,0,,,
+1,aggressive,3,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,20.6,13.9625,29.4375,0,,,
+1,aggressive,3,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,94.1093023255814,93.97906976744186,96.59783298097253,0,,,
+1,aggressive,3,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.533333333333333,9.4625,9.554166666666667,0,,,
+1,aggressive,3,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,4.008333333333334,3.937500000000001,4.029166666666667,0,,,
+1,aggressive,3,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,aggressive,3,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,stealth,0,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,0,,,,0,,,
+1,stealth,0,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+1,stealth,0,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,0,,,,0,,,
+1,stealth,0,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,0,,,,0,,,
+1,stealth,0,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,0,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,0,,,,0,,,
+1,stealth,0,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,0,,,,0,,,
+1,stealth,0,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,0,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,0,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,97.94652568346201,97.77354723057861,98.19892013553547,3,98.32154175298898,97.91677910747387,98.50317555104112,3,-0.12977283461994205,-0.4345092215032338,1.0842405713980412
+1,stealth,0,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,0,ping_victim_n,ping via vittima: campioni,0,3,989.0,989.0,989.5,3,989.0,989.0,989.0,3,0.0,-1.0,0.0
+1,stealth,0,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,8.54,8.34,8.6,3,8.85,8.535,9.0,3,0.1899999999999995,0.08000000000000007,0.6100000000000012
+1,stealth,0,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,0.061,0.061,0.0615,3,0.064,0.0625,0.0645,3,0.0020000000000000018,0.0,0.0040000000000000036
+1,stealth,0,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,0,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,3,4.28,4.205,4.51,3,4.5,4.475,4.83,3,0.16999999999999993,-0.2400000000000002,1.0300000000000002
+1,stealth,0,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,3,0.0665,0.06275,0.06675,3,0.066,0.06575,0.07250000000000001,3,0.006500000000000006,-0.0005000000000000004,0.011999999999999997
+1,stealth,0,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,0,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,2.383573141486811,2.37712829736211,2.40734412470024,3,5.581175059952039,5.527338129496403,5.597781774580335,3,3.197601918465228,3.0423860911270992,3.243705035971223
+1,stealth,0,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.0238453577288873,0.023813638371562078,0.024071216948888464,3,0.05589480306758361,0.05541708333300077,0.05594195972231163,3,0.03204944533869632,0.03064228742952831,0.03220719736280278
+1,stealth,0,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.2,46.18,46.230000000000004,3,487.99,487.45500000000004,488.055,3,441.83000000000004,440.72,441.86
+1,stealth,0,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,36.0,36.0,36.5,3,36.0,36.0,36.5,3,0.0,-1.0,1.0
+1,stealth,0,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,9.85,9.16,11.225,3,8.38,7.7250000000000005,9.440000000000001,3,-1.4699999999999989,-2.0999999999999996,-1.4000000000000004
+1,stealth,0,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.055,0.052750000000000005,0.0595,3,0.0625,0.06025,0.06375,3,0.0030000000000000027,-0.0015000000000000013,0.014499999999999999
+1,stealth,0,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,0,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,3,5.49,4.755,5.585,3,3.9,3.815,4.675,3,-0.22999999999999954,-1.7600000000000002,-0.11999999999999966
+1,stealth,0,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,3,1.8595000000000002,1.8050000000000002,1.8610000000000002,3,1.7695,0.901,1.86575,3,0.018999999999999906,-1.8270000000000002,0.09949999999999992
+1,stealth,0,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,0,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.591666666666667,2.575,2.595833333333333,3,5.671666666666666,5.59,5.726666666666667,3,3.079999999999999,2.9083333333333337,3.223333333333334
+1,stealth,0,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025956476509747046,0.02579324086021395,0.025960314054208553,3,0.05689016743904857,0.056560781452686934,0.057364945173448104,3,0.03093369092930152,0.03026724386765523,0.03220971769716678
+1,stealth,0,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.2,46.18,46.230000000000004,3,487.99,487.45500000000004,488.055,3,441.83000000000004,440.72,441.86
+1,stealth,0,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,9.609609609609612,9.517267267267268,9.611411411411414,0,,,
+1,stealth,0,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,4.054354354354355,4.036486486486487,4.0593093093093096,0,,,
+1,stealth,0,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,0,,,,0,,,
+1,stealth,0,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,0,,,,0,,,
+1,stealth,0,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.675,9.4375,9.725000000000001,0,,,
+1,stealth,0,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.9916666666666667,3.9375,4.120833333333333,0,,,
+1,stealth,0,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,stealth,0,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,stealth,1,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,34.38914027149321,33.710407239819006,37.37394233305602,0,,,
+1,stealth,1,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,1,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,1,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,0.28953906629894327,0.2874006118165957,0.4678659602194707,0,,,
+1,stealth,1,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,3929.0,3923.5,4152.5,0,,,
+1,stealth,1,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,83.0,76.0,184.0,0,,,
+1,stealth,1,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,77.0,74.5,83.5,0,,,
+1,stealth,1,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,49.94805194805195,48.901803751803754,50.20319264069264,0,,,
+1,stealth,1,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,0.0,0.0,0.5,0,,,
+1,stealth,1,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,71.0,70.0,78.5,0,,,
+1,stealth,1,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,23072.0,21857.0,24786.5,0,,,
+1,stealth,1,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,9.868421052631579,8.881578947368421,10.526315789473685,0,,,
+1,stealth,1,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,1.053811659192825,1.0495302639855528,1.2441003997321591,0,,,
+1,stealth,1,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,15.53956834532374,8.252636716923353,16.321478065875333,0,,,
+1,stealth,1,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,71.66128118858056,70.32589338725838,74.30998805373648,0,,,
+1,stealth,1,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+1,stealth,1,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.8888888888888888,0.8569444444444444,0.8908730158730158,0,,,
+1,stealth,1,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.01812149055640633,0.016944657526832052,0.01987774705982699,0,,,
+1,stealth,1,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,71.0,70.0,78.0,0,,,
+1,stealth,1,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,26.0,19.0,49.0,0,,,
+1,stealth,1,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.014853556485355648,0.013147222613428943,0.015930179603222044,0,,,
+1,stealth,1,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.006718346253229974,0.004748383592000493,0.012545189967645863,0,,,
+1,stealth,1,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,97.96580374566673,97.53323536559378,98.09199035241232,3,41.62883277679926,35.82776415584938,42.037682544105266,3,-56.589344182358644,-67.93910821076723,-54.654134674109564
+1,stealth,1,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,80.42431135839811,79.39547088860792,82.2926835680635,3,22.517157844468514,16.57107370980672,22.795397329443105,3,-61.08741896331118,-69.79932178325319,-55.84947257434921
+1,stealth,1,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,80.54188709947705,80.28876146606979,80.91039775755024,3,96.15085571395028,95.1684282247254,96.40419696701545,3,14.87194729832683,13.64411363602349,16.62190238741809
+1,stealth,1,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,133.21186088464276,132.91895905957284,133.22546839342704,3,66.93595394738954,60.874459052126326,67.52260471664349,3,-65.69010328711342,-78.39889672777966,-65.12982041631385
+1,stealth,1,ping_victim_n,ping via vittima: campioni,0,3,657.0,657.0,658.5,3,659.0,658.0,661.0,3,0.0,-1.0,6.0
+1,stealth,1,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,14.3,13.5,14.4,3,19.2,18.95,19.95,3,6.0,4.699999999999999,6.399999999999999
+1,stealth,1,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,2.79,2.79,2.8200000000000003,3,0.082,0.079,0.08399999999999999,3,-2.708,-2.774,-2.704
+1,stealth,1,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,1,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,3,6.86,6.86,7.33,3,12.4,11.25,14.100000000000001,3,5.54,3.2399999999999993,8.0
+1,stealth,1,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,3,0.083,0.07500000000000001,0.08449999999999999,3,0.09,0.081,0.0915,3,0.0040000000000000036,-0.010999999999999996,0.025999999999999995
+1,stealth,1,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,1,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,6.564732547597461,6.537615142577011,6.584315503173164,3,9.645158371040724,9.576787330316742,9.675990316579608,3,3.0412599122918573,2.9979185520361993,3.142089714521032
+1,stealth,1,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.06562245478101185,0.06536983270975204,0.06581658566529894,3,0.09623707956471676,0.09585483045599234,0.09659633986861965,3,0.030355370708775697,0.030226363015130722,0.031333145391510706
+1,stealth,1,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.4,46.39,46.41,3,515.64,514.69,515.675,3,469.24,467.32,469.33000000000004
+1,stealth,1,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,37.0,36.5,37.0,3,36.0,35.5,36.0,3,-1.0,-1.0,-1.0
+1,stealth,1,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,7.49,7.36,8.52,3,8.38,8.27,9.49,3,0.8900000000000006,-1.3900000000000006,3.369999999999999
+1,stealth,1,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.054,0.05,0.056499999999999995,3,0.053,0.05225,0.053,3,-0.0010000000000000009,-0.005999999999999998,0.005499999999999998
+1,stealth,1,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,1,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,3,6.04,4.92,10.57,3,5.55,5.055,6.085,3,-0.4900000000000002,-8.48,0.7599999999999998
+1,stealth,1,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,3,1.55,1.5462500000000001,1.69725,3,1.444,0.744,1.5185,3,-0.1060000000000001,-1.8005,0.05049999999999999
+1,stealth,1,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,1,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.566666666666667,2.533333333333333,2.594808743169399,3,5.456666666666666,5.421666666666667,5.510833333333332,3,2.956666666666666,2.7637158469945367,2.9983333333333326
+1,stealth,1,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025654603172505334,0.0253201650797983,0.02592968858604381,3,0.05553352138580804,0.0552066470297126,0.056377612844998495,3,0.02989404568652589,0.02932874738622576,0.03156710113168361
+1,stealth,1,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.15,46.15,46.16,3,488.35,488.07000000000005,488.68,3,442.20000000000005,441.62,442.86
+1,stealth,1,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,11.39547511312217,11.346392265081265,11.41447963800905,0,,,
+1,stealth,1,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,5.452488687782806,5.360325061380191,5.494796380090498,0,,,
+1,stealth,1,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,22.818518518518523,21.126759259259263,23.082473544973546,0,,,
+1,stealth,1,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,57.193150684931496,57.067130898021304,58.25775955299207,0,,,
+1,stealth,1,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.316666666666668,9.266666666666667,9.3375,0,,,
+1,stealth,1,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,4.0,3.9416666666666673,4.0249999999999995,0,,,
+1,stealth,1,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,stealth,1,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,stealth,2,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,50.649350649350644,50.54019256605463,54.72381695557661,0,,,
+1,stealth,2,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,2,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,2,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,0.7825287642210563,0.7323410820812265,1.0890866446747915,0,,,
+1,stealth,2,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,10471.0,10424.0,11118.5,0,,,
+1,stealth,2,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,176.0,166.5,377.0,0,,,
+1,stealth,2,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,239.0,235.0,259.5,0,,,
+1,stealth,2,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,42.41991341991342,41.90638528138528,42.7873625676973,0,,,
+1,stealth,2,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,15.0,12.0,16.0,0,,,
+1,stealth,2,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,182.0,174.0,193.5,0,,,
+1,stealth,2,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,62197.0,61501.5,67099.0,0,,,
+1,stealth,2,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,16.44736842105263,16.11842105263158,18.092105263157894,0,,,
+1,stealth,2,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,2.761904761904762,2.693452380952381,2.9796648273043123,0,,,
+1,stealth,2,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,13.270390768423812,9.752593347992427,21.432147641648882,0,,,
+1,stealth,2,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,74.96324664895917,74.71913215161638,78.1690533790073,0,,,
+1,stealth,2,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+1,stealth,2,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.8043478260869565,0.7125187406296851,0.8121739130434783,0,,,
+1,stealth,2,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.015948811001814535,0.015539212285141633,0.015963526697575635,0,,,
+1,stealth,2,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,167.0,162.0,177.5,0,,,
+1,stealth,2,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,110.0,90.0,127.0,0,,,
+1,stealth,2,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.02240495769276606,0.021991373843634268,0.02269594064954889,0,,,
+1,stealth,2,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.010648596321393998,0.008329105853004691,0.01221556921735856,0,,,
+1,stealth,2,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,100.0,100.0,100.0,3,36.03886035713518,29.67046864700154,36.41819146985868,3,-63.96113964286482,-76.6979230631321,-63.202477417417825
+1,stealth,2,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,94.10223911293748,93.62805376729895,94.39356922401983,3,24.360424298795994,16.89368790503257,26.032918285693437,3,-69.74181481414149,-85.25794782383302,-65.44845614906956
+1,stealth,2,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,60.79249726845799,60.6414289606448,61.78498126077423,3,91.31540971178039,90.7996687244044,92.0147481825093,3,29.936621400147708,29.4914304685704,30.825049058948785
+1,stealth,2,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,163.60496683836368,162.8352848476572,163.60512429569906,3,70.95939313041436,62.936273685100474,72.25443230170274,3,-92.64557370794932,-107.15244861716408,-90.05581028004332
+1,stealth,2,ping_victim_n,ping via vittima: campioni,0,3,691.0,681.5,696.5,3,693.0,692.0,693.0,3,0.0,-9.0,21.0
+1,stealth,2,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,16.0,15.15,16.15,3,33.7,33.3,48.45,3,19.400000000000002,16.9,46.900000000000006
+1,stealth,2,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,3.27,3.25,3.4850000000000003,3,1.44,0.7775,1.455,3,-2.2300000000000004,-3.1149999999999998,-1.83
+1,stealth,2,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,2,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,3,8.35,7.734999999999999,10.875,3,13.6,12.95,14.399999999999999,3,6.4799999999999995,-1.0999999999999996,6.85
+1,stealth,2,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,3,0.078,0.07050000000000001,0.07925,3,0.06,0.059,0.06625,3,-0.019999999999999997,-0.020500000000000004,0.009499999999999995
+1,stealth,2,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,2,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,13.186351471900089,13.019755822530133,13.552166406009416,3,13.827437446074201,13.760156491277444,13.917465493062942,3,0.5065240645805975,0.08951219993293513,0.9742772729140263
+1,stealth,2,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.13199705851926344,0.1303408576771008,0.1355869911029385,3,0.1385109331473688,0.13820834796060683,0.1390735725997,3,0.005908704254581454,0.0004592883654175872,0.009826276312430604
+1,stealth,2,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.92,46.805,47.055,3,519.71,517.77,526.35,3,472.79,469.14000000000004,485.8
+1,stealth,2,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,37.0,36.0,37.5,3,36.0,36.0,36.0,3,-1.0,-2.0,1.0
+1,stealth,2,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,9.79,9.29,9.895,3,7.76,7.285,8.69,3,-1.0299999999999994,-3.1900000000000004,-0.16999999999999993
+1,stealth,2,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.065,0.06,0.0665,3,0.0595,0.055999999999999994,0.06,3,-0.004500000000000004,-0.015500000000000007,0.004499999999999997
+1,stealth,2,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,2,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,3,4.93,4.38,6.8549999999999995,3,4.45,4.085,4.875,3,-1.2099999999999995,-4.329999999999999,1.4699999999999998
+1,stealth,2,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,3,1.697,1.537,1.77525,3,1.764,1.5122499999999999,1.7810000000000001,3,0.10099999999999998,-0.593,0.387
+1,stealth,2,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,2,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.665573770491803,2.6044535519125684,2.999453551912568,3,5.58,5.569166666666667,5.639166666666666,3,3.015,2.2466666666666666,3.0327595628415303
+1,stealth,2,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.02565809327993769,0.025255843290191683,0.029456910525070247,3,0.056907810589434775,0.056237278240228936,0.05721901336348685,3,0.029908652611085412,0.023652082819231972,0.032676622837093244
+1,stealth,2,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.2,46.19,46.24,3,487.81,487.81,488.02,3,441.63,441.61,441.95000000000005
+1,stealth,2,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,11.723605150214594,11.719594782899506,11.85404395441764,0,,,
+1,stealth,2,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,5.712121212121213,5.628378202627131,5.771146812957158,0,,,
+1,stealth,2,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,23.727586206896554,23.2866191904048,24.467793103448276,0,,,
+1,stealth,2,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,77.07692307692307,76.32057832678271,78.28162393162393,0,,,
+1,stealth,2,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.700000000000001,9.525,9.700000000000001,0,,,
+1,stealth,2,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,4.033333333333332,3.9875,4.120833333333334,0,,,
+1,stealth,2,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,stealth,2,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,stealth,3,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,58.54700854700855,57.579289397471214,62.32071457393346,0,,,
+1,stealth,3,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,3,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+1,stealth,3,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,1.1095397695559788,1.0755912603532425,1.1360447317011482,0,,,
+1,stealth,3,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,17510.0,17137.0,17745.0,0,,,
+1,stealth,3,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,216.0,200.5,242.5,0,,,
+1,stealth,3,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,415.0,413.0,438.0,0,,,
+1,stealth,3,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,40.1338199513382,39.36734381514849,40.90305455398235,0,,,
+1,stealth,3,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,18.0,16.0,24.5,0,,,
+1,stealth,3,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,255.0,232.0,257.5,0,,,
+1,stealth,3,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,102971.0,101291.0,107675.0,0,,,
+1,stealth,3,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,22.36842105263158,20.394736842105264,24.671052631578945,0,,,
+1,stealth,3,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,3.731404958677686,3.5781488312701732,4.213993077629441,0,,,
+1,stealth,3,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,23.752695902228613,20.09378244757525,24.44002849034152,0,,,
+1,stealth,3,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,76.45050932744232,75.60622723826027,79.16922406066085,0,,,
+1,stealth,3,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+1,stealth,3,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.7027027027027026,0.5656370656370656,0.7263513513513513,0,,,
+1,stealth,3,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.01307824100513992,0.011961812382436479,0.013607839185461872,0,,,
+1,stealth,3,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,229.0,212.0,233.0,0,,,
+1,stealth,3,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,188.0,146.0,204.5,0,,,
+1,stealth,3,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.029472329472329473,0.025608154031436813,0.029831706137438622,0,,,
+1,stealth,3,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.010460134646414066,0.0082211515912542,0.011827870045920192,0,,,
+1,stealth,3,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,99.70640077811608,99.70377524163229,99.85320038905803,3,35.16170006960211,29.454705718784837,38.178348978053634,3,-64.53944963554639,-75.95868941014851,-58.805002113494844
+1,stealth,3,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,96.38212181736934,96.23896250916826,97.10730367592598,3,23.67156282022423,18.469670202820907,26.076320974903737,3,-72.42424038074296,-83.11434423195176,-69.35140640489936
+1,stealth,3,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,53.04859957626514,52.541765913455386,53.15551689777071,3,89.25352691303145,87.5717016070127,90.80698887144752,3,37.21859466238582,32.62744208171769,39.31185125359843
+1,stealth,3,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,173.77493028023022,173.68746479369005,173.9414012822566,3,80.63323091116891,71.9311959500603,82.29965118674302,3,-93.47464137311405,-110.3708383181982,-89.80885881791309
+1,stealth,3,ping_victim_n,ping via vittima: campioni,0,3,698.0,697.0,700.5,3,698.0,696.0,710.5,3,0.0,-2.0,20.0
+1,stealth,3,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,17.7,17.049999999999997,19.2,3,58.6,51.7,58.75,3,40.900000000000006,24.099999999999998,42.5
+1,stealth,3,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,3.67,3.55,3.6925,3,2.475,2.475,2.5125,3,-1.12,-1.2399999999999998,-0.9550000000000001
+1,stealth,3,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,3,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,3,10.4,9.51,11.2,3,24.2,18.85,24.6,3,12.2,4.880000000000001,14.6
+1,stealth,3,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,3,0.071,0.06825,0.077,3,0.071,0.06725,0.074,3,-0.0020000000000000018,-0.01200000000000001,0.006000000000000005
+1,stealth,3,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,3,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,18.87798796216681,18.79849952243038,18.879755315557315,3,17.687339606501283,17.581489786735364,17.6881715214637,3,-1.1941830624465375,-1.2433711157245035,-1.1889845257406932
+1,stealth,3,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.188940628237038,0.188067155863906,0.1889452348818064,3,0.1774409767642904,0.1770180727555094,0.17745670743801512,3,-0.011477403414834941,-0.01149965147274759,-0.010598514744045634
+1,stealth,3,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.94,46.91,46.985,3,527.64,524.3199999999999,531.3,3,480.7,474.12,487.93000000000006
+1,stealth,3,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,36.0,36.0,36.0,3,36.0,35.5,36.0,3,0.0,-1.0,0.0
+1,stealth,3,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,8.65,8.555,10.075,3,8.37,8.235,9.335,3,-0.5500000000000007,-1.1999999999999993,-0.09000000000000163
+1,stealth,3,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.056999999999999995,0.05424999999999999,0.0595,3,0.058499999999999996,0.058249999999999996,0.05975,3,0.0010000000000000009,-0.0010000000000000009,0.006999999999999999
+1,stealth,3,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,3,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,3,4.2,3.97,4.275,3,5.73,4.75,7.3100000000000005,3,1.9900000000000002,-0.5799999999999996,4.69
+1,stealth,3,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,3,1.5805,0.8295,1.6105,3,1.8905,1.8235000000000001,2.306,3,0.25,0.17599999999999993,2.6430000000000002
+1,stealth,3,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+1,stealth,3,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.5933333333333333,2.578333333333333,2.5966666666666667,3,5.6,5.578333333333333,5.613333333333333,3,3.0066666666666664,2.993333333333333,3.0266666666666664
+1,stealth,3,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.02562615366722823,0.025618078760770397,0.025795324407608938,3,0.05620197284507899,0.056065228324804706,0.05622896515051891,3,0.0303023301373022,0.030237477697089343,0.030645953601646257
+1,stealth,3,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.19,46.155,46.215,3,487.91,487.77,488.125,3,441.79,441.39,442.15
+1,stealth,3,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,12.232231404958677,12.162682226084488,12.347098608462245,0,,,
+1,stealth,3,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,6.183884297520661,6.010182492107971,6.189591721409903,0,,,
+1,stealth,3,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,25.314285714285713,24.842370129870126,26.22200772200772,0,,,
+1,stealth,3,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,93.98759124087591,92.65450990615224,95.57992700729926,0,,,
+1,stealth,3,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.191666666666668,9.1125,9.225000000000001,0,,,
+1,stealth,3,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.866666666666667,3.825,3.908333333333333,0,,,
+1,stealth,3,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+1,stealth,3,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,0,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,0,,,,0,,,
+2,aggressive,0,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+2,aggressive,0,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,0,,,,0,,,
+2,aggressive,0,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,0,,,,0,,,
+2,aggressive,0,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,0,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,0,,,,0,,,
+2,aggressive,0,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,0,,,,0,,,
+2,aggressive,0,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,0,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,0,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,98.94667419184574,98.87266134202869,99.05539491255192,3,99.77251702879475,99.45193151710593,100.00833083764874,3,0.9738685365831117,0.18467181357137008,1.0800290132446548
+2,aggressive,0,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,0,ping_victim_n,ping via vittima: campioni,0,3,1153.0,1153.0,1153.5,3,1153.0,1153.0,1153.0,3,0.0,-1.0,0.0
+2,aggressive,0,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,8.38,8.175,8.435,3,8.68,8.370000000000001,8.805,3,0.1899999999999995,0.09000000000000075,0.5499999999999989
+2,aggressive,0,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,0.062,0.062,0.062,3,0.065,0.063,0.065,3,0.0030000000000000027,-0.0010000000000000009,0.0030000000000000027
+2,aggressive,0,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,0,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,0,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,0,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,0,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,2.383573141486811,2.37712829736211,2.40734412470024,3,5.581175059952039,5.527338129496403,5.597781774580335,3,3.197601918465228,3.0423860911270992,3.243705035971223
+2,aggressive,0,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.0238453577288873,0.023813638371562078,0.024071216948888464,3,0.05589480306758361,0.05541708333300077,0.05594195972231163,3,0.03204944533869632,0.03064228742952831,0.03220719736280278
+2,aggressive,0,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.2,46.18,46.230000000000004,3,487.99,487.45500000000004,488.055,3,441.83000000000004,440.72,441.86
+2,aggressive,0,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,42.0,42.0,42.5,3,42.0,42.0,42.5,3,0.0,-1.0,1.0
+2,aggressive,0,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,7.44,7.220000000000001,8.040000000000001,3,7.97,7.465,8.145,3,-0.040000000000000036,-0.6700000000000008,0.8799999999999999
+2,aggressive,0,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.055,0.05325,0.06,3,0.0635,0.06075,0.06425,3,0.0030000000000000027,-0.0015000000000000013,0.013500000000000005
+2,aggressive,0,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,0,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,0,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,0,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,0,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.591666666666667,2.575,2.595833333333333,3,5.671666666666666,5.59,5.726666666666667,3,3.079999999999999,2.9083333333333337,3.223333333333334
+2,aggressive,0,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025956476509747046,0.02579324086021395,0.025960314054208553,3,0.05689016743904857,0.056560781452686934,0.057364945173448104,3,0.03093369092930152,0.03026724386765523,0.03220971769716678
+2,aggressive,0,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.2,46.18,46.230000000000004,3,487.99,487.45500000000004,488.055,3,441.83000000000004,440.72,441.86
+2,aggressive,0,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,9.250390390390391,9.17837837837838,9.276846846846848,0,,,
+2,aggressive,0,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,3.605825825825826,3.5796996996996997,3.620810810810811,0,,,
+2,aggressive,0,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,0,,,,0,,,
+2,aggressive,0,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,0,,,,0,,,
+2,aggressive,0,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.326666666666664,9.129166666666666,9.344166666666666,0,,,
+2,aggressive,0,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.6049999999999995,3.5108333333333333,3.6174999999999997,0,,,
+2,aggressive,0,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,0,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,5,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,37.72151898734177,33.417721518987335,41.040246673158066,0,,,
+2,aggressive,5,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,5,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,5,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,1.1500583544473186,1.0418428759279503,2.404179907553355,0,,,
+2,aggressive,5,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,7959.0,7369.0,8485.0,0,,,
+2,aggressive,5,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,60.0,53.0,341.0,0,,,
+2,aggressive,5,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,139.0,119.5,151.5,0,,,
+2,aggressive,5,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,60.80335115864527,57.83364926353316,60.82821498818963,0,,,
+2,aggressive,5,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,5,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,46.0,45.0,53.0,0,,,
+2,aggressive,5,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,32173.0,28044.5,35309.0,0,,,
+2,aggressive,5,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,3.1315900981266727,2.795948557835266,3.455597680642284,0,,,
+2,aggressive,5,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,0.2582278481012658,0.22531645569620254,0.3573190522557611,0,,,
+2,aggressive,5,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,1.206000801533246,0.6098450277344533,1.5185176301969143,0,,,
+2,aggressive,5,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,57.44219541682562,51.53501968338762,61.44330858799469,0,,,
+2,aggressive,5,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+2,aggressive,5,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.19047619047619047,0.09523809523809523,0.2876231527093596,0,,,
+2,aggressive,5,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.006616259809970837,0.006110195857683753,0.008108126787652412,0,,,
+2,aggressive,5,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,46.0,45.0,53.0,0,,,
+2,aggressive,5,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,59.0,52.0,63.5,0,,,
+2,aggressive,5,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.012678948950869361,0.01174602304457624,0.015433986655175399,0,,,
+2,aggressive,5,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.00771076787487886,0.00638058750439402,0.010786609788497385,0,,,
+2,aggressive,5,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,96.81016641472392,96.61753254509597,97.2426505710848,3,19.564484593306737,14.630245596861883,26.989902656640748,3,-76.86041408216127,-87.1141598143069,-63.259814007470894
+2,aggressive,5,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,74.76810698665454,73.15724168429279,75.14769273350112,3,8.448482571283835,4.567819645956685,16.557217488260694,3,-63.09789381064719,-74.84012175971816,-50.10215458141699
+2,aggressive,5,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,79.74851569355727,79.62074756477972,80.62994485485345,3,86.37796651040203,85.34563997368437,86.44403244358688,3,4.866592494252387,4.564797743409443,7.017118940769549
+2,aggressive,5,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,589.9524354917069,587.0810611421892,590.4936095567998,3,223.00846012499812,197.3609517897933,268.3551995012307,3,-368.0263234968945,-412.49624333808316,-276.2504966142436
+2,aggressive,5,ping_victim_n,ping via vittima: campioni,0,3,268.0,267.5,270.5,3,274.0,271.0,274.5,3,7.0,-5.0,7.0
+2,aggressive,5,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,18.2,17.6,18.5,3,25.4,23.7,37.15,3,8.399999999999999,3.1999999999999993,30.7
+2,aggressive,5,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,2.455,2.4425,2.5625,3,0.0925,0.087,0.83625,3,-2.3375000000000004,-2.5885,-0.875
+2,aggressive,5,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,5,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,5,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,5,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,5,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,12.89212598425197,12.883435441105576,13.065696499979389,3,19.509848484848483,19.467868404860788,19.792970514917815,3,6.617722500596512,6.186621309166291,7.201347647027966
+2,aggressive,5,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.12901122274908516,0.1287219990669292,0.13075626602471277,3,0.1966775601701356,0.195725035955935,0.20004457524064634,3,0.06576128899264924,0.06417625086979523,0.07497881492638384
+2,aggressive,5,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,47.56,47.555,47.565,3,528.85,526.185,530.825,3,481.3,475.95,485.23999999999995
+2,aggressive,5,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,42.0,42.0,42.5,3,43.0,42.5,43.0,3,0.0,0.0,1.0
+2,aggressive,5,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,8.2,7.625,8.695,3,7.84,7.525,8.094999999999999,3,-0.9899999999999993,-1.3499999999999996,1.2999999999999998
+2,aggressive,5,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.055,0.05475,0.056999999999999995,3,0.053,0.051000000000000004,0.055,3,-0.0020000000000000018,-0.005499999999999998,-0.001999999999999995
+2,aggressive,5,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,5,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,5,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,5,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,5,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.533333333333333,2.5133333333333336,2.5491666666666664,3,5.598333333333333,5.476666666666667,5.652445355191256,3,3.033333333333333,2.8616666666666677,3.1732240437158463
+2,aggressive,5,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025295624210523976,0.02513181605203222,0.025462357839126287,3,0.05556384764734725,0.05540849447882282,0.05572016621886251,3,0.030268223436823276,0.030247393322649165,0.03028513341675793
+2,aggressive,5,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.12,46.06,46.144999999999996,3,487.29,487.19,487.625,3,441.12,441.09,441.84
+2,aggressive,5,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,13.970126582278478,13.809113924050632,14.132370983446933,0,,,
+2,aggressive,5,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,5.388860759493671,5.3768662771827325,5.4250632911392405,0,,,
+2,aggressive,5,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,66.20727011494253,60.065063628899836,77.62696839080459,0,,,
+2,aggressive,5,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,105.71959323648487,104.54310837356658,107.87118846777221,0,,,
+2,aggressive,5,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.063333333333333,9.0075,9.148333333333332,0,,,
+2,aggressive,5,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.495,3.4491666666666667,3.5216666666666665,0,,,
+2,aggressive,5,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,5,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,10,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,52.41379310344827,51.97160243407707,54.84326018808777,0,,,
+2,aggressive,10,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,10,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,10,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,2.6920141808310394,2.513853222582012,2.934732619023723,0,,,
+2,aggressive,10,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,20082.0,19742.5,20847.0,0,,,
+2,aggressive,10,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,113.0,99.5,193.5,0,,,
+2,aggressive,10,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,418.0,415.0,450.5,0,,,
+2,aggressive,10,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,47.99149746625945,46.275220426311094,48.234509009050534,0,,,
+2,aggressive,10,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,5.0,2.5,8.5,0,,,
+2,aggressive,10,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,95.0,93.0,114.0,0,,,
+2,aggressive,10,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,84975.0,84403.5,87995.0,0,,,
+2,aggressive,10,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,5.184126984126985,5.1465702568568314,5.38533366403068,0,,,
+2,aggressive,10,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,0.5954022988505747,0.5694658553076403,0.5977011494252873,0,,,
+2,aggressive,10,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,9.28770232751396,7.3543244838978765,9.462975681074067,0,,,
+2,aggressive,10,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,63.24107683990142,62.936003598480546,65.32790296771542,0,,,
+2,aggressive,10,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+2,aggressive,10,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.175,0.0875,0.17916666666666664,0,,,
+2,aggressive,10,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.0050676203910735625,0.004960762880605681,0.005286975660077969,0,,,
+2,aggressive,10,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,91.0,90.5,106.0,0,,,
+2,aggressive,10,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,288.0,258.0,317.5,0,,,
+2,aggressive,10,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.015732900864887565,0.015401349997996328,0.015937076045281613,0,,,
+2,aggressive,10,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.013923836650380305,0.012188857099870696,0.01528816146491243,0,,,
+2,aggressive,10,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,97.73747198029824,89.01619237616241,98.86873599014912,3,19.341014000200165,15.202987379466219,19.66944821125951,3,-78.39645798009808,-80.00211757768115,-69.22995201329431
+2,aggressive,10,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,91.21056649104052,82.69242868545518,92.80307843192558,3,12.916081391755654,8.527084683044562,12.981345391475832,3,-78.16395709984451,-81.47950898105499,-70.03620290553637
+2,aggressive,10,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,67.08704201637434,67.01777687733849,70.22674092207168,3,85.60774100691653,85.29063711452365,87.07018831591088,3,18.025021483828112,15.166195797136211,18.520698990542186
+2,aggressive,10,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,725.8363771183667,686.9652654346748,734.3327913957696,3,260.3824778613576,237.68040891644392,261.94642120025503,3,-462.32601257921425,-482.44672781181504,-433.11581377945265
+2,aggressive,10,ping_victim_n,ping via vittima: campioni,0,3,303.0,303.0,333.5,3,304.0,300.5,306.5,3,-6.0,-55.0,1.0
+2,aggressive,10,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,33.7,32.8,34.400000000000006,3,77.4,58.650000000000006,107.2,3,42.300000000000004,8.0,103.3
+2,aggressive,10,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,5.109999999999999,5.035,5.3149999999999995,3,0.133,0.11075,0.1375,3,-4.967999999999999,-5.4315,-4.827
+2,aggressive,10,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,10,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,10,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,10,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,10,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,33.2647465437788,30.8161232718894,33.36586056981088,3,33.26068965517242,32.88045794975815,33.40064999190545,3,0.27586378485969476,-0.20628494067053538,4.132726244343893
+2,aggressive,10,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.33456264456558643,0.31023780442907656,0.3353558007559645,3,0.3390243102366506,0.3353526068320503,0.3412449900613766,3,0.008903025320516178,0.0028753532903079693,0.04576793913488336
+2,aggressive,10,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,48.95,48.870000000000005,48.955,3,543.44,542.34,544.115,3,494.65000000000003,492.28000000000003,495.84
+2,aggressive,10,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,42.0,42.0,42.0,3,42.0,42.0,42.0,3,0.0,0.0,0.0
+2,aggressive,10,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,7.67,7.42,8.629999999999999,3,8.54,8.205,8.809999999999999,3,0.20000000000000018,-0.5099999999999998,1.3699999999999992
+2,aggressive,10,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.0555,0.05525,0.056,3,0.057499999999999996,0.05424999999999999,0.058249999999999996,3,0.001999999999999995,-0.0040000000000000036,0.0024999999999999953
+2,aggressive,10,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,10,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,10,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,10,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,10,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.5,2.484166666666667,2.515,3,5.8083333333333345,5.724166666666667,5.893333333333334,3,3.340000000000001,3.1399999999999997,3.448333333333335
+2,aggressive,10,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.02496281799114479,0.02478425442679582,0.025129288701688658,3,0.05689638967804099,0.05657472134460315,0.05835918564975154,3,0.03229069881559414,0.031290235020020526,0.03452622220922957
+2,aggressive,10,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.18,46.105000000000004,46.205,3,488.02,487.83,488.07,3,441.78999999999996,441.61,441.94
+2,aggressive,10,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,15.668000000000003,15.562863636363637,16.154344827586208,0,,,
+2,aggressive,10,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,6.646823529411765,6.559775401069519,6.748929006085191,0,,,
+2,aggressive,10,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,120.025,113.65166666666667,131.07583333333332,0,,,
+2,aggressive,10,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,178.16764705882355,166.92287141649763,181.6135920782388,0,,,
+2,aggressive,10,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.131666666666666,9.073333333333334,9.272499999999999,0,,,
+2,aggressive,10,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.4866666666666672,3.4683333333333337,3.5125,0,,,
+2,aggressive,10,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,10,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,15,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,57.77777777777777,57.27598566308244,59.090909090909086,0,,,
+2,aggressive,15,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,15,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,aggressive,15,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,4.103846586065916,4.086513299033106,4.420632771114215,0,,,
+2,aggressive,15,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,32490.0,32416.0,33265.5,0,,,
+2,aggressive,15,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,208.0,206.5,260.0,0,,,
+2,aggressive,15,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,762.0,757.0,782.0,0,,,
+2,aggressive,15,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,42.26400501208194,42.25666518796228,42.59330273423066,0,,,
+2,aggressive,15,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,15.0,14.5,19.5,0,,,
+2,aggressive,15,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,179.0,172.5,204.5,0,,,
+2,aggressive,15,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,135081.0,133130.0,135498.0,0,,,
+2,aggressive,15,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,7.533259755758342,6.675819961138166,8.900123740405292,0,,,
+2,aggressive,15,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,1.2,1.0777777777777777,1.3868686868686868,0,,,
+2,aggressive,15,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,5.749934037769547,4.926160854726049,9.314698406100188,0,,,
+2,aggressive,15,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,65.39192875443047,65.13258273428394,65.9167078754621,0,,,
+2,aggressive,15,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+2,aggressive,15,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.05714285714285714,0.02857142857142857,0.1019047619047619,0,,,
+2,aggressive,15,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.004813879125440698,0.004726428988960248,0.005570122290220358,0,,,
+2,aggressive,15,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,155.0,153.5,185.0,0,,,
+2,aggressive,15,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,361.0,293.5,458.0,0,,,
+2,aggressive,15,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.025248076052171137,0.02254910227492763,0.025398519740920875,0,,,
+2,aggressive,15,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.01098273899094694,0.008794272014231587,0.013929802024016849,0,,,
+2,aggressive,15,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,99.1351661727621,98.95087753576138,99.46185981482381,3,19.231000875809563,16.179650387050565,19.888725889865,3,-79.90416529695253,-86.66025355859396,-78.22013799484023
+2,aggressive,15,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,96.6609156664562,96.53133508229288,96.95508769977437,3,9.330856179261524,8.99077129169655,10.580905709877179,3,-87.07089831886802,-88.59857332896097,-84.82996042596336
+2,aggressive,15,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,59.53240763232102,59.489443444511636,60.08463710965411,3,85.23555883975214,85.08750051526562,85.651908508755,3,25.492962934076836,25.43139159077066,25.703151207431127
+2,aggressive,15,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,777.7782115597414,777.6880324592878,784.0221893420062,3,286.1945275352277,286.0156685966176,298.28875013230027,3,-491.9414019017339,-504.0716395890432,-467.2148806294613
+2,aggressive,15,ping_victim_n,ping via vittima: campioni,0,3,324.0,321.5,326.5,3,325.0,320.5,335.0,3,6.0,-8.0,16.0
+2,aggressive,15,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,8115.0,5480.5,9405.0,3,367.0,315.5,461.0,3,-7748.0,-10431.0,-2291.0
+2,aggressive,15,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,10.5,10.35,13.35,3,2.05,1.9575,2.26,3,-8.45,-13.729999999999999,-8.334999999999999
+2,aggressive,15,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,15,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,15,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,15,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,0,,,,0,,,,0,,,
+2,aggressive,15,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,50.72857142857142,49.38430735930736,51.37197802197802,3,41.34850427350427,40.07677738927738,42.35493646346295,3,-10.66688034188035,-11.923520923520918,-4.678674636621658
+2,aggressive,15,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.5091439463682333,0.4971894664968155,0.5161830559656037,3,0.4356749737112307,0.4352406558608606,0.4417013245638625,3,-0.07433760835774283,-0.08754719185174326,-0.03750731120890327
+2,aggressive,15,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,50.8,50.715,50.905,3,564.8,561.97,565.2,3,514.17,508.34,514.59
+2,aggressive,15,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,42.0,42.0,42.0,3,42.0,42.0,42.5,3,0.0,0.0,1.0
+2,aggressive,15,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,8.72,8.175,9.07,3,9.76,9.059999999999999,10.33,3,2.13,-1.0600000000000005,2.1799999999999997
+2,aggressive,15,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.0635,0.06075,0.06475,3,0.061,0.058249999999999996,0.06425,3,-0.0024999999999999953,-0.0050000000000000044,0.0040000000000000036
+2,aggressive,15,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,aggressive,15,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,15,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,15,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,15,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.533333333333333,2.5041666666666664,2.631666666666667,3,5.72,5.710833333333333,5.734166666666667,3,3.215,2.9716666666666662,3.2449999999999997
+2,aggressive,15,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025318450089827867,0.024974781049303695,0.026321924494509395,3,0.057895123603743055,0.05782692223695556,0.058081410571706335,3,0.03257667351391519,0.030942298640478694,0.03312760886138855
+2,aggressive,15,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.26,46.22,46.315,3,487.49,487.21500000000003,487.815,3,441.12,440.68,441.96
+2,aggressive,15,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,17.167311827956986,17.11244379276637,17.25043369175627,0,,,
+2,aggressive,15,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,8.040000000000001,7.824141414141415,8.168333333333333,0,,,
+2,aggressive,15,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,175.44199999999998,150.46349999999998,176.44385714285713,0,,,
+2,aggressive,15,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,254.82140772798485,253.96205001783858,278.93553976242737,0,,,
+2,aggressive,15,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.396666666666667,9.3875,9.467500000000001,0,,,
+2,aggressive,15,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.6566666666666663,3.6083333333333334,3.6725,0,,,
+2,aggressive,15,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,aggressive,15,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,0,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,0,,,,0,,,
+2,stealth,0,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+2,stealth,0,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,0,,,,0,,,
+2,stealth,0,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,0,,,,0,,,
+2,stealth,0,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,0,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,0,,,,0,,,
+2,stealth,0,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,0,,,,0,,,
+2,stealth,0,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,0,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,0,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,98.94667419184574,98.87266134202869,99.05539491255192,3,99.77251702879475,99.45193151710593,100.00833083764874,3,0.9738685365831117,0.18467181357137008,1.0800290132446548
+2,stealth,0,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,0,ping_victim_n,ping via vittima: campioni,0,3,1153.0,1153.0,1153.5,3,1153.0,1153.0,1153.0,3,0.0,-1.0,0.0
+2,stealth,0,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,8.38,8.175,8.435,3,8.68,8.370000000000001,8.805,3,0.1899999999999995,0.09000000000000075,0.5499999999999989
+2,stealth,0,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,0.062,0.062,0.062,3,0.065,0.063,0.065,3,0.0030000000000000027,-0.0010000000000000009,0.0030000000000000027
+2,stealth,0,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,0,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,0,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,0,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,0,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,2.383573141486811,2.37712829736211,2.40734412470024,3,5.581175059952039,5.527338129496403,5.597781774580335,3,3.197601918465228,3.0423860911270992,3.243705035971223
+2,stealth,0,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.0238453577288873,0.023813638371562078,0.024071216948888464,3,0.05589480306758361,0.05541708333300077,0.05594195972231163,3,0.03204944533869632,0.03064228742952831,0.03220719736280278
+2,stealth,0,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,46.2,46.18,46.230000000000004,3,487.99,487.45500000000004,488.055,3,441.83000000000004,440.72,441.86
+2,stealth,0,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,42.0,42.0,42.5,3,42.0,42.0,42.5,3,0.0,-1.0,1.0
+2,stealth,0,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,7.44,7.220000000000001,8.040000000000001,3,7.97,7.465,8.145,3,-0.040000000000000036,-0.6700000000000008,0.8799999999999999
+2,stealth,0,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.055,0.05325,0.06,3,0.0635,0.06075,0.06425,3,0.0030000000000000027,-0.0015000000000000013,0.013500000000000005
+2,stealth,0,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,0,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,0,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,0,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,0,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.591666666666667,2.575,2.595833333333333,3,5.671666666666666,5.59,5.726666666666667,3,3.079999999999999,2.9083333333333337,3.223333333333334
+2,stealth,0,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025956476509747046,0.02579324086021395,0.025960314054208553,3,0.05689016743904857,0.056560781452686934,0.057364945173448104,3,0.03093369092930152,0.03026724386765523,0.03220971769716678
+2,stealth,0,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.2,46.18,46.230000000000004,3,487.99,487.45500000000004,488.055,3,441.83000000000004,440.72,441.86
+2,stealth,0,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,9.250390390390391,9.17837837837838,9.276846846846848,0,,,
+2,stealth,0,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,3.605825825825826,3.5796996996996997,3.620810810810811,0,,,
+2,stealth,0,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,0,,,,0,,,
+2,stealth,0,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,0,,,,0,,,
+2,stealth,0,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.326666666666664,9.129166666666666,9.344166666666666,0,,,
+2,stealth,0,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.6049999999999995,3.5108333333333333,3.6174999999999997,0,,,
+2,stealth,0,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,0,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,5,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,21.596638655462183,16.065809039665247,22.017831522853044,0,,,
+2,stealth,5,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,5,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,5,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,2.623294099546941,2.452855331868612,2.897423889461343,0,,,
+2,stealth,5,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,13843.0,10715.5,13882.5,0,,,
+2,stealth,5,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,1366.0,1245.5,1599.5,0,,,
+2,stealth,5,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,236.0,166.5,243.0,0,,,
+2,stealth,5,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,53.79540887363254,51.91619892478444,54.67837168623352,0,,,
+2,stealth,5,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,9.0,7.5,11.0,0,,,
+2,stealth,5,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,200.0,197.5,226.0,0,,,
+2,stealth,5,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,65542.0,47661.5,66516.0,0,,,
+2,stealth,5,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,10.424125756411694,9.286054007504738,10.568487155682757,0,,,
+2,stealth,5,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,0.6666666666666666,0.6008130081300813,0.7341736694677872,0,,,
+2,stealth,5,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,2.7049227350803484,2.595080189714232,3.718607338308545,0,,,
+2,stealth,5,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,41.196221509929764,31.914120471889248,44.06239854197081,0,,,
+2,stealth,5,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+2,stealth,5,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.9253327464955372,0.8723475799883023,0.9504350014520759,0,,,
+2,stealth,5,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.016853407877755543,0.01599771206418594,0.018758514782882426,0,,,
+2,stealth,5,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,191.0,190.0,215.0,0,,,
+2,stealth,5,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,295.0,268.0,307.0,0,,,
+2,stealth,5,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.02839532522137922,0.026158240910730508,0.0350979161619295,0,,,
+2,stealth,5,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.040609570348247304,0.03227611732122075,0.05273266719003851,0,,,
+2,stealth,5,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,92.77651131709385,92.29212411547954,93.42284401560514,3,55.691398443273116,54.437766396318125,67.05052231089145,3,-37.085112873820734,-38.62360256450208,-15.659530535606635
+2,stealth,5,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,75.415713868069,74.49035863623389,75.4449536524935,3,36.24356714814473,36.03430977454802,47.90952294571656,3,-39.17214671992428,-39.64914103596665,-13.98952466111038
+2,stealth,5,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,90.71630681098114,90.5997343287205,90.846663142164,3,97.84263418680885,96.07124556060218,97.96722338381144,3,7.11479310746715,3.8166950879356563,7.126327375827714
+2,stealth,5,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,700.5194951337528,699.696893283286,702.7830406240577,3,484.9280510224926,484.0136598160914,546.5451785168873,3,-215.59144411126022,-221.94731750467236,-90.71198542153729
+2,stealth,5,ping_victim_n,ping via vittima: campioni,0,3,834.0,831.0,845.0,3,845.0,836.5,850.0,3,0.0,-11.0,21.0
+2,stealth,5,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,17.9,17.65,17.95,3,16.9,16.799999999999997,77.45,3,-0.5,-1.3000000000000007,120.1
+2,stealth,5,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,2.83,2.7225,2.8775,3,2.31,2.27,2.415,3,-0.52,-0.6949999999999998,-0.0950000000000002
+2,stealth,5,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,5,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,5,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,5,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,5,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,16.101751459549625,15.763264031968152,16.13806060372439,3,21.31216105176664,21.13334562655446,21.4290513051041,3,5.444190098891934,4.78016045344312,5.8873844473799615
+2,stealth,5,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.1611704869753447,0.1580387571110155,0.16142136668200222,3,0.21601550123136518,0.21513875222900897,0.21703105566712236,3,0.056876123127534844,0.052589756837993024,0.06110847398467889
+2,stealth,5,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,47.64,47.605000000000004,47.675,3,530.63,529.39,536.565,3,482.92,480.51,494.93
+2,stealth,5,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,42.0,42.0,42.5,3,43.0,42.5,43.0,3,0.0,0.0,1.0
+2,stealth,5,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,10.0,9.085,10.4,3,8.52,8.065,8.535,3,-1.4499999999999993,-2.280000000000001,-0.5599999999999996
+2,stealth,5,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.06,0.057749999999999996,0.062,3,0.0615,0.057749999999999996,0.06375,3,0.0015000000000000013,-0.0015000000000000013,0.0020000000000000018
+2,stealth,5,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,5,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,5,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,5,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,5,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.5300000000000002,2.4816666666666665,2.549166666666667,3,5.663333333333333,5.539166666666667,5.675833333333333,3,3.158333333333333,2.8466666666666676,3.23
+2,stealth,5,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.02532733972559224,0.0249679918579105,0.025631747775970798,3,0.056254089317139246,0.05539675886182666,0.05670763715508632,3,0.03164544532691048,0.02860327258016472,0.03183384526744115
+2,stealth,5,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.27,46.260000000000005,46.285,3,487.47,487.175,487.55,3,441.22,440.58,441.36
+2,stealth,5,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,13.928991596638657,13.855606909430442,13.97148766823803,0,,,
+2,stealth,5,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,6.288455284552847,6.279773860763818,6.423322292482186,0,,,
+2,stealth,5,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,59.53639653882482,58.22900906380034,60.19892497100539,0,,,
+2,stealth,5,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,113.46559594001255,110.9620884547446,113.51462300771367,0,,,
+2,stealth,5,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.1,8.979166666666668,9.305833333333332,0,,,
+2,stealth,5,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.495,3.4416666666666664,3.5366666666666666,0,,,
+2,stealth,5,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,5,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,10,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,47.876851364559045,47.80367390922987,49.30427934081611,0,,,
+2,stealth,10,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,10,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,10,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,3.3458725487227836,3.1737341804066648,3.4410785851473396,0,,,
+2,stealth,10,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,58408.0,58347.5,59819.5,0,,,
+2,stealth,10,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,1148.0,994.5,1206.0,0,,,
+2,stealth,10,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,1237.0,1224.0,1278.0,0,,,
+2,stealth,10,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,46.23592844524128,46.18943862587931,46.73392594410595,0,,,
+2,stealth,10,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,37.0,35.5,49.0,0,,,
+2,stealth,10,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,692.0,661.0,735.0,0,,,
+2,stealth,10,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,277646.0,276883.5,283368.5,0,,,
+2,stealth,10,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,21.363535129442436,20.1282281478668,21.926614748462246,0,,,
+2,stealth,10,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,2.095403854346791,2.007276395258502,2.233067780831932,0,,,
+2,stealth,10,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,16.233896548043496,14.077939247364535,17.655120409665564,0,,,
+2,stealth,10,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,66.36896181988479,66.1513074740642,67.16222667684865,0,,,
+2,stealth,10,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+2,stealth,10,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.827225442509917,0.8029733325459333,0.8276349908593177,0,,,
+2,stealth,10,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.01120261075105187,0.010677828563949752,0.011405166089604868,0,,,
+2,stealth,10,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,658.0,625.5,687.5,0,,,
+2,stealth,10,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,775.0,731.0,802.0,0,,,
+2,stealth,10,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.027860213848715364,0.026928614798987456,0.028453829238219167,0,,,
+2,stealth,10,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.012752534451656536,0.012309180115650846,0.01341552902531934,0,,,
+2,stealth,10,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,97.75026299198373,96.62062574209759,98.29691750776642,3,32.85291280667308,31.628779022729795,33.913242459036,3,-64.89735018531064,-68.43892678476261,-60.51741638081252
+2,stealth,10,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,92.36711021969013,91.17295549582374,93.05022840031398,3,23.379334992458233,21.920153708729323,23.847152902647373,3,-68.98777522723191,-73.27237415593741,-65.66382995912085
+2,stealth,10,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,70.19152027562856,70.01391262367673,71.33607114454293,3,93.66351754244911,93.63973180448474,94.62533164977799,3,23.827212570724214,21.135324053063073,25.39562548147832
+2,stealth,10,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,873.9612393715204,865.263378710415,881.9199132877372,3,407.0040889515784,393.7520140770705,413.4101562997599,3,-466.95715041994197,-509.37864800139135,-436.7492944013685
+2,stealth,10,ping_victim_n,ping via vittima: campioni,0,3,985.0,964.5,992.5,3,982.0,981.0,991.5,3,16.0,-20.0,38.0
+2,stealth,10,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,41.8,37.599999999999994,45.099999999999994,3,162.0,140.5,191.5,3,128.6,70.6,179.2
+2,stealth,10,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,6.585,6.1175,6.717499999999999,3,2.52,2.2199999999999998,2.535,3,-4.3,-4.665,-3.1300000000000003
+2,stealth,10,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,10,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,10,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,10,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,10,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,38.28434844192635,38.00608635485439,38.77252872613304,3,35.52036775106082,34.16667323723254,35.59739721812944,3,-3.740341259278914,-4.914845544378167,-2.6099217567282906
+2,stealth,10,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.38575619277884515,0.3834175783360466,0.3908416182156489,3,0.3691279779389628,0.3678000003748486,0.37071683990954296,3,-0.019284169968110776,-0.023621341772329385,-0.011950985954285231
+2,stealth,10,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,48.95,48.925,48.985,3,583.36,575.9100000000001,586.06,3,534.46,519.51,539.74
+2,stealth,10,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,42.0,42.0,42.5,3,42.0,42.0,42.0,3,0.0,-1.0,0.0
+2,stealth,10,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,8.4,7.52,8.865,3,9.27,8.905,9.684999999999999,3,0.7699999999999996,0.1399999999999988,2.63
+2,stealth,10,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.059,0.055999999999999994,0.05925,3,0.06,0.057249999999999995,0.06375,3,0.0005000000000000004,-0.004499999999999997,0.014500000000000006
+2,stealth,10,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,10,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,10,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,10,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,10,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.605,2.5599999999999996,2.6291666666666664,3,5.558333333333334,5.468333333333334,5.890000000000001,3,2.9533333333333336,2.7249999999999996,3.706666666666667
+2,stealth,10,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025633656338416685,0.025287253339997286,0.02613007167374356,3,0.056565657883964414,0.05622248523781133,0.059053068617136245,3,0.03093200154554773,0.02925282558258782,0.03659962900873019
+2,stealth,10,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.18,46.16,46.225,3,487.52,487.32,487.705,3,441.38,440.94,441.62
+2,stealth,10,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,16.54203593714758,16.40357116006315,16.633875111430935,0,,,
+2,stealth,10,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,7.251358885017422,7.192097882225022,7.341166999835227,0,,,
+2,stealth,10,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,66.45615441407679,65.29175252579978,72.77718111609127,0,,,
+2,stealth,10,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,164.23380091926947,162.85738768024626,192.2708210086002,0,,,
+2,stealth,10,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.218333333333335,9.139166666666668,9.389166666666668,0,,,
+2,stealth,10,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.5583333333333336,3.525,3.601666666666667,0,,,
+2,stealth,10,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,10,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,15,mfr_active_pct_flood,round di flood con MFR attiva [%],1,0,,,,3,60.397350993377486,58.63711393512719,60.726728301969274,0,,,
+2,stealth,15,mfr_active_pct_benign,round benigni con MFR attiva (falsi pos.) [%],-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,15,mfr_flagged_rules_benign,regole flaggate da MFR in fase benigna,-1,0,,,,3,0.0,0.0,0.0,0,,,
+2,stealth,15,eviction_rate_per_s_flood,evizioni/s nel flood (reattivita' alla saturazione),1,0,,,,3,4.6986695125249325,4.598666782020797,4.759336920695766,0,,,
+2,stealth,15,evicted_rules_flood,regole evictate nel flood (totale),0,0,,,,3,106939.0,106280.5,107655.5,0,,,
+2,stealth,15,evict_msgs_strict_flood,messaggi di eviction STRICT nel flood,0,0,,,,3,1015.0,994.5,1110.0,0,,,
+2,stealth,15,evict_msgs_wildcard_flood,messaggi di eviction NON STRICT nel flood,0,0,,,,3,2589.0,2566.5,2611.5,0,,,
+2,stealth,15,rules_per_wildcard_msg_flood,regole per messaggio NON STRICT (media),0,0,,,,3,41.017359233444644,40.90574665909467,41.05080573588436,0,,,
+2,stealth,15,collateral_wildcard_flood,collaterale wildcard: regole legittime cancellate,-1,0,,,,3,119.0,109.5,120.0,0,,,
+2,stealth,15,legit_removed_flood,regole legittime rimosse (MFR + wildcard),-1,0,,,,3,1118.0,1098.5,1124.0,0,,,
+2,stealth,15,blocked_pktin_flood,Packet-In senza flow-mod (blocker) nel flood,0,0,,,,3,498633.0,494496.0,498834.0,0,,,
+2,stealth,15,real_pairs_blocked_pct_flood,% coppie MAC reali bloccate (su quelle viste),-1,0,,,,3,30.858155537615808,30.563310203040338,30.916756607284903,0,,,
+2,stealth,15,real_pairs_blocked_mean_flood,coppie MAC reali bloccate in media nello stesso round,-1,0,,,,3,2.8264264264264263,2.75427281586222,2.9521571076026523,0,,,
+2,stealth,15,benign_blocked_pct_flood,% Packet-In benigni senza flow-mod (costo),-1,0,,,,3,20.76274253855027,20.467325471480223,20.833187886553592,0,,,
+2,stealth,15,malicious_blocked_pct_flood,% Packet-In malevoli bloccati,1,0,,,,3,72.02787245914558,71.5043703889591,72.23146864627775,0,,,
+2,stealth,15,ftf_fpr_benign,FTF: falsi positivi / esecuzioni (benigno),-1,0,,,,0,,,,0,,,
+2,stealth,15,ftf_fnr_flood,FTF: falsi negativi / esecuzioni (flood),-1,0,,,,3,0.6040133477633478,0.599484184970676,0.6205331345011578,0,,,
+2,stealth,15,mfr_fdr_flood,MFR: regole flaggate che erano legittime [FDR] [%],-1,0,,,,3,0.009469731038377883,0.009172857174772767,0.009634971057220915,0,,,
+2,stealth,15,mfr_fp_count_flood,MFR: regole legittime flaggate per errore (conteggio),-1,0,,,,3,1011.0,984.5,1014.5,0,,,
+2,stealth,15,mfr_fn_count_flood,MFR: regole malevole NON flaggate (conteggio),-1,0,,,,3,1230.0,1207.0,1346.0,0,,,
+2,stealth,15,mfr_fpr_flood,MFR: regole legittime flaggate per errore [FPR],-1,0,,,,3,0.034603067218739555,0.034108845883934306,0.035153451279366886,0,,,
+2,stealth,15,mfr_fnr_flood,MFR: regole malevole lasciate in tabella [FNR],-1,0,,,,3,0.011522535580567811,0.01128879482668887,0.012472967212180289,0,,,
+2,stealth,15,occ_above80_pct_post_sat,% di tempo >=80% dopo la 1a saturazione,-1,3,99.2576210916788,97.8977425868685,99.43109770920717,3,27.79201908363238,25.962498770944123,28.73178909315577,3,-69.93301522405636,-75.12464263342294,-68.74584499842582
+2,stealth,15,occ_full_pct_post_sat,% di tempo con tabella piena (>=99%),-1,3,97.07754638420214,95.49235831610955,97.26255797605955,3,18.52346834483961,18.152488257532983,18.859975992448383,3,-78.25108592785983,-79.29603821397578,-75.38370190317734
+2,stealth,15,valid_flow_survival_pct,flow valide: sopravvivenza flood/pre [%],1,3,59.25696829102988,58.46284621082732,59.886188150163676,3,92.05539984481113,91.47723286382265,93.0879310746663,3,33.23034175220941,32.798431553781256,33.60505429522398
+2,stealth,15,invalid_flow_mean_flood,flow non valide medie in tabella nel flood,-1,3,941.5339671426894,931.4575118139862,945.3441653275685,3,407.3772664637747,388.54499047776983,408.9694112161829,3,-538.5928075438565,-571.8212526509244,-514.0037900215084
+2,stealth,15,ping_victim_n,ping via vittima: campioni,0,3,1042.0,1036.0,1057.5,3,1055.0,1054.5,1106.0,3,12.0,-18.0,127.0
+2,stealth,15,ping_victim_p95_ms,"ping via vittima, p95 [ms] (solo ricevuti)",-1,3,782.0,750.0,1103.0,3,565.0,547.0,567.5,3,-212.0,-859.0,-189.0
+2,stealth,15,ping_victim_p50_ms,"ping via vittima, mediana [ms]",-1,3,12.6,11.925,12.649999999999999,3,4.8,4.6625,5.175,3,-7.1499999999999995,-8.075,-6.45
+2,stealth,15,ping_victim_loss_pct,"ping via vittima, perdita [%]",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,15,ping_control_p95_ms,"ping via controllo, p95 [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,15,ping_control_p50_ms,"ping via controllo, mediana [ms] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,15,ping_control_loss_pct,"ping via controllo, perdita [%] (riferimento)",0,0,,,,0,,,,0,,,
+2,stealth,15,ryu_cpu_pct_mean_flood,CPU% media di Ryu nel flood,-1,3,55.987254237288134,55.36192143302534,56.06067257318952,3,45.604419525065964,43.50196966649456,46.06918466345768,3,-10.529671384024944,-14.587734429364971,-8.202638826913137
+2,stealth,15,ryu_cpu_cores_mean_flood,core medi di Ryu nel flood,-1,3,0.5535827628376857,0.5532955002568363,0.5583668144731986,3,0.485041363669221,0.46955863496706907,0.48756218802685214,3,-0.06796687400676582,-0.1090749598437945,-0.06349975045320239
+2,stealth,15,ryu_ram_max_mb_flood,RAM massima di Ryu nel flood [MB],-1,3,50.78,50.735,50.81,3,573.41,573.3199999999999,592.685,3,522.5699999999999,522.45,561.27
+2,stealth,15,ping_victim_n_benign,ping via vittima: campioni (benigno),0,3,42.0,42.0,42.5,3,43.0,42.5,43.0,3,1.0,-1.0,1.0
+2,stealth,15,ping_victim_p95_ms_benign,"ping via vittima, p95 [ms] (benigno)",-1,3,9.18,8.129999999999999,9.495000000000001,3,11.6,10.16,12.45,3,2.42,-1.0899999999999999,6.220000000000001
+2,stealth,15,ping_victim_p50_ms_benign,"ping via vittima, mediana [ms] (benigno)",-1,3,0.057999999999999996,0.05449999999999999,0.06,3,0.056,0.052500000000000005,0.057999999999999996,3,-0.001999999999999995,-0.005999999999999998,0.0020000000000000018
+2,stealth,15,ping_victim_loss_pct_benign,"ping via vittima, perdita [%] (benigno)",-1,3,0.0,0.0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0.0
+2,stealth,15,ping_control_p95_ms_benign,"ping via controllo, p95 [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,15,ping_control_p50_ms_benign,"ping via controllo, mediana [ms] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,15,ping_control_loss_pct_benign,"ping via controllo, perdita [%] (benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,15,ryu_cpu_pct_mean_benign,CPU% media di Ryu (benigno),-1,3,2.55,2.5408333333333335,2.591666666666667,3,5.538333333333332,5.5325,5.561666666666666,3,3.0066666666666655,2.893333333333334,3.035
+2,stealth,15,ryu_cpu_cores_mean_benign,core medi di Ryu (benigno),-1,3,0.025311965911037234,0.025175577088221053,0.025805337558780145,3,0.05656130468054741,0.056365604809002774,0.05688067003675721,3,0.030857939026420905,0.030262595474024354,0.032160847127562134
+2,stealth,15,ryu_ram_max_mb_benign,RAM massima di Ryu (benigno) [MB],-1,3,46.18,46.155,46.2,3,487.99,487.625,488.03999999999996,3,441.86,441.03999999999996,441.90999999999997
+2,stealth,15,prep_ftf_ms_mean_flood,"estrazione feature FTF, media [ms] (flood)",-1,0,,,,3,18.114455445544557,18.003023518568074,18.36931381548751,0,,,
+2,stealth,15,prep_mfr_ms_mean_flood,"estrazione feature MFR, media [ms] (flood)",-1,0,,,,3,8.276699669966996,8.080061546695209,8.422786921076213,0,,,
+2,stealth,15,infer_ftf_ms_mean_flood,"inferenza FTF, media [ms] (solo round eseguiti)",-1,0,,,,3,91.27773338031476,89.56338048885868,96.13031613674362,0,,,
+2,stealth,15,infer_mfr_ms_mean_flood,"inferenza MFR, media [ms] (solo round eseguiti)",-1,0,,,,3,223.54255857641607,217.01844961035636,251.30926045751667,0,,,
+2,stealth,15,prep_ftf_ms_mean_benign,"estrazione feature FTF, media [ms] (benigno)",-1,0,,,,3,9.27,9.189166666666667,9.275833333333333,0,,,
+2,stealth,15,prep_mfr_ms_mean_benign,"estrazione feature MFR, media [ms] (benigno)",-1,0,,,,3,3.4983333333333335,3.474166666666667,3.6950000000000003,0,,,
+2,stealth,15,infer_ftf_ms_mean_benign,"inferenza FTF, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,
+2,stealth,15,infer_mfr_ms_mean_benign,"inferenza MFR, media [ms] (round eseg., benigno)",-1,0,,,,0,,,,0,,,

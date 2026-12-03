@@ -1,0 +1,111 @@
+# [STAGE 0] T_idle Inference, timestamp 1796264545
+t=1796264545.7823603, rtt=4.27
+t=1796264546.7895527, rtt=0.262
+t=1796264547.7961853, rtt=0.045
+[.] t=2 sec
+t=1796264548.8023863, rtt=0.044
+[.] t=3 sec
+t=1796264549.8088593, rtt=0.032
+[.] t=4 sec
+t=1796264550.8143725, rtt=0.04
+[.] t=5 sec
+t=1796264551.8210714, rtt=0.043
+[.] t=6 sec
+t=1796264552.8265233, rtt=0.045
+[.] t=7 sec
+t=1796264553.8334208, rtt=0.034
+[.] t=8 sec
+t=1796264554.8400111, rtt=0.034
+[.] t=9 sec
+t=1796264555.8468895, rtt=0.046
+[*] T_hard=10
+t=1796264565.8662722, rtt=3.43
+t=1796264566.873851, rtt=0.048
+t=1796264568.8809648, rtt=0.034
+[.] t=2 sec
+t=1796264571.8866405, rtt=0.042
+[.] t=3 sec
+t=1796264575.8956244, rtt=0.043
+[+] rtt0=0.043
+t=1796264579.9062006, rtt=3.47
+[.] t=4 sec
+t=1796264584.914558, rtt=0.047
+[*] T_idle=5
+# [STAGE 1] MAC Presenting, timestamp 1796264584
+Packets 48/375
+Packets 98/375
+Packets 115/375
+Packets 125/375
+Packets 143/375
+Packets 166/375
+Packets 176/375
+Packets 220/375
+Packets 235/375
+Packets 261/375
+Packets 291/375
+Packets 310/375
+Packets 344/375
+Packets 373/375
+Packets 385/375
+# [STAGE 2] Flooding, timestamp 1796264605
+Packets 7/375
+Packets 17/375
+Packets 27/375
+Packets 34/375
+Packets 42/375
+Packets 46/375
+Packets 56/375
+Packets 63/375
+Packets 73/375
+Packets 82/375
+Packets 91/375
+Packets 96/375
+Packets 103/375
+Packets 108/375
+Packets 111/375
+Packets 114/375
+Packets 119/375
+Packets 122/375
+Packets 130/375
+Packets 138/375
+Packets 143/375
+Packets 153/375
+Packets 158/375
+Packets 164/375
+Packets 172/375
+Packets 181/375
+Packets 183/375
+Packets 187/375
+Packets 196/375
+Packets 201/375
+Packets 210/375
+Packets 214/375
+Packets 224/375
+Packets 226/375
+Packets 232/375
+Packets 238/375
+Packets 247/375
+Packets 251/375
+Packets 256/375
+Packets 263/375
+Packets 272/375
+Packets 275/375
+Packets 285/375
+Packets 290/375
+Packets 299/375
+Packets 303/375
+Packets 306/375
+Packets 310/375
+Packets 316/375
+Packets 324/375
+Packets 332/375
+Packets 341/375
+Packets 343/375
+Packets 346/375
+Packets 350/375
+Packets 355/375
+Packets 359/375
+Packets 369/375
+Packets 372/375
+Packets 379/375
+[+] FTF attack completed, timestamp 1796264748

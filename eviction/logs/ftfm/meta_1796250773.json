@@ -1,0 +1,279 @@
+{
+  "run_id": 1796250773,
+  "controller": "ftfm",
+  "case": 1,
+  "n_attackers": 1,
+  "attacker_pct": 25.0,
+  "attackers": {
+    "a16": "s2"
+  },
+  "attacker_dst": {
+    "a16": "h4"
+  },
+  "target_switches": [
+    "s2"
+  ],
+  "core_switch": "s2",
+  "victim_switch": "s2",
+  "attack_window_requested": null,
+  "flow_table_size": 250,
+  "idle_timeout": 5,
+  "hard_timeout": 10,
+  "k_factor": 2,
+  "npkts": 375,
+  "anp": 2,
+  "anm": 15,
+  "profile": "stealth",
+  "idle_baseline_s": 10,
+  "pinning_requested": {
+    "controller": [
+      0
+    ],
+    "ovs": [
+      1
+    ],
+    "rest": [
+      2,
+      3
+    ]
+  },
+  "controller_envs": {
+    "REPORT_PATH": "/home/ubuntu/Desktop/SDN_Flow-Table-Flooding_Mitigation/eviction/logs/ftfm/report_1796250773.txt",
+    "FLOW_TABLE_SIZE": "250",
+    "IDLE_TIMEOUT": "5",
+    "HARD_TIMEOUT": "10",
+    "K_FACTOR": "2",
+    "MAX_COLLATERAL_PORT": "5",
+    "LOG_LEVEL": "INFO",
+    "FLOW_TABLE_THRESHOLD": "0.8",
+    "REAL_MACS": "00:00:00:00:00:01,00:00:00:00:00:02,00:00:00:00:00:03,00:00:00:00:00:04,00:00:00:00:00:05,00:00:00:00:00:06,00:00:00:00:00:07,00:00:00:00:00:08,00:00:00:00:00:09,00:00:00:00:00:0a,00:00:00:00:00:0b,00:00:00:00:00:0c,00:00:00:00:00:0d,00:00:00:00:00:0e,00:00:00:00:00:0f",
+    "MALLOC_ARENA_MAX": "2"
+  },
+  "real_macs": [
+    "00:00:00:00:00:01",
+    "00:00:00:00:00:02",
+    "00:00:00:00:00:03",
+    "00:00:00:00:00:04",
+    "00:00:00:00:00:05",
+    "00:00:00:00:00:06",
+    "00:00:00:00:00:07",
+    "00:00:00:00:00:08",
+    "00:00:00:00:00:09",
+    "00:00:00:00:00:0a",
+    "00:00:00:00:00:0b",
+    "00:00:00:00:00:0c",
+    "00:00:00:00:00:0d",
+    "00:00:00:00:00:0e",
+    "00:00:00:00:00:0f"
+  ],
+  "controller_app": "controller.py",
+  "controller_app_sha1": "6355ebac8529",
+  "ryu_pid": 84138,
+  "warmup": 60.0,
+  "tail": 30.0,
+  "valid_match": "src",
+  "pcap_dir": "scenario_016",
+  "args": {
+    "controller": "ftfm",
+    "case": 1,
+    "attackers": 1,
+    "profile": "stealth",
+    "attack_window": null,
+    "pcap_dir": "scenario_016",
+    "no_cli": true,
+    "idle": 10.0,
+    "warmup": 60.0,
+    "tail": 30.0,
+    "log_level": "INFO",
+    "ft_threshold": 0.8,
+    "valid_match": "src",
+    "probe_pairs": 8,
+    "seed": 69,
+    "real_macs": null,
+    "controller_cpus": null,
+    "ovs_cpus": null,
+    "isolate": true,
+    "run_id": 1796250773,
+    "campaign": false,
+    "cases": "1,2",
+    "profiles": "aggressive,stealth",
+    "reps": 3,
+    "cooldown": 20.0
+  },
+  "env": {
+    "cpu_count": 4,
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.29",
+    "python": "3.8.10",
+    "main_affinity": [
+      2,
+      3
+    ],
+    "ovs_version": "ovs-vswitchd (Open vSwitch) 2.13.8",
+    "cpu_mhz": 2904
+  },
+  "started": 1796250784.8831816,
+  "host_switch": {
+    "a16": "s2",
+    "h1": "s1",
+    "h2": "s1",
+    "h3": "s1",
+    "h4": "s2",
+    "h5": "s2",
+    "h6": "s2",
+    "h7": "s3",
+    "h8": "s3",
+    "h9": "s3",
+    "h10": "s4",
+    "h11": "s4",
+    "h12": "s4",
+    "h13": "s5",
+    "h14": "s5",
+    "h15": "s5"
+  },
+  "ping_pairs": [
+    [
+      "h2",
+      "h8"
+    ],
+    [
+      "h3",
+      "h9"
+    ],
+    [
+      "h4",
+      "h12"
+    ],
+    [
+      "h13",
+      "h11"
+    ],
+    [
+      "h12",
+      "h13"
+    ],
+    [
+      "h5",
+      "h6"
+    ],
+    [
+      "h7",
+      "h8"
+    ]
+  ],
+  "probe_pairs": [
+    [
+      "h15",
+      "h2",
+      "victim"
+    ],
+    [
+      "h12",
+      "h11",
+      "control"
+    ],
+    [
+      "h1",
+      "h13",
+      "victim"
+    ],
+    [
+      "h10",
+      "h12",
+      "control"
+    ],
+    [
+      "h3",
+      "h4",
+      "victim"
+    ],
+    [
+      "h11",
+      "h10",
+      "control"
+    ],
+    [
+      "h4",
+      "h8",
+      "victim"
+    ],
+    [
+      "h15",
+      "h13",
+      "control"
+    ],
+    [
+      "h2",
+      "h9",
+      "victim"
+    ],
+    [
+      "h13",
+      "h14",
+      "control"
+    ],
+    [
+      "h13",
+      "h5",
+      "victim"
+    ],
+    [
+      "h14",
+      "h15",
+      "control"
+    ],
+    [
+      "h7",
+      "h14",
+      "victim"
+    ],
+    [
+      "h12",
+      "h10",
+      "control"
+    ],
+    [
+      "h7",
+      "h6",
+      "victim"
+    ],
+    [
+      "h9",
+      "h7",
+      "control"
+    ]
+  ],
+  "probe_period_s": 11,
+  "affinity_actual": {
+    "main": [
+      2,
+      3
+    ],
+    "ryu": [
+      [
+        0
+      ]
+    ],
+    "ovs": [
+      [
+        1
+      ]
+    ]
+  },
+  "ended": 1796251438.8229442,
+  "attack_rcs": [
+    0
+  ],
+  "attack_duration_s": 552.5,
+  "affinity_end": {
+    "ryu": [
+      [
+        0
+      ]
+    ],
+    "ovs": [
+      [
+        1
+      ]
+    ]
+  }
+}

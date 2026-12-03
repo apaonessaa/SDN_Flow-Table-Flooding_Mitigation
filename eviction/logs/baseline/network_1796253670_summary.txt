@@ -1,0 +1,10 @@
+Label: baseline
+Intervallo: 1.0s
+Durata: 690.7s
+s1: picco totali=53  picco valide=53
+s2: picco totali=250  picco valide=81
+s3: picco totali=42  picco valide=42
+s4: picco totali=48  picco valide=48
+s5: picco totali=47  picco valide=47
+RTT ms min/avg/p95/max: 0.022 / 5.142 / 16.385 / 120.000
+Packet loss medio: 0.0%  (pacchetti persi: 0/962)

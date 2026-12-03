@@ -105,7 +105,7 @@ class FTFUtils:
         return rtt
 
     @staticmethod
-    def estimate_hard_timeout(dst_ip: str, n: int=10, t_max: int=30) -> int:
+    def estimate_hard_timeout(dst_ip: str, n: int=10, t_max: int=10) -> int:
         threashold = 0.5
         for i in range(1, n+1):
             rtt0 = FTFUtils.measure_rtt(dst_ip)
@@ -144,7 +144,7 @@ class FTFUtils:
         return t_max
 
     @staticmethod
-    def estimate_idle_timeout(dst_ip: str, n: int=10, hard_timeout: int=30) -> int:
+    def estimate_idle_timeout(dst_ip: str, n: int=10, hard_timeout: int=10) -> int:
         threashold = 0.5
         for _ in range(n):
             rtt0 = FTFUtils.measure_rtt(dst_ip) 
@@ -181,8 +181,8 @@ class FTFUtils:
 
                 #if rtti > rtt0 or abs(rtti - rtt0) / rtti <= threashold:
                 #    return t
-                if t==10:
-                    return 10
+                if t==5:
+                    return 5
                     
                 print(f"[.] t={t} sec", flush=True)
                             

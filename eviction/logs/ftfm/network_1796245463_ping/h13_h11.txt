@@ -1,0 +1,62 @@
+PING 10.0.0.11 (10.0.0.11) 56(84) bytes of data.
+[1796245477.761356] 64 bytes from 10.0.0.11: icmp_seq=1 ttl=64 time=45.8 ms
+[1796245482.727685] 64 bytes from 10.0.0.11: icmp_seq=2 ttl=64 time=6.09 ms
+[1796245487.725004] 64 bytes from 10.0.0.11: icmp_seq=3 ttl=64 time=0.543 ms
+[1796245492.747751] 64 bytes from 10.0.0.11: icmp_seq=4 ttl=64 time=11.6 ms
+[1796245497.736614] 64 bytes from 10.0.0.11: icmp_seq=5 ttl=64 time=0.049 ms
+[1796245502.986409] 64 bytes from 10.0.0.11: icmp_seq=6 ttl=64 time=10.1 ms
+[1796245507.980271] 64 bytes from 10.0.0.11: icmp_seq=7 ttl=64 time=0.025 ms
+[1796245513.216970] 64 bytes from 10.0.0.11: icmp_seq=8 ttl=64 time=0.039 ms
+[1796245518.220222] 64 bytes from 10.0.0.11: icmp_seq=9 ttl=64 time=0.037 ms
+[1796245523.228593] 64 bytes from 10.0.0.11: icmp_seq=10 ttl=64 time=7.83 ms
+[1796245528.224417] 64 bytes from 10.0.0.11: icmp_seq=11 ttl=64 time=0.046 ms
+[1796245533.445104] 64 bytes from 10.0.0.11: icmp_seq=12 ttl=64 time=8.30 ms
+[1796245538.440386] 64 bytes from 10.0.0.11: icmp_seq=13 ttl=64 time=0.037 ms
+[1796245543.439735] 64 bytes from 10.0.0.11: icmp_seq=14 ttl=64 time=0.027 ms
+[1796245548.440140] 64 bytes from 10.0.0.11: icmp_seq=15 ttl=64 time=0.067 ms
+[1796245553.660485] 64 bytes from 10.0.0.11: icmp_seq=16 ttl=64 time=0.056 ms
+[1796245558.788491] 64 bytes from 10.0.0.11: icmp_seq=17 ttl=64 time=7.66 ms
+[1796245563.784154] 64 bytes from 10.0.0.11: icmp_seq=18 ttl=64 time=0.049 ms
+[1796245569.027809] 64 bytes from 10.0.0.11: icmp_seq=19 ttl=64 time=7.31 ms
+[1796245574.024057] 64 bytes from 10.0.0.11: icmp_seq=20 ttl=64 time=0.097 ms
+[1796245579.268860] 64 bytes from 10.0.0.11: icmp_seq=21 ttl=64 time=8.00 ms
+[1796245584.264212] 64 bytes from 10.0.0.11: icmp_seq=22 ttl=64 time=0.066 ms
+[1796245589.500690] 64 bytes from 10.0.0.11: icmp_seq=23 ttl=64 time=0.044 ms
+[1796245594.620776] 64 bytes from 10.0.0.11: icmp_seq=24 ttl=64 time=0.049 ms
+[1796245599.741040] 64 bytes from 10.0.0.11: icmp_seq=25 ttl=64 time=0.112 ms
+[1796245604.879300] 64 bytes from 10.0.0.11: icmp_seq=26 ttl=64 time=19.3 ms
+[1796245609.864141] 64 bytes from 10.0.0.11: icmp_seq=27 ttl=64 time=0.083 ms
+[1796245614.864726] 64 bytes from 10.0.0.11: icmp_seq=28 ttl=64 time=0.049 ms
+[1796245619.979836] 64 bytes from 10.0.0.11: icmp_seq=29 ttl=64 time=15.7 ms
+[1796245624.968084] 64 bytes from 10.0.0.11: icmp_seq=30 ttl=64 time=0.103 ms
+[1796245630.218972] 64 bytes from 10.0.0.11: icmp_seq=31 ttl=64 time=14.0 ms
+[1796245635.208051] 64 bytes from 10.0.0.11: icmp_seq=32 ttl=64 time=0.043 ms
+[1796245640.457677] 64 bytes from 10.0.0.11: icmp_seq=33 ttl=64 time=13.3 ms
+[1796245645.448346] 64 bytes from 10.0.0.11: icmp_seq=34 ttl=64 time=0.044 ms
+[1796245650.702887] 64 bytes from 10.0.0.11: icmp_seq=35 ttl=64 time=17.8 ms
+[1796245655.688552] 64 bytes from 10.0.0.11: icmp_seq=36 ttl=64 time=0.047 ms
+[1796245660.967380] 64 bytes from 10.0.0.11: icmp_seq=37 ttl=64 time=42.8 ms
+[1796245665.938275] 64 bytes from 10.0.0.11: icmp_seq=38 ttl=64 time=10.0 ms
+[1796245670.935835] 64 bytes from 10.0.0.11: icmp_seq=39 ttl=64 time=3.66 ms
+[1796245675.977803] 64 bytes from 10.0.0.11: icmp_seq=40 ttl=64 time=41.5 ms
+[1796245680.972295] 64 bytes from 10.0.0.11: icmp_seq=41 ttl=64 time=32.1 ms
+[1796245685.949259] 64 bytes from 10.0.0.11: icmp_seq=42 ttl=64 time=4.44 ms
+[1796245690.965313] 64 bytes from 10.0.0.11: icmp_seq=43 ttl=64 time=16.5 ms
+[1796245695.953645] 64 bytes from 10.0.0.11: icmp_seq=44 ttl=64 time=0.803 ms
+[1796245701.133549] 64 bytes from 10.0.0.11: icmp_seq=45 ttl=64 time=17.4 ms
+[1796245706.121119] 64 bytes from 10.0.0.11: icmp_seq=46 ttl=64 time=1.16 ms
+[1796245711.128330] 64 bytes from 10.0.0.11: icmp_seq=47 ttl=64 time=3.91 ms
+[1796245716.138548] 64 bytes from 10.0.0.11: icmp_seq=48 ttl=64 time=10.5 ms
+[1796245721.146747] 64 bytes from 10.0.0.11: icmp_seq=49 ttl=64 time=13.9 ms
+[1796245726.138519] 64 bytes from 10.0.0.11: icmp_seq=50 ttl=64 time=1.73 ms
+[1796245731.140496] 64 bytes from 10.0.0.11: icmp_seq=51 ttl=64 time=0.047 ms
+[1796245736.150231] 64 bytes from 10.0.0.11: icmp_seq=52 ttl=64 time=9.38 ms
+[1796245741.144866] 64 bytes from 10.0.0.11: icmp_seq=53 ttl=64 time=1.96 ms
+[1796245746.148297] 64 bytes from 10.0.0.11: icmp_seq=54 ttl=64 time=0.061 ms
+[1796245751.161788] 64 bytes from 10.0.0.11: icmp_seq=55 ttl=64 time=9.15 ms
+[1796245756.154099] 64 bytes from 10.0.0.11: icmp_seq=56 ttl=64 time=0.027 ms
+[1796245761.156775] 64 bytes from 10.0.0.11: icmp_seq=57 ttl=64 time=0.049 ms
+
+--- 10.0.0.11 ping statistics ---
+57 packets transmitted, 57 received, 0% packet loss, time 283441ms
+rtt min/avg/max/mdev = 0.025/7.288/45.760/10.879 ms
