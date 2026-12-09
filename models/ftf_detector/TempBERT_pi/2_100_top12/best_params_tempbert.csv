@@ -1,2 +1,0 @@
-window,num_attention_heads,head_dim,num_hidden_layers,intermediate_size,dropout,learning_rate,weight_decay,batch_size
-16,2,4,2,64,0.3314261645048424,0.0010260402928851796,8.478057612003183e-05,128

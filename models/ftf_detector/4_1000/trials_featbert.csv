@@ -1,2 +1,0 @@
-number,value,datetime_start,datetime_complete,duration,batch_size,dropout,head_dim,intermediate_size,learning_rate,num_attention_heads,num_hidden_layers,weight_decay,fold_scores,state
-0,,2026-12-01 09:16:17.976601,2026-12-01 09:18:22.467827,0 days 00:02:04.491226,2048,0.21597250932105788,24,32,7.476312062252303e-05,4,8,6.847920095574779e-05,"[0.797717, 0.635387]",FAIL

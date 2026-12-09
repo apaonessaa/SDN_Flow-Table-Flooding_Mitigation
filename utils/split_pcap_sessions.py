@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-
 """
 $ capinfos -o Monday-WorkingHours.pcap
 File name:           Monday-WorkingHours.pcap
@@ -9,7 +8,6 @@ $ reordercap Monday-WorkingHours.pcap Monday-WorkingHours-sorted.pcap
 
 $ python3 ../utils/split_pcap_sessions.py --input ./pcaps/Monday-WorkingHours-sorted.pcap --outdir ./pcaps/scenarios --segment-seconds 3600
 """
-
 import argparse
 import subprocess
 import shutil
@@ -35,7 +33,6 @@ def detect_format(path):
         sys.exit(f"Errore: formato file non riconosciuto (magic={magic!r}). "
                   f"Atteso pcap classico o pcapng.")
     return fmt
-
 
 def open_dpkt_reader(fileobj, fmt):
     if fmt == "pcap":
@@ -84,9 +81,6 @@ def split_by_time_single_pass(pcap_path, fmt, outdir, start_ts, end_ts,
           f"durata per segmento: {segment_seconds:.1f}s "
           f"({segment_seconds/60:.1f} minuti)")
 
-    # Prepariamo i confini e i file/writer per ogni segmento, tutti aperti
-    # contemporaneamente: un solo passaggio sul file di input basta per
-    # smistare ogni pacchetto nel segmento giusto.
     seg_bounds = []
     seg_files = []
     seg_writers = []
@@ -113,8 +107,6 @@ def split_by_time_single_pass(pcap_path, fmt, outdir, start_ts, end_ts,
             if idx < 0:
                 idx = 0
             elif idx >= n_segments:
-                # ultimo segmento include il bordo superiore per non perdere
-                # pacchetti per arrotondamento
                 if ts <= end_ts + 1e-6:
                     idx = n_segments - 1
                 else:
@@ -151,7 +143,6 @@ def split_by_time_single_pass(pcap_path, fmt, outdir, start_ts, end_ts,
     print(f"\nTotale pacchetti letti dal file di input: {n_read}")
     return manifest
 
-
 def write_manifest(manifest, outdir):
     import csv
     manifest_path = os.path.join(outdir, "manifest.csv")
@@ -164,7 +155,6 @@ def write_manifest(manifest, outdir):
 
     total = sum(row["packet_count"] or 0 for row in manifest)
     print(f"Totale pacchetti nei segmenti generati: {total}")
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
@@ -200,10 +190,8 @@ def main():
         segment_seconds=args.segment_seconds,
         prefix=args.prefix
     )
-
     write_manifest(manifest, args.outdir)
     print(f"\nCompletato: {len(manifest)} segmenti generati in {args.outdir}")
-
 
 if __name__ == "__main__":
     main()

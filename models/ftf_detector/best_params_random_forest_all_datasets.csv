@@ -1,3 +1,0 @@
-dataset,n_estimators,bootstrap,max_depth,min_samples_leaf,max_features
-4_10,1764,False,4,40,0.10336769859624423
-4_100,1764,False,4,40,0.10336769859624423

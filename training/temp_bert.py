@@ -46,7 +46,6 @@ def _sample_params(trial):
     }
 
 def _cv_worker(params, X_train, y_train, groups_train, splits, q):
-    """Eseguita in un sottoprocesso: CV completa, un messaggio in coda per ogni fold."""
     try:
         torch.manual_seed(RANDOM_SEED)
         for fold_idx, (tr_idx, va_idx) in enumerate(splits):
@@ -70,8 +69,8 @@ def _cv_worker(params, X_train, y_train, groups_train, splits, q):
 
 def _run_cv_isolated(trial, params, X_train, y_train, groups_train, splits):
     """
-    Esegue la CV in un sottoprocesso (spawn). Ritorna (state, scores, info) con
-    state in {"done", "pruned", "failed"}.
+    Esegue la CV in un sottoprocesso (spawn). 
+    Ritorna (state, scores, info) con state in {"done", "pruned", "failed"}.
     """
     ctx = mp.get_context("spawn")
     q = ctx.Queue()
@@ -86,7 +85,6 @@ def _run_cv_isolated(trial, params, X_train, y_train, groups_train, splits):
         except queue.Empty:
             if p.is_alive():
                 continue
-            # processo morto senza "done": ultimo tentativo di svuotare la coda, poi e' un kill
             try:
                 kind, a, b = q.get(timeout=2)
             except queue.Empty:

@@ -1,7 +1,0 @@
-model,feature,importance
-TempBERT,packet_count,0.5237215826155499
-TempBERT,bytes_per_seconds,0.5027172581657795
-TempBERT,packets_per_seconds,0.43270337578698514
-TempBERT,byte_count,0.1259440621769043
-TempBERT,psi,0.020721368771356774
-TempBERT,duration,0.013679945829864315

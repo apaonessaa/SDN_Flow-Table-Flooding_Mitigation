@@ -1,43 +1,4 @@
 #!/usr/bin/env python3
-"""
-Analisi dei pcap di traffico benevolo, per TUTTI gli scenari in una sola esecuzione.
-
-Struttura attesa:
-    <root>/scenario_000/traffic_10_0_0_1.pcap ... traffic_10_0_0_N.pcap
-    <root>/scenario_001/...
-(se <root> contiene direttamente i traffic_10_0_0_*.pcap viene trattato come
- un singolo scenario)
-
-Per ogni pcap estrae: volume, dimensione pacchetti, inter-arrival, burstiness,
-protocolli, direzione, flussi 5-tuple, peer, flag TCP, DNS.
-
-DATI PER STIMARE HARD E IDLE TIMEOUT (evidenziati nell'output)
-  Il controller (simple_switch_14 modificato) installa regole con match
-        in_port + eth_src + eth_dst + ipv4_src + ipv4_dst
-  quindi UNA regola = UNA COPPIA DIREZIONALE DI HOST (src IP -> dst IP), che
-  raccoglie tutte le connessioni tra i due host. Questa coppia e' chiamata PAIR.
-
-  - GAP tra pacchetti consecutivi di una PAIR  -> IDLE timeout (la regola scade
-    esattamente quando il silenzio della coppia supera l'idle timeout)
-  - DURATA dei flussi TCP 5-tuple               -> HARD timeout: serve solo come
-    scala temporale di applicazioni realistiche (la regola viene rinnovata dal
-    controller ad ogni scadenza, quindi l'hard timeout e' un periodo di refresh
-    scelto, non una proprieta' misurabile del traffico). La durata della PAIR
-    coincide quasi con la durata della cattura e non e' informativa.
-  - gap e durate anche per TCP / UDP / ALL / servizio; gap massimo per flusso;
-    soglie (% oltre un dato timeout); tabella percentile -> secondi; classi
-    di applicazione suggerite; variabilita' tra scenari.
-
-Output (cartella -o): summary.csv (per host), scenario_summary.csv,
-  timeout_summary.csv, timeout_thresholds.csv, details.json
-
-Uso:
-    pip install scapy
-    python3 analyze_pcaps.py -d /path/.../pcaps/traffics -o output -j 4
-    python3 analyze_pcaps.py -d /path/.../traffics/scenario_000      # un solo scenario
-    python3 analyze_pcaps.py --verbose                                # anche report per host
-    python3 analyze_pcaps.py --hard-bands 55-70,80-93,95-99 --idle-bands 92-95,95-98,98-99.5
-"""
 import argparse
 import csv
 import glob
@@ -67,24 +28,19 @@ DEFAULT_IDLE_BANDS = "92-95,95-98,98-99.5"
 BASE_PCTS = [50, 75, 90, 95, 99]
 CLASS_NAMES = ["breve", "media", "lunga"]
 
-
 def c(txt, code):
     return f"\033[{code}m{txt}\033[0m" if COLOR else txt
-
 
 # ----------------------------------------------------------------- helper --
 def fmt_p(p):
     return f"{p:g}"
 
-
 def pct_sorted(s, p):
-    """Percentile p (0-100) su lista gia' ordinata, interpolazione lineare."""
     if not s:
         return 0.0
     k = (len(s) - 1) * p / 100.0
     f, c_ = int(k), min(int(k) + 1, len(s) - 1)
     return s[f] + (s[c_] - s[f]) * (k - f)
-
 
 def describe_sorted(s):
     if not s:
@@ -100,10 +56,8 @@ def describe_sorted(s):
         p99=pct_sorted(s, 99),
     )
 
-
 def describe(vals):
     return describe_sorted(sorted(vals))
-
 
 def service_name(proto, port):
     try:
@@ -111,11 +65,9 @@ def service_name(proto, port):
     except OSError:
         return str(port)
 
-
 def host_ip_from_filename(path):
     m = re.search(r"traffic_(\d+)_(\d+)_(\d+)_(\d+)\.pcap", os.path.basename(path))
     return ".".join(m.groups()) if m else None
-
 
 def fmt_bytes(n):
     for u in ("B", "KB", "MB", "GB"):
@@ -124,10 +76,8 @@ def fmt_bytes(n):
         n /= 1024
     return f"{n:.1f} TB"
 
-
 def parse_list(s):
     return [float(x) if "." in x else int(x) for x in s.split(",") if x.strip()]
-
 
 def parse_bands(s):
     bands = []
@@ -136,14 +86,8 @@ def parse_bands(s):
         bands.append((float(lo), float(hi)))
     return bands
 
-
-# ------------------------------------------- raccolta dati per i timeout --
 def new_group():
-    # dur    : durata di ogni flusso/coppia con >= 2 pacchetti      (-> hard timeout)
-    # gap    : gap tra pacchetti consecutivi dello stesso flusso/coppia (-> idle timeout)
-    # maxgap : gap massimo di ogni flusso/coppia con >= 2 pacchetti
     return {"dur": array("d"), "gap": array("d"), "maxgap": array("d")}
-
 
 def new_raw():
     return {
@@ -152,7 +96,6 @@ def new_raw():
         "single": 0,        # flussi con 1 solo pacchetto (esclusi dalle durate)
         "capture_s": 0.0,   # durata della cattura
     }
-
 
 def merge_raw(raws):
     m = new_raw()
@@ -167,7 +110,6 @@ def merge_raw(raws):
         m["capture_s"] = max(m["capture_s"], r["capture_s"])
     return m
 
-
 def combine(*groups):
     out = new_group()
     for g in groups:
@@ -175,11 +117,8 @@ def combine(*groups):
             out[k].extend(g[k])
     return out
 
-
 def _above(s, t):
-    """% di valori > t in una lista ordinata."""
     return 100.0 * (len(s) - bisect_right(s, t)) / len(s) if s else 0.0
-
 
 def group_stats(g, hard_c, idle_c, pcts):
     d, gp, mg = sorted(g["dur"]), sorted(g["gap"]), sorted(g["maxgap"])
@@ -201,7 +140,6 @@ def group_stats(g, hard_c, idle_c, pcts):
         "idle_exceed_pct_flows": {str(t): _above(mg, t) for t in idle_c},
     }
 
-
 def make_classes(groups, hard_bands, idle_bands):
     td = groups["TCP"]["pctl"]["duration"]
     pg = groups["PAIR"]["pctl"]["gap"]
@@ -215,7 +153,6 @@ def make_classes(groups, hard_bands, idle_bands):
             "idle_s": [pg[fmt_p(ib[0])], pg[fmt_p(ib[1])]],
         })
     return out
-
 
 def timeout_stats(raw, cfg, top_services=10):
     hard_c, idle_c, pcts = cfg["hard_c"], cfg["idle_c"], cfg["pcts"]
@@ -242,16 +179,12 @@ def timeout_stats(raw, cfg, top_services=10):
         },
     }
 
-
-# ---------------------------------------------------------- analisi pcap --
 def analyze(path, cfg):
     host = host_ip_from_filename(path)
-
     sizes, iats = [], []
     ts_first = ts_last = None
     prev_ts = None
     total_bytes = 0
-
     l3 = Counter()          # IPv4, IPv6, ARP, other
     l4 = Counter()          # TCP, UDP, ICMP, other
     services = Counter()    # servizi per porta (pacchetti)
@@ -269,7 +202,6 @@ def analyze(path, cfg):
     payload_sizes = []
 
     raw = new_raw()
-
     # flussi bidirezionali 5-tuple:
     #   key -> [first_ts, last_ts, pkts, bytes, max_gap, proto, label]
     flows = {}
@@ -371,7 +303,6 @@ def analyze(path, cfg):
                 l4["Other"] += 1
 
             if proto_name:
-                # porta di servizio: quella well-known, altrimenti la destinazione
                 if sport is not None and sport < 1024 and (dport >= 1024 or sport < dport):
                     svc_port = sport
                 else:
@@ -467,25 +398,20 @@ def analyze(path, cfg):
             "top_names": dns_queries.most_common(10),
         },
         "timeout": timeout_stats(raw, cfg),
-        "_raw": raw,   # dati grezzi per gli aggregati: non finiscono nel JSON
+        "_raw": raw,
     }
 
-
 def _task(args):
-    """Worker (top-level per il multiprocessing)."""
     scenario, path, cfg = args
     try:
         r = analyze(path, cfg)
         r["scenario"] = scenario
         return r
-    except Exception as e:   # pcap vuoto/corrotto: non blocca tutto il resto
+    except Exception as e:
         return {"error": f"{type(e).__name__}: {e}", "scenario": scenario, "file": os.path.basename(path)}
 
-
-# ---------------------------------------------------------------- output --
 def _tg(ts, grp):
     return ts["groups"][grp]
-
 
 def stat_cols(prefix, d):
     return {
@@ -494,13 +420,11 @@ def stat_cols(prefix, d):
         f"{prefix}_max": round(d["max"], 3),
     }
 
-
 def timeout_cols(ts):
     row = {}
     row.update(stat_cols("tcp_dur", _tg(ts, "TCP")["duration"]))
     row.update(stat_cols("pair_gap", _tg(ts, "PAIR")["gap"]))
     return row
-
 
 TIMEOUT_COLS = [f"{p}_{s}" for p in ("tcp_dur", "pair_gap") for s in ("p50", "p90", "p95", "p99", "max")]
 
@@ -510,7 +434,6 @@ SUMMARY_COLS = [
     "iat_mean_ms", "iat_median_ms", "iat_p95_ms", "peak_pps_1s", "pct_tcp", "pct_udp",
     "pct_out", "flows", "unique_dst_ips", "top_service",
 ] + TIMEOUT_COLS
-
 
 def flat_row(r):
     n = max(r["packets"], 1)
@@ -538,19 +461,15 @@ def flat_row(r):
     row.update(timeout_cols(r["timeout"]))
     return row
 
-
 def _row(label, n, d):
     return (f"  {label:<8}{n:>9}  {d['median']:>9.3f} {d['p90']:>9.3f} "
             f"{d['p95']:>9.3f} {d['p99']:>9.3f} {d['max']:>9.3f}")
-
 
 def _header(title):
     return (c(f"  {title}", HEAD) + "\n"
             f"  {'gruppo':<8}{'n':>9}  {'mediana':>9} {'p90':>9} {'p95':>9} {'p99':>9} {'max':>9}")
 
-
 def print_timeout(ts, title, full=True):
-    """Blocco evidenziato con i dati per la stima di hard e idle timeout."""
     g = ts["groups"]
     print(c((" >>> " + title + " <<< ").center(76), BANNER))
     print(f"  Flussi con >=2 pkt: {ts['flows_multi_packet']}   "
@@ -635,7 +554,6 @@ def print_timeout(ts, title, full=True):
         print("  Nota: gap/durate sono misurati nel pcap, non sulla regola OpenFlow reale.")
     print()
 
-
 def print_report(r):
     ps, iat = r["packet_size"], r["iat_s"]
     print("=" * 76)
@@ -664,9 +582,7 @@ def print_report(r):
     print()
     print_timeout(r["timeout"], f"TIMEOUT - {r['scenario']}/{r['file']}", full=False)
 
-
 def aggregate(results, cfg):
-    """Aggregato di una lista di host (uno scenario, o tutti). Ritorna (dict, raw)."""
     tot_pkts = sum(r["packets"] for r in results)
     tot_bytes = sum(r["bytes"] for r in results)
     services = Counter()
@@ -691,7 +607,6 @@ def aggregate(results, cfg):
         "timeout": timeout_stats(merged, cfg),
     }, merged
 
-
 def print_scenario_table(per_scen):
     print(c(" >>> TIMEOUT PER SCENARIO <<< ".center(110), BANNER))
     print(f"  {'scenario':<14}{'host':>5}{'pkt':>9}{'flussi':>8} | "
@@ -706,7 +621,6 @@ def print_scenario_table(per_scen):
               f"{gp['p90']:>18.3f} {gp['p95']:>7.2f} {gp['p99']:>8.2f} {gp['max']:>8.1f}")
     print("  (* = durata massima TCP ~ durata cattura: flussi lunghi troncati)")
     print()
-
 
 def print_variability(per_scen):
     metrics = [
@@ -729,7 +643,6 @@ def print_variability(per_scen):
         med = st.median(v for v, _ in vals)
         print(f"  {label:<20} | {lo[0]:>9.3f} {lo[1]:<14} | {med:>9.3f} | {hi[0]:>9.3f} {hi[1]:<14}")
     print()
-
 
 def write_csvs(out_dir, results, per_scen, total):
     with open(os.path.join(out_dir, "summary.csv"), "w", newline="") as fh:
@@ -772,15 +685,12 @@ def write_csvs(out_dir, results, per_scen, total):
                     for t, v in s[key].items():
                         w.writerow([scope, gname, kind, t, round(v, 3)])
 
-
-# ------------------------------------------------------------------ main --
 def discover(root):
     pat = "traffic_10_0_0_*.pcap"
     if glob.glob(os.path.join(root, pat)):
         return [(os.path.basename(os.path.normpath(root)), root)]
     dirs = sorted(d for d in glob.glob(os.path.join(root, "scenario_*")) if os.path.isdir(d))
     return [(os.path.basename(d), d) for d in dirs]
-
 
 def main():
     global COLOR
@@ -868,12 +778,11 @@ def main():
         per_scen[sname] = a
         scen_raws.append(raw)
         for r in res:
-            r.pop("_raw", None)   # libera memoria: l'aggregato ha gia' i dati
+            r.pop("_raw", None)
         all_results += res
         if args.verbose:
             print_timeout(a["timeout"], f"TIMEOUT - {sname} (tutti gli host)", full=True)
 
-    # aggregato su tutti gli scenari
     tot_pkts = sum(a["total_packets"] for a in per_scen.values())
     tot_bytes = sum(a["total_bytes"] for a in per_scen.values())
     services, l4 = Counter(), Counter()
@@ -915,7 +824,6 @@ def main():
 
     print(f"Salvati in {args.out}/: summary.csv, scenario_summary.csv, timeout_summary.csv, "
           f"timeout_thresholds.csv, details.json")
-
 
 if __name__ == "__main__":
     main()

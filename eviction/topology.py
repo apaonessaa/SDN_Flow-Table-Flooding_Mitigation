@@ -30,15 +30,6 @@ def attacker_percentage(case, n_attackers, target=CORE):
     return n_attackers / (n_attackers + b)
 
 class TestOnlineTopology(Topo):
-    """
-    Base topology (5 switches, 15 benign hosts) plus dynamically added attackers.
-
-    case=1: all attackers attached to `target` switch (default s2).
-    case=2: attackers distributed uniformly over s1..s5.
-
-    Attackers are added AFTER all benign hosts, so the port numbers of the
-    benign hosts are identical to the base topology for every value of A.
-    """
     conn_hosts = ('h1', 'h15')
     ping_pairs = [
         ("h2","h8"),("h3","h9"),("h4","h12"),("h13","h11"),
@@ -66,11 +57,8 @@ class TestOnlineTopology(Topo):
         self.host_ips = {}      # benign host name -> ip
         super().__init__(**kwargs)
 
-    # ------------------------------------------------------------------
     def build(self):
         info("* Build Topology (case=%d, A=%d)\n" % (self.case, self.n_attackers))
-
-        # Switches
         for s in SWITCHES:
             self.addSwitch(s, cls=OVSSwitch, protocols='OpenFlow14')
         self.addLink('s1', 's2')
@@ -78,7 +66,6 @@ class TestOnlineTopology(Topo):
         self.addLink('s2', 's4')
         self.addLink('s2', 's5')
 
-        # Benign hosts
         n = 1
         for s in SWITCHES:
             for h in BENIGN_HOSTS[s]:
@@ -99,7 +86,6 @@ class TestOnlineTopology(Topo):
                 self.attacker_dst[name] = BENIGN_HOSTS[s][i] # no mod n_hosts in s because there are max n_hosts attackers per s! (CASE_2)
                 n += 1
 
-    # ------------------------------------------------------------------
     def target_switches(self):
         return [self.target] if self.case == CASE_1 else list(SWITCHES)
 

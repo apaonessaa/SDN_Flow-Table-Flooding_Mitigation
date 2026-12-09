@@ -1,9 +1,0 @@
-model,feature,importance
-TempBERT2_100_top8,src_mac_entropy,0.2221935203086831
-TempBERT2_100_top8,src_ip_entropy,0.06245672705363368
-TempBERT2_100_top8,payload_entropy_cv,0.021233156554297316
-TempBERT2_100_top8,bytes_entropy,0.011540648147953015
-TempBERT2_100_top8,dst_ip_entropy,0.0014765328493103525
-TempBERT2_100_top8,mean_pkts,-0.0029437937930227196
-TempBERT2_100_top8,mean_bytes,-0.007019392821609127
-TempBERT2_100_top8,durations_entropy,-0.008859577895294235

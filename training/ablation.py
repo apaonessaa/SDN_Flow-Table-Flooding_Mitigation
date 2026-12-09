@@ -1,12 +1,8 @@
 """
-Ablation semplificata di FeatBERT e TempBERT (FTF e MFR).
-
-Tre varianti, stesso training e stessi iperparametri (i migliori del modello completo):
-    Full         modello completo
-    NoTokenizer  senza tokenizzazione: l'intero input diventa UN solo token
-    NoAttention  senza self-attention: i token non si scambiano informazione
-
-Una sola esecuzione per variante, nessun tuning dei baseline.
+BERT ablation:
+    - Full         modello completo
+    - NoTokenizer  senza tokenizzazione: l'intero input diventa un solo token
+    - NoAttention  senza self-attention: i token non si scambiano informazione
 """
 import os
 import sys
@@ -27,24 +23,18 @@ from utils import (RANDOM_SEED, BERT_FINAL_EPOCHS, BERT_FINAL_PATIENCE)
 from mitigation.tempbert_arch import *
 from feat_bert import FeatBert
 
-# ---------------------------------------------------------------------------
-# 1. Togliere la self-attention (comune a FeatBERT e TempBERT)
-# ---------------------------------------------------------------------------
 class NoMix(nn.Module):
-    """Al posto di BertSelfAttention: ogni token passa solo per la proiezione V, nessun mixing."""
     def __init__(self, old_attention):
         super().__init__()
-        self.value = old_attention.value                  # riuso il Linear V gia' inizializzato
+        self.value = old_attention.value
 
     def forward(self, hidden_states, *args, **kwargs):
-        return (self.value(hidden_states), None)          # stessa forma di output dell'attention HF
+        return (self.value(hidden_states), None)
 
 @torch.no_grad()
 def drop_attention(encoder):
     for layer in encoder.layer:
         layer.attention.self = NoMix(layer.attention.self)
-
-    # Controllo: cambio un token, gli altri devono restare identici.
     was_training = encoder.training
     encoder.eval()
     d = encoder.layer[0].attention.self.value.in_features
@@ -55,9 +45,6 @@ def drop_attention(encoder):
     assert torch.allclose(a[:, 1:], b[:, 1:], atol=1e-6), "l'attention e' ancora attiva"
     encoder.train(was_training)
 
-# ---------------------------------------------------------------------------
-# 2. FeatBERT
-# ---------------------------------------------------------------------------
 class SingleToken(nn.Module):
     """Al posto di FeatureTokenizer: tutto il vettore di feature -> un solo token."""
     def __init__(self, n_feat, d):
@@ -84,9 +71,6 @@ class FeatBertNoAttn(FeatBert):
         h = h[:, 1:].mean(dim=1, keepdim=True)             # media dei token-feature (il [CLS] non riceve nulla)
         return self.bert.classifier(self.bert.dropout(self.bert.bert.pooler(h)))
 
-# ---------------------------------------------------------------------------
-# 3. TempBERT (le classi sono costruite a partire da TempBert di temp_bert o mfr_temp_bert)
-# ---------------------------------------------------------------------------
 def make_temp_variants(TempBert):
     class TempBertNoTok(TempBert):
         def __init__(self, n_feat, window, params):
@@ -109,7 +93,7 @@ def make_temp_variants(TempBert):
             drop_attention(self.bert.bert.encoder)
 
         def forward(self, x, valid):
-            h = self.proj(x)                               # un token per round, come in TempBert
+            h = self.proj(x)                               # un token per round, TempBert
             h = torch.cat([self.cls.expand(h.size(0), -1, -1), h], dim=1)
             mask = torch.cat([torch.ones_like(valid[:, :1]), valid], dim=1).long()
             hs = self.bert.bert(inputs_embeds=h, attention_mask=mask).last_hidden_state
@@ -119,9 +103,6 @@ def make_temp_variants(TempBert):
 
     return TempBertNoTok, TempBertNoAttn
 
-# ---------------------------------------------------------------------------
-# 4. Esecuzione
-# ---------------------------------------------------------------------------
 def _row(name, y_true, y_pred, elapsed, model):
     acc = accuracy_score(y_true, y_pred)
     prec, rec, f1, _ = precision_recall_fscore_support(
@@ -154,7 +135,6 @@ def run_featbert_ablation(X_train, X_val, X_test, y_train, y_val, y_test,
         elapsed = time.time() - t0
         rows.append(_row(name, y_test, predict_model(model, (x_te,)), elapsed, model))
     return _save(rows, out_dir, csv_name)
-
 
 def run_tempbert_ablation(TempBert, prepare_seq,
                           X_train, X_val, X_test, y_train, y_val, y_test,

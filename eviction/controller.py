@@ -70,7 +70,6 @@ REPORT_COLUMNS = [
 _MAC_RE = re.compile(r'^(?:[0-9a-f]{2}:){5}[0-9a-f]{2}$')
 
 def parse_macs(raw):
-    """Accetta separatori , ; spazi e MAC con ':' o '-'. Ritorna (set valido, token scartati)."""
     macs, bad = set(), []
     for tok in re.split(r'[,;\s]+', raw.strip().lower()):
         if not tok:
@@ -97,7 +96,6 @@ class StageTimer:
                 self.cpu[name] += time.thread_time() - c
 
 def load_tempbert(model_dir, device, order):
-    """model_dir/temp_bert/ contiene model.pt e meta.joblib (da train_tempBERT)."""
     d = os.path.join(model_dir, "temp_bert")
     meta = joblib.load(os.path.join(d, "meta.joblib"))
     params, features = meta["params"], meta["features"]
@@ -109,7 +107,7 @@ def load_tempbert(model_dir, device, order):
     return {
         "model": model, "scaler": meta["scaler"],
         "window": params["window"], "n_feat": len(features),
-        "idx": [order.index(f) for f in features],   # ordine FeatureExt -> ordine modello
+        "idx": [order.index(f) for f in features],
     }
 
 PairOfMAC = namedtuple('PairOfMAC', ['src', 'dst'])
@@ -149,9 +147,6 @@ class FTFMController(app_manager.RyuApp):
 
         self.mac_to_port = {}
         self.datapaths = {}
-
-        # Lease FTF per dpid: istante di scadenza (None = nessun attacco dichiarato).
-        # Finche' e' attiva gira solo l'MFR, poi riprende la detection FTF.
         self._ftf_until = {}
 
         # Feature Extractor per dpid
@@ -183,8 +178,8 @@ class FTFMController(app_manager.RyuApp):
         self.n_pktin_atk = defaultdict(int)
         self.n_blocked_pktin_atk = defaultdict(int)
 
-        self.real_seen = defaultdict(set)           # coppie MAC reali visti in Packet-In, per dpid
-        self.real_blocked_ever = defaultdict(set)   # coppie MAC reali bloccati almeno una volta, per dpid
+        self.real_seen = defaultdict(set)
+        self.real_blocked_ever = defaultdict(set)
 
         self.T = float("{:.2f}".format(self.IDLE_TIMEOUT / self.K_FACTOR))
         self._init_report()
@@ -301,8 +296,6 @@ class FTFMController(app_manager.RyuApp):
             self.n_pktin_real[dpid] += 1
             self.real_seen[dpid].add(macs)
 
-        # Packet-In Blocker: il pacchetto viene comunque inoltrato (PacketOut) ma
-        # non si installa nessuna regola e non si apprende il MAC.
         bypass_flow_mod = False
         until = self.blocked.get((dpid, in_port, src, dst))
         if until is not None and time.time() < until:
@@ -315,7 +308,7 @@ class FTFMController(app_manager.RyuApp):
 
         mac_table = self.mac_to_port.setdefault(dpid, {})
         if not bypass_flow_mod:
-            mac_table[src] = in_port            # niente apprendimento da MAC bloccati/spoofati
+            mac_table[src] = in_port 
         out_port = mac_table.get(dst, ofproto.OFPP_FLOOD)
         actions = [parser.OFPActionOutput(out_port)]
 
@@ -400,15 +393,13 @@ class FTFMController(app_manager.RyuApp):
 
         occupancy = len(stats) / float(self.FLOW_TABLE_SIZE)
         ready = fe.has_enough_data() and occupancy >= self.FLOW_TABLE_THRESHOLD
-        busy = dpid in self._detecting                      # inferenza/mitigazione precedente in corso
+        busy = dpid in self._detecting 
         ftf_active = self._ftf_until.get(dpid) is not None
 
-        run_ftf = ready and not busy and not ftf_active     # serve la detection FTF
-        run_mit = ftf_active and not busy                   # attacco gia' dichiarato: solo MFR
+        run_ftf = ready and not busy and not ftf_active
+        run_mit = ftf_active and not busy   
         skipped = busy and (ready or ftf_active)
 
-        # Snapshot prima di cedere il controllo: servono sia a run_ftf (la mitigazione
-        # parte subito se la FTF risulta positiva) sia a run_mit.
         if run_ftf:
             with tm.stage("prep_ftf"):
                 ftf_win = pad_window(self.w_round_per_ft[dpid], self.ftf["window"], self.ftf["n_feat"])
@@ -569,8 +560,6 @@ class FTFMController(app_manager.RyuApp):
         }
 
     def _evict_by_port(self, datapath, malicious_stats, legit_stats):
-        """Ritorna (regole coperte da wildcard, regole rimaste per il delete strict,
-        messaggi wildcard, regole legittime con MAC reale cancellate come collaterale)."""
         by_port = defaultdict(list)
         for stat in malicious_stats:
             by_port[stat.match['in_port']].append(stat)

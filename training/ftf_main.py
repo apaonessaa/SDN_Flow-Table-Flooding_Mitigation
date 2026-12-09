@@ -13,27 +13,27 @@ MODELS_DIR = root + '/models/ftf_detector'
 os.makedirs(MODELS_DIR, exist_ok=True)
 
 SUBDIR = [
-    #'2_10', 
-    #'3_10', 
-    #'4_10',
+    '2_10', 
+    '3_10', 
+    '4_10',
     '2_100', 
-    #'3_100', 
-    #'4_100',
-    #'2_1000', 
-    #'3_1000', 
-    #'4_1000',
+    '3_100', 
+    '4_100',
+    '2_1000', 
+    '3_1000', 
+    '4_1000',
 ]
 
 TRAINING_SETS = [
-    #root + '/training/datasets/dataset_ftf_2_10.csv',
-    #root + '/training/datasets/dataset_ftf_3_10.csv',
-    #root + '/training/datasets/dataset_ftf_4_10.csv',
+    root + '/training/datasets/dataset_ftf_2_10.csv',
+    root + '/training/datasets/dataset_ftf_3_10.csv',
+    root + '/training/datasets/dataset_ftf_4_10.csv',
     root + '/training/datasets/dataset_ftf_2_100.csv',
-    #root + '/training/datasets/dataset_ftf_3_100.csv',
-    #root + '/training/datasets/dataset_ftf_4_100.csv',
-    #root + '/training/datasets/dataset_ftf_2_1000.csv',
-    #root + '/training/datasets/dataset_ftf_3_1000.csv',
-    #root + '/training/datasets/dataset_ftf_4_1000.csv',
+    root + '/training/datasets/dataset_ftf_3_100.csv',
+    root + '/training/datasets/dataset_ftf_4_100.csv',
+    root + '/training/datasets/dataset_ftf_2_1000.csv',
+    root + '/training/datasets/dataset_ftf_3_1000.csv',
+    root + '/training/datasets/dataset_ftf_4_1000.csv',
 ]
 
 def save_best_params_csv(params: dict, path: str, dataset: str = None):

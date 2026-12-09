@@ -153,7 +153,6 @@ def prepare_seq(X_fit, g_fit, others, w):
     return scaler, out
 
 def pad_window(snapshot, w, n_feat):
-    """Allinea a destra gli ultimi round reali (snapshot: sequenza di vettori (n_feat,))."""
     seq = np.zeros((w, n_feat), dtype=np.float32)
     valid = np.zeros(w, dtype=bool)
     k = len(snapshot)

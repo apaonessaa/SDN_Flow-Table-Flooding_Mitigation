@@ -3,7 +3,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# --- Configurazione ---
 FILES = {
     10:   "dataset_ftf_1793987224_2_10.csv",
     100:  "dataset_ftf_1793987224_2_100.csv",
@@ -15,7 +14,6 @@ LABELS = {0: "Benigno", 1: "Attacco"}
 PALETTE = {"Benigno": "#2a9d8f", "Attacco": "#e63946"}
 W_ORDER = [10, 100, 1000]
 
-# --- Caricamento e unione ---
 df = pd.concat(
     [pd.read_csv(f, usecols=FEATURES + ["label"]).assign(W=w) for w, f in FILES.items()],
     ignore_index=True,

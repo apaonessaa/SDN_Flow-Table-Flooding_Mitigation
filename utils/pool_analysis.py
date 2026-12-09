@@ -9,13 +9,11 @@ from scipy.stats import chisquare
 
 from ftf_utils import FTFUtils
 
-# --- Parametri ---
 POOL_SIZES = [100, 200, 300, 400, 500, 1000, 1500, 3000, 5000, 10000]
 N_RUNS = 30
 SEED = 42
 
 def shannon_entropy(items):
-    """Entropia di Shannon (in bit) di una sequenza di simboli."""
     counts = Counter(items)
     n = len(items)
     probs = np.array([c / n for c in counts.values()])
@@ -25,24 +23,18 @@ def mac_to_bytes(mac_str):
     return [int(b, 16) for b in mac_str.split(":")]
 
 def analyze_pool(pool):
-    """Calcola le metriche per un singolo pool di MAC generati."""
     n = len(pool)
     unique = len(set(pool))
     overall_entropy = shannon_entropy(pool)
     max_entropy = math.log2(n)
-
     byte_matrix = np.array([mac_to_bytes(m) for m in pool])
     octet_entropy = [shannon_entropy(byte_matrix[:, i].tolist()) for i in range(6)]
-
-    # Chi-quadro: uniformità di ogni ottetto su 256 valori possibili
     chi2_pvalues = []
     for i in range(6):
         obs_counts = np.bincount(byte_matrix[:, i], minlength=256)
         expected = np.full(256, n / 256)
-        # chi2 richiede freq attese non troppo basse; con n piccolo il test è poco potente
         _, p = chisquare(obs_counts, expected)
         chi2_pvalues.append(p)
-
     return {
         "n": n,
         "unique": unique,
@@ -54,11 +46,9 @@ def analyze_pool(pool):
         "chi2_pvalues": chi2_pvalues,
     }
 
-# --- Generazione e raccolta risultati ---
 rows = []
 octet_rows = []
 rng = np.random.default_rng(SEED)
-
 for size in POOL_SIZES:
     for run in range(N_RUNS):
         pool = [FTFUtils.random_mac() for _ in range(size)]
@@ -76,8 +66,6 @@ for size in POOL_SIZES:
 
 df = pd.DataFrame(rows)
 df_octet = pd.DataFrame(octet_rows)
-
-# --- Tabella riassuntiva (da inserire in relazione) ---
 summary = df.groupby("pool_size").agg(
     unique_mean=("unique", "mean"),
     duplicate_rate_mean=("duplicate_rate", "mean"),

@@ -1,5 +1,5 @@
 """
-TempBERT tuning + training (dataset MFR) - versione resiliente a crash / OOM
+TempBERT tuning + training (dataset MFR)
 
 One token per round: Linear(F, d) on the feature vector of the round (Zerveas et al., 2021, §3.1),
 plus a [CLS] in first position. Random window of W round inside the scenario, with padding mask.

@@ -1,5 +1,0 @@
-model,feature,importance
-TempBERT2_100_top4,src_ip_entropy,0.13533480502912476
-TempBERT2_100_top4,src_mac_entropy,0.12001091680202589
-TempBERT2_100_top4,bytes_entropy,0.09423972811870748
-TempBERT2_100_top4,mean_pkts,0.0055583240547166565

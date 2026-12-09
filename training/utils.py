@@ -269,7 +269,6 @@ def evaluate(name, y_true, y_pred, results, elapsed=None):
 # --------------------------------------------------------------------------- #
 # FEATURE IMPORTANCE
 # --------------------------------------------------------------------------- #
-
 def permutation_importance(predict_fn, X, y, features, n_repeats=5):
     """
     Permutation Importance based on F1-score.
@@ -328,6 +327,7 @@ def to_percent(importances: pd.Series) -> pd.Series:
     if total == 0:
         return clipped
     return clipped / total * 100
+
 # --------------------------------------------------------------------------- #
 # OPTUNA VISUALIZATION
 # --------------------------------------------------------------------------- #
@@ -342,17 +342,13 @@ def save_study_plots(study, name, out_dir, top_k_contour=4):
     """Salva dati grezzi + plot di uno studio Optuna in out_dir/name/."""
     out_dir = os.path.join(out_dir, name)
     os.makedirs(out_dir, exist_ok=True)
-
-    # --- dati grezzi (per tabella in appendice e per rigenerare i plot senza rifare il tuning)
     study.trials_dataframe().to_csv(os.path.join(out_dir, "trials.csv"), index=False)
     joblib.dump(study, os.path.join(out_dir, "study.joblib"))
-
     n_complete = sum(t.state == TrialState.COMPLETE for t in study.trials)
     n_pruned = sum(t.state == TrialState.PRUNED for t in study.trials)
     print(f"[{name}] trial completati: {n_complete}, potati: {n_pruned}, "
           f"best trial: #{study.best_trial.number} (F1={study.best_value:.4f})")
 
-    # --- parametri più importanti (per il contour plot)
     try:
         imp = optuna.importance.get_param_importances(study)
         top_params = list(imp.keys())[:top_k_contour]
@@ -403,7 +399,6 @@ def plot_models_convergence(plots_dir, names, out_path):
 # STORE
 # --------------------------------------------------------------------------- #
 def save_trials_csv(study, path: str, dataset: str = None):
-    """Salva TUTTI i trial di uno studio Optuna (params, valore, stato, durata)."""
     df = study.trials_dataframe()  # include anche i trial PRUNED/FAIL (value=NaN)
     df.columns = [c.replace("params_", "").replace("user_attrs_", "") for c in df.columns]
     if dataset is not None:

@@ -103,14 +103,14 @@ def _cv_worker(params, X_train, y_train, splits, n_features, q):
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
         q.put(("done", None, None))
-    except BaseException as e:  # eccezioni Python (es. CUDA OOM): comunicate al padre
+    except BaseException as e:
         q.put(("error", type(e).__name__, str(e)))
 
 
 def _run_cv_isolated(trial, params, X_train, y_train, splits, n_features):
     """
-    Esegue la CV in un sottoprocesso (spawn). Ritorna (state, scores, info) con
-    state in {"done", "pruned", "failed"}.
+    Esegue la CV in un sottoprocesso (spawn). 
+    Ritorna (state, scores, info) con state in {"done", "pruned", "failed"}.
     """
     ctx = mp.get_context("spawn")
     q = ctx.Queue()
@@ -125,7 +125,6 @@ def _run_cv_isolated(trial, params, X_train, y_train, splits, n_features):
         except queue.Empty:
             if p.is_alive():
                 continue
-            # processo morto senza "done": ultimo tentativo di svuotare la coda, poi e' un kill
             try:
                 kind, a, b = q.get(timeout=2)
             except queue.Empty:
@@ -168,11 +167,10 @@ def _checkpoint(study, trials_csv, best_params_path):
         except Exception as e:
             print(f"[FeatBERT] Salvataggio best params parziali fallito: {e}")
 
-
 def tune_featBERT(X_train, y_train, groups_train, profiles_train, plots_dir=None,
                   trials_csv=None, storage_path=None, best_params_path=None):
     """
-    storage_path:     file .db SQLite dello study (consigliato: uno per dataset). Abilita la ripresa.
+    storage_path:     file .db SQLite dello study.
     best_params_path: JSON aggiornato a ogni trial con i best params parziali.
     """
     splits = make_group_kfold_splits(X_train, groups_train, profiles_train)
@@ -186,7 +184,6 @@ def tune_featBERT(X_train, y_train, groups_train, profiles_train, plots_dir=None
     )
 
     n_done = sum(t.state in _FINISHED for t in study.trials)
-    # seed diverso a ogni ripresa, altrimenti il sampler rigenererebbe gli stessi punti iniziali
     study.sampler = optuna.samplers.TPESampler(seed=RANDOM_SEED + n_done)
 
     remaining = max(N_TRIALS - n_done, 0)
