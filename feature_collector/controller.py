@@ -44,12 +44,12 @@ class FTFMController(app_manager.RyuApp):
         "src_ip_entropy", "dst_ip_entropy", "src_mac_entropy", "dst_mac_entropy",
         "c_used", "paf", "ft_psi", "durations_entropy", "pkts_entropy", "bytes_entropy",
         "mean_duration", "cvd", "mean_pkts", "cvp", "mean_bytes", "cvb", 
-        "round", "scenario_id", "label"
+        "round", "scenario_id", "label", "attack_profile"
     ]
     DATASET_MFR_COLUMNS = [
         "match_hash", "duration", "packet_count", "byte_count",
         "packets_per_seconds", "bytes_per_seconds", "psi",
-        "round", "scenario_id", "label"
+        "round", "scenario_id", "label", "attack_profile"
     ]
     SCENARIO_ID = int(os.environ.get('SCENARIO_ID', '0'))
     FTF_LABEL = int(os.environ.get('FTF_LABEL', '0'))  # 0 buono, 1 cattivo
@@ -58,6 +58,7 @@ class FTFMController(app_manager.RyuApp):
     FLOW_TABLE_SIZE = int(os.environ.get('FLOW_TABLE_SIZE', '50'))
     IDLE_TIMEOUT = int(os.environ.get('IDLE_TIMEOUT', '10'))
     HARD_TIMEOUT = int(os.environ.get('HARD_TIMEOUT', '20'))
+    ATTACK_PROFILE = os.environ.get('ATTACK_PROFILE', 'aggressive')
     DPID = int(os.environ.get('DPID', '0000000000000001'), 16)
     VALID_MACS = [
         '00:00:00:00:00:01', '00:00:00:00:00:02', '00:00:00:00:00:03',
@@ -87,8 +88,7 @@ class FTFMController(app_manager.RyuApp):
 
     def _init_csv(self):
         """
-        Crea 9 file per FTF e 9 per MFR: uno per ogni combinazione
-        (K_FACTOR, WINDOW_SIZE). Nome file: <DATASET_..._PATH>_<K>_<W>.csv
+        (K_FACTOR, WINDOW_SIZE): <DATASET_..._PATH>_<K>_<W>.csv
         """
         self._csv_file_ftf = {}
         self._csv_writer_ftf = {}
@@ -118,7 +118,6 @@ class FTFMController(app_manager.RyuApp):
                 self._csv_writer_mfr[(k, ws)] = w_mfr
 
     def close(self):
-        """Chiude ordinatamente tutti i file CSV allo spegnimento dell'app."""
         super(FTFMController, self).close()
         for f in list(self._csv_file_ftf.values()) + list(self._csv_file_mfr.values()):
             try:
@@ -391,7 +390,7 @@ class FTFMController(app_manager.RyuApp):
 
         with self._csv_lock:
             rnd = self._rounds_ftf[(k, ws)]
-            row_ftf = features_ftf + [rnd, self.SCENARIO_ID, self.FTF_LABEL]
+            row_ftf = features_ftf + [rnd, self.SCENARIO_ID, self.FTF_LABEL, self.ATTACK_PROFILE]
             self._csv_writer_ftf[(k, ws)].writerow(row_ftf)
             self._csv_file_ftf[(k, ws)].flush()
             self._rounds_ftf[(k, ws)] = rnd + 1
@@ -415,7 +414,7 @@ class FTFMController(app_manager.RyuApp):
 
         with self._csv_lock:
             rnd = self._rounds_mfr[(k, ws)]
-            rows_mfr = [feat + [rnd, self.SCENARIO_ID, label] for feat, label in flows_mfr]
+            rows_mfr = [feat + [rnd, self.SCENARIO_ID, label, self.ATTACK_PROFILE] for feat, label in flows_mfr]
             self._csv_writer_mfr[(k, ws)].writerows(rows_mfr)
             self._csv_file_mfr[(k, ws)].flush()
             self._rounds_mfr[(k, ws)] = rnd + 1

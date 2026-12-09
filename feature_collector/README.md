@@ -1,10 +1,12 @@
-# README
+# **README**
 
 Benign traffic PCAP:
 
 - [CIC-IDS-2017-Dataset/Monday-WorkingHours.pcap](https://github.com/rokibulroni/CIC-IDS-2017-Dataset/tree/f2ec6ceca5be291ae607931423568d23e22b393c/PCAPs)
 
-## Splitting by scenarios
+## Build the traffic 
+
+Splitting by scenarios:
 
 ```bash
 cat <<'EOF' | bash
@@ -16,7 +18,7 @@ python3 "$PROJECT/utils/split_pcap_sessions.py" --input "$PROJECT/../Monday-Work
 EOF
 ```
 
-## Remapping & Splitting by hosts
+Remapping & splitting by hosts:
 
 ```bash
 cat <<'EOF' | bash
@@ -39,34 +41,10 @@ done
 EOF
 ```
 
-## Exclude group_id
+## Start the Feature Collector
 
 ```bash
-$ cat dataset_ftf_1790077572.csv | awk -F',' '$21 != "6"' - > /tmp/dataset_ftf_1790077572.csv
-
-$ cat dataset_mfr_1790077572.csv | awk -F',' '$8 != "6"' - > /tmp/dataset_mfr_1790077572.csv
-
-$ cat dataset.csv | cut -d',' -f21 | sort -u
-
-$ cat /tmp/dataset_mfr_1790077572.csv | cut -d',' -f8 | sort -u
-
-$ cat dataset.csv | awk -F',' '$20 != "25"'
-$ tail -n X dataset.csv 
-```
-
-## Feature importance
-
-```bash
-# to CSV format
-$ cat <<EOF > /tmp/importance.txt
-...
-EOF
-
-# Catboost
-$ awk 'BEGIN{print "index,feature,importance"} NF==3{print $1","$2","$3}' /tmp/importance.txt
-
-# XGBBoost
-$ awk 'BEGIN{print "feature,importance"} NF==2{print $1","$2}' /tmp/importance.txt
+sudo python3 simulation.py
 ```
 
 ---

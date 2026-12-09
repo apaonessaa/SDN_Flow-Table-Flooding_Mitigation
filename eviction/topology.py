@@ -40,11 +40,18 @@ class TestOnlineTopology(Topo):
     benign hosts are identical to the base topology for every value of A.
     """
     conn_hosts = ('h1', 'h15')
-    # TODO per CASE and n_attackers
     ping_pairs = [
         ("h2","h8"),("h3","h9"),("h4","h12"),("h13","h11"),
         ("h12","h13"),("h5","h6"),("h7","h8")
     ]
+    """
+    ping_pairs = [
+        ('h2','h3'), 
+        ('h15','h14'), 
+        ('h5','h6'),
+        ('h9','h12'),
+    ]
+    """
 
     def __init__(self, case=CASE_1, n_attackers=0, target=CORE,
                  probes_per_switch=3, **kwargs):

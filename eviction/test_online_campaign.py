@@ -1,29 +1,4 @@
 #!/usr/bin/python
-"""
-Campagna online: robustezza al crescere degli attaccanti (FTFM vs baseline).
-
-Riusa da test_online.py (invariato) gli helper: EventLog, CounterSampler, SetupProbe,
-host_switch_map, resolve_real_macs, plan_cpus, affinity_masks, ...
-
-Topologia: 5 switch (s2 centrale), 15 host benigni, attaccanti a1.. aggiunti dopo.
-  Caso 1: attacco a un solo switch (s2),   A in {1, 2, 3}      -> p = 25%, 40%, 50%
-  Caso 2: attacco a tutti gli switch,      A in {5, 10, 15}    -> p = 25%, 40%, 50%
-  A = 0 : riferimento senza attacco, UNICO per tutti i casi e profili (la rete e' identica).
-          La fase "attacco" e' una pausa di durata = max(durata dell'attacco in tutte le run
-          con A>0). L'analisi riusa le stesse run A=0 in ogni (caso, profilo), con gli
-          switch bersaglio del caso (s2 nel caso 1, tutti nel caso 2).
-
-Singola run:
-    sudo python3 test_online_campaign.py --controller ftfm --case 1 --attackers 2 \
-         --profile stealth --isolate
-Campagna completa (alterna l'ordine ftfm/baseline a ogni ripetizione):
-    sudo python3 test_online_campaign.py --campaign --cases 1,2 --profiles aggressive,stealth \
-         --reps 3 --isolate
-
-Per ogni run, in logs/<controller>/ (come prima) + per attaccante ftf_<id>_<attaccante>.csv.
-ftf_<id>.csv e' la copia del file del primo attaccante (compatibilita' con analyze_run.py).
-La sessione e' salvata in logs/session_<id>.json (salvataggio incrementale).
-"""
 import argparse
 import json
 import math
@@ -35,13 +10,13 @@ import sys
 import threading
 from time import time, sleep
 
-import test_online as T                      # imposta anche sys.path (utils, ...)
+import test_online as T
 from mininet.net import Mininet
 from mininet.node import RemoteController, OVSSwitch
 from mininet.log import setLogLevel, info
 from mininet.cli import CLI
 
-from utils.sim_utils import *                # start_controller, load_metadata, replay_worker, ...
+from utils.sim_utils import * 
 from resource_monitor import ResourceMonitor, find_ryu, find_by_name, pin_process
 from network_monitor import NetworkMonitor
 from test_attack.ftf_attack import FTFAttack
@@ -49,17 +24,15 @@ from topology import TestOnlineTopology, CASE_1, CASE_2, CORE, attacker_percenta
 
 current = T.current
 ATTACKER_LEVELS = {CASE_1: [1, 2, 3], CASE_2: [5, 10, 15]}
-PROFILES = {                                  # stessi valori della relazione
+PROFILES = {
     "aggressive": dict(npkts=375, anp=10, anm=50),
     "stealth":    dict(npkts=375, anp=2,  anm=15),
 }
-
 
 # ---------------------------------------------------------------------------
 def path_switches(a, b, core=CORE):
     """Switch attraversati tra due host (topologia a stella centrata su s2)."""
     return {a} if a == b else {a, b, core}
-
 
 def build_probe_pairs(sw_of, targets, excluded, n_per_group, prng):
     """Coppie (src, dst, gruppo) per i probe di setup. 'victim' = il percorso attraversa

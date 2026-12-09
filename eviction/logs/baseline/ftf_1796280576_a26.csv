@@ -1,5 +1,0 @@
-stage,name,ts_start,ts_end,duration_s,detail
-0,timeout_inference,1796280673.802,1796280712.998,39.2,hard=10;idle=5
-375,10,5
-1,mac_presenting,1796280712.999,1796280767.778,54.78,npacket=375;anm=15
-2,flooding,1796280767.778,1796281423.259,655.48,npacket=375;anp=2

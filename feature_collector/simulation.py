@@ -26,14 +26,12 @@ SET_FT_SIZE_PATH = root + "/config/set_ft_size.sh"
 
 def sample_attack_rate(npkts, flow_table_size, min_anp={"aggressive": 10,"moderate": 7,"stealth": 2}):
     stealth_profiles = {
-        "aggressive": (10, 60),
-        "moderate":   (120, 300),
+        "aggressive": (10, 300),
         "stealth":    (350, 550),
     }
     anms = {
-        "aggressive": (100, 200),
-        "moderate":   (30, 70),
-        "stealth":    (5, 20),
+        "aggressive": (70, 200),
+        "stealth":    (5, 30),
     }
     profile = rng.choice(list(stealth_profiles.keys()))
     t_min, t_max = stealth_profiles[profile]
@@ -70,39 +68,6 @@ def main() -> None:
         current + "/pcaps/traffics/scenario_013/",
         current + "/pcaps/traffics/scenario_014/",
         current + "/pcaps/traffics/scenario_015/",
-        current + "/pcaps/traffics/scenario_016/",
-        current + "/pcaps/traffics/scenario_017/",
-        current + "/pcaps/traffics/scenario_018/",
-        current + "/pcaps/traffics/scenario_019/",
-        current + "/pcaps/traffics/scenario_020/",
-        current + "/pcaps/traffics/scenario_021/",
-        current + "/pcaps/traffics/scenario_022/",
-        current + "/pcaps/traffics/scenario_023/",
-        current + "/pcaps/traffics/scenario_024/",
-        current + "/pcaps/traffics/scenario_025/",
-        current + "/pcaps/traffics/scenario_026/",
-        current + "/pcaps/traffics/scenario_027/",
-        current + "/pcaps/traffics/scenario_028/",
-        current + "/pcaps/traffics/scenario_029/",
-        current + "/pcaps/traffics/scenario_030/",
-        current + "/pcaps/traffics/scenario_031/",
-        current + "/pcaps/traffics/scenario_032/",
-        current + "/pcaps/traffics/scenario_033/",
-        current + "/pcaps/traffics/scenario_034/",
-        current + "/pcaps/traffics/scenario_035/",
-        current + "/pcaps/traffics/scenario_036/",
-        current + "/pcaps/traffics/scenario_037/",
-        current + "/pcaps/traffics/scenario_038/",
-        current + "/pcaps/traffics/scenario_039/",
-        current + "/pcaps/traffics/scenario_040/",
-        current + "/pcaps/traffics/scenario_041/",
-        current + "/pcaps/traffics/scenario_042/",
-        current + "/pcaps/traffics/scenario_043/",
-        current + "/pcaps/traffics/scenario_044/",
-        current + "/pcaps/traffics/scenario_045/",
-        current + "/pcaps/traffics/scenario_046/",
-        current + "/pcaps/traffics/scenario_047/",
-        #current + "/pcaps/traffics/scenario_048/",
     ]
     
     att_wait = None
@@ -143,7 +108,8 @@ def main() -> None:
             "FLOW_TABLE_SIZE": f"{flow_table_size}",
             "IDLE_TIMEOUT": f"{idle_timeout}",
             "HARD_TIMEOUT": f"{hard_timeout}",
-            "DPID": f"{topo.victim_dpid}"
+            "DPID": f"{topo.victim_dpid}",
+            "ATTACK_PROFILE": profile,
         }
         controller = start_controller(controller_envs, log_path=f"{current}/logs/controller_{i}_{log_timestamp}.log")
 

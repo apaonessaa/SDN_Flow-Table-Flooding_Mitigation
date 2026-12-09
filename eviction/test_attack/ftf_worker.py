@@ -20,11 +20,11 @@ def log_stage(path, stage, name, t0, t1, detail=""):
             w.writerow(["stage", "name", "ts_start", "ts_end", "duration_s", "detail"])
         w.writerow([stage, name, round(t0, 3), round(t1, 3), round(t1 - t0, 2), detail])
 
-def stage_0(dst_ip, n, t_max):
+def stage_0(dst_ip, n, t_max, idle_timeout):
     hard_timeout = FTFUtils.estimate_hard_timeout(dst_ip, n, t_max)
     print(f"[*] T_hard={hard_timeout}", flush=True)
     sleep(hard_timeout)
-    af = FTFUtils.estimate_idle_timeout(dst_ip, n, hard_timeout)
+    af = FTFUtils.estimate_idle_timeout(dst_ip, n, hard_timeout, idle_timeout)
     print(f"[*] T_idle={af}", flush=True)
     return hard_timeout, af
 
@@ -83,7 +83,8 @@ def main():
 
     print(f"# [STAGE 0] T_idle Inference, timestamp {int(time())}", flush=True)
     t0 = time()
-    hard_timeout, attack_frequency = stage_0(args.dst_ip, args.n, args.t_max)
+    hard_timeout, idle_timeout = 10, 5 # sim timeout estimation 
+    hard_timeout, attack_frequency = stage_0(args.dst_ip, args.n, hard_timeout, idle_timeout)
     log_stage(args.out_file, 0, "timeout_inference", t0, time(),
             f"hard={hard_timeout};idle={attack_frequency}")
 

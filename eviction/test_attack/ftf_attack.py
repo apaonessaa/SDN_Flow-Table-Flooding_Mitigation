@@ -25,7 +25,7 @@ class FTFAttack:
         self.local_ip = local_ip
         self.out_file = out_file
         self.net = net
-        self._attack_thread = None     # altrimenti stop()/join()/is_running() danno AttributeError
+        self._attack_thread = None
         self.returncode = None
 
     def run(self):
@@ -50,7 +50,7 @@ class FTFAttack:
             cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 
         log_path = os.path.splitext(self.out_file)[0] + '.log'
-        with open(log_path, 'w') as lf:                 # output del worker su file
+        with open(log_path, 'w') as lf:
             for raw in self._worker_proc.stdout:
                 line = raw.decode(errors='replace').rstrip()
                 print(line)

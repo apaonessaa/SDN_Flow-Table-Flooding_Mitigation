@@ -63,13 +63,6 @@ class FTFUtils:
             )
         return eth / ip / transport / FTFUtils.random_data()
 
-    '''
-    @staticmethod
-    def random_af(attack_frequency: int) -> int:
-        start = math.ceil(attack_frequency * 0.01)
-        return rng.randint(start, attack_frequency) if attack_frequency != 0 else 1
-    '''
-
     @staticmethod
     def random_af(attack_frequency: int) -> int:
         start = math.ceil(attack_frequency * 0.01)
@@ -129,11 +122,7 @@ class FTFUtils:
                 if rtti is None:
                     print("[!] Failed Probe")
                     break
-                
-                #if rtti > rtt0 or abs(rtti - rtt0) / rtti <= threashold:
-                #    return t
 
-                # Test online
                 if t == t_max:
                     return t
 
@@ -144,7 +133,7 @@ class FTFUtils:
         return t_max
 
     @staticmethod
-    def estimate_idle_timeout(dst_ip: str, n: int=10, hard_timeout: int=10) -> int:
+    def estimate_idle_timeout(dst_ip: str, n: int=10, hard_timeout: int=10, idle_timeout: int=5) -> int:
         threashold = 0.5
         for _ in range(n):
             rtt0 = FTFUtils.measure_rtt(dst_ip) 
@@ -179,10 +168,8 @@ class FTFUtils:
                     print("[!] Failed Probe")
                     break
 
-                #if rtti > rtt0 or abs(rtti - rtt0) / rtti <= threashold:
-                #    return t
-                if t==5:
-                    return 5
+                if t==idle_timeout:
+                    return idle_timeout
                     
                 print(f"[.] t={t} sec", flush=True)
                             

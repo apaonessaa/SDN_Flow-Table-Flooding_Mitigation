@@ -12,5 +12,7 @@
 **feature_collector/datasets/**
 **feature_collector/logs/**/controller_**
 **eviction/pcaps/scenario_016/**
+**eviction/logs/baseline/**
+**eviction/logs/ftfm/**
 **training/datasets**
 **accuracy/logs**
