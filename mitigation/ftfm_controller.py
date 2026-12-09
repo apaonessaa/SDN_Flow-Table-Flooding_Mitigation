@@ -63,12 +63,13 @@ PairOfMAC = namedtuple('PairOfMAC', ['src', 'dst'])
 
 class FTFMController(app_manager.RyuApp):
     OFP_VERSIONS = [ofproto_v1_4.OFP_VERSION]
-    FLOW_TABLE_SIZE = int(os.environ.get('FLOW_TABLE_SIZE', '50'))
+    FLOW_TABLE_SIZE = int(os.environ.get('FLOW_TABLE_SIZE', '200'))
+    IDLE_TIMEOUT = int(os.environ.get('IDLE_TIMEOUT', '5'))
+    HARD_TIMEOUT = int(os.environ.get('HARD_TIMEOUT', '10'))
+
     FLOW_TABLE_THRESHOLD = float(os.environ.get('FLOW_TABLE_THRESHOLD', '0.8'))
-    IDLE_TIMEOUT = int(os.environ.get('IDLE_TIMEOUT', '10'))
-    HARD_TIMEOUT = int(os.environ.get('HARD_TIMEOUT', '20'))
     K_FACTOR = int(os.environ.get('K_FACTOR', '2'))
-    W_PKTIN = int(os.environ.get('W_PKTIN', '10'))
+    W_PKTIN = int(os.environ.get('W_PKTIN', '100'))
     MAX_COLLATERAL_PORT = int(os.environ.get('MAX_COLLATERAL_PORT', '0'))
     LOG_LEVEL = os.environ.get('LOG_LEVEL', 'INFO')
 
@@ -111,17 +112,14 @@ class FTFMController(app_manager.RyuApp):
         self.blocked = {}                       # (dpid, in_port, eth_src, eth_dst) -> lease time
         self.strikes = {}                       # (dpid, in_port, eth_src, eth_dst) -> (n_segnalazioni, ts ultima)
         self.n_blocked = defaultdict(int)       # Packet-In senza flow-mod per dpid
-        self.n_pktin_total = defaultdict(int)
-        self.n_pktin_real = defaultdict(int)
-        self.n_blocked_real = defaultdict(int)
-        self.n_pktin_atk = defaultdict(int)
-        self.n_blocked_pktin_atk = defaultdict(int)
-
-        self.real_seen = defaultdict(set)
-        self.real_blocked_ever = defaultdict(set)
 
         self.T = float("{:.2f}".format(self.IDLE_TIMEOUT / self.K_FACTOR))
         self.collector = hub.spawn(self._collector)
+
+        self.logger.info(f"Flow Table Size={self.FLOW_TABLE_SIZE}:\n"
+                            f"Idle Timeout={self.IDLE_TIMEOUT}\n"
+                            f"Hard Timeout={self.HARD_TIMEOUT}\n"
+                            f"T={self.T}\n")
 
     def _collector(self):
         """Polling: T = idle_timeout / K, K>1."""
@@ -199,24 +197,10 @@ class FTFMController(app_manager.RyuApp):
             self.feature_ext[dpid].add_pkt_in(payload=payload, src_ip=ip.src, dst_ip=ip.dst,
                                               src_mac=src, dst_mac=dst)
 
-        macs = PairOfMAC(src.lower(), dst.lower())
-        src_real = macs.src in self.REAL_MACS
-        is_real = src_real and macs.dst in self.REAL_MACS
-        self.n_pktin_total[dpid] += 1
-        if not src_real:
-            self.n_pktin_atk[dpid] += 1
-        if is_real:
-            self.n_pktin_real[dpid] += 1
-            self.real_seen[dpid].add(macs)
-
         bypass_flow_mod = False
         until = self.blocked.get((dpid, in_port, src, dst))
         if until is not None and time.time() < until:
             self.n_blocked[dpid] += 1
-            if not src_real:
-                self.n_blocked_pktin_atk[dpid] += 1
-            if is_real:
-                self.n_blocked_real[dpid] += 1
             bypass_flow_mod = True
 
         mac_table = self.mac_to_port.setdefault(dpid, {})
@@ -250,8 +234,6 @@ class FTFMController(app_manager.RyuApp):
             if n >= self.BLK_MIN_ROUNDS:
                 self.blocked[key] = now + self.BLK_TTL
                 macs = PairOfMAC(k[1].lower(), k[2].lower())
-                if macs.src in self.REAL_MACS and macs.dst in self.REAL_MACS:
-                    self.real_blocked_ever[dpid].add(macs)
                 self.logger.debug('[BLOCK] dpid=%016x port=%s src=%s dst=%s strikes=%d', dpid, k[0], macs.src, macs.dst, n)
         for k in [k for k, u in self.blocked.items() if u <= now]:
             del self.blocked[k]
@@ -319,13 +301,13 @@ class FTFMController(app_manager.RyuApp):
             self._detecting.add(dpid)
             try:
                 if run_ftf:
-                    pred = self._detect(dpid, stats, ftf_win, tm)
+                    pred = self._detect(dpid, stats, ftf_win)
                     ftf_run = int(pred is not None)
                     ftf_pred = int(bool(pred))
                     self._ftf_until[dpid] = (time.time() + self.FTF_TTL) if pred else None
                 if self._ftf_until.get(dpid) is not None:
                     # MFR detection + eviction + packet-in blocker
-                    res = self._mitigate(dpid, stats, fr_snap, tm)
+                    res = self._mitigate(dpid, stats, fr_snap)
                     mfr_run = int(res is not None)
             finally:
                 self._detecting.discard(dpid)
@@ -369,7 +351,7 @@ class FTFMController(app_manager.RyuApp):
     # ----------------------------------------------------------------- #
     # Detection FTF, poi MFR + eviction durante la lease
     # ----------------------------------------------------------------- #
-    def _detect(self, dpid, stats, ftf_win, tm):
+    def _detect(self, dpid, stats, ftf_win):
         if self.datapaths.get(dpid) is None:
             return None
         (ftf_pred,), _, c = self._infer(self.ftf["model"], [ftf_win])
@@ -377,26 +359,21 @@ class FTFMController(app_manager.RyuApp):
             self.logger.info(f"[!] FTF Attack Detected on DPID={dpid:016x}")
         return ftf_pred
 
-    def _mitigate(self, dpid, stats, fr_snap, tm):
+    def _mitigate(self, dpid, stats, fr_snap):
         if self.datapaths.get(dpid) is None:
             return None
 
-        n_malicious = n_legit = n_rules_wildcard = n_wc_msgs = n_strict = 0
-        n_mal_real = 0
+        n_malicious = n_rules_wildcard = n_wc_msgs = n_strict = 0
         n_collat = 0
-
+        
         windows = [pad_window(snap, self.mfr["window"], self.mfr["n_feat"])
                        for snap in fr_snap]
-            
+
         mfr_preds, _, c = self._infer(self.mfr["model"], windows)
 
         malicious_stats = [s for s, p in zip(stats, mfr_preds) if p]
         legit_stats = [s for s, p in zip(stats, mfr_preds) if not p]
-        n_malicious, n_legit = len(malicious_stats), len(legit_stats)
-        n_mal_real = sum(1 for s in malicious_stats
-                            if s.match['eth_src'].lower() in self.REAL_MACS)
-        n_legit_malicious = sum(1 for s in legit_stats
-                                if s.match['eth_src'].lower() not in self.REAL_MACS)
+        n_malicious = len(malicious_stats)
         datapath = self.datapaths.get(dpid)
         if datapath is not None and malicious_stats:
             self.logger.info(f"[!] {n_malicious} regole malevole su DPID={dpid:016x}")

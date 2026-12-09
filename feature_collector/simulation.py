@@ -70,7 +70,6 @@ def main() -> None:
         current + "/pcaps/traffics/scenario_015/",
     ]
     
-    att_wait = None
     k_factor = 2
     n_host = 15
     full_size = int(math.factorial(n_host) / math.factorial(n_host-2)) + 1
