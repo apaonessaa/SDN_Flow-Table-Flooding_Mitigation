@@ -1,23 +1,8 @@
 """
-Replay offline della pipeline FTF+MFR per ogni punto di funzionamento di FTF.
-
-Per ogni round di un'esecuzione d'attacco e per ogni regola presente in quel round:
-    regola classificata "malevola" dalla pipeline  <=>  FTF positivo nel round  AND  MFR positivo sulla regola
-(MFR vede sempre la finestra completa della regola: il controller aggiorna le finestre a ogni round di
-polling e invoca MFR solo se FTF è positivo).
-
-Input:
-  - probs_test.csv e selected_tau.json / operating_points.csv di sweep_ftf_threshold.py
-  - dataset_MFR e modello MFR (TempBERT) salvato da train_tempBERT (model.pt + meta.joblib)
+Replay della pipeline FTF+MFR per ogni punto di funzionamento di FTF.
 
 Uso:
-    python replay_pipeline.py [--ftf-sweep-dir models/ftf_detector/2_100/threshold_sweep] [--mfr-expected-acc 0.98]
-
-Limiti (da dichiarare nella relazione):
-  - non modella il gate sull'occupazione della tabella (soglia dell'80%) né la lease FTF_TTL;
-  - i falsi positivi di regola sono un limite inferiore del danno collaterale online: l'eviction per
-    in_port con wildcard può rimuovere altre regole legittime sulla stessa porta (MAX_COLLATERAL_PORT);
-  - il tempo di inferenza è misurato su questa macchina, con batch di regole, non nel controller.
+    python3 replay_pipeline.py
 """
 import argparse
 import json
@@ -28,7 +13,6 @@ import time
 import numpy as np
 import pandas as pd
 
-# Module loader (stessa convenzione degli altri script)
 current = os.path.dirname(os.path.realpath(__file__))
 root = os.path.dirname(current)
 sys.path.append(root)
@@ -37,7 +21,6 @@ sys.path.append(current)
 from training.utils import load_data_mfr
 from accuracy.sweep_ftf_threshold import load_model, make_windows, predict_proba
 from utils.measure_inference_time import latency_curve, INFERENCE_CSV
-
 
 def confusion(y, pred):
     y = np.asarray(y).astype(int)
@@ -57,7 +40,6 @@ def confusion(y, pred):
     }
 
 def pipeline_sweep(rules, taus, tau_mfr):
-    """Metriche della pipeline a livello di regola per ogni tau di FTF."""
     y = rules.y.values.astype(int)
     mfr_pos = rules.p_mfr.values >= tau_mfr
     p_ftf = rules.p_attack.values
@@ -84,7 +66,6 @@ def main():
         root, "training", "datasets", f"dataset_mfr_{mfr_subdir}.csv")
     model_dir = os.path.join(args.mfr_model_dir, mfr_subdir, "temp_bert")
 
-    # ---------------- MFR: inferenza sul test ----------------
     (X_train, X_val, X_test, y_train, y_val, y_test,
      _s, _p, k_train, k_val, k_test, meta_te) = load_data_mfr(dataset, return_meta=True)
 
@@ -102,7 +83,6 @@ def main():
     rules["y"] = y
     rules["p_mfr"] = p_mfr
 
-    # ---------------- FTF: probabilità per round ----------------
     probs = pd.read_csv(os.path.join(args.ftf_sweep_dir, "probs_test.csv"))
     ftf_scen, mfr_scen = set(probs.scenario_id.unique()), set(rules.scenario_id.unique())
     common = sorted(ftf_scen & mfr_scen)
@@ -139,14 +119,12 @@ def main():
               .agg(n_rules=("y", "size"), n_mal=("y", "sum"), p_attack=("p_attack", "first"))
               .reset_index())
 
-    # ---------------- costo di inferenza ----------------
     xs_f, ys_f = latency_curve(INFERENCE_CSV, "ftf", ftf_subdir, "TempBERT")
     ftf_ms = float(np.interp(1, xs_f, ys_f))
     xs, ys = latency_curve(INFERENCE_CSV, "mfr", mfr_subdir, "TempBERT")
     print(f"t_FTF = {ftf_ms:.2f} ms; t_MFR(n regole) [ms]: " +
           ", ".join(f"{int(a)}->{b:.1f}" for a, b in zip(xs, ys)))
 
-    # ---------------- punti di FTF ----------------
     with open(os.path.join(args.ftf_sweep_dir, "selected_tau.json")) as f:
         pts = {k: v for k, v in json.load(f).items() if v is not None}
     op = pd.read_csv(os.path.join(args.ftf_sweep_dir, "operating_points.csv")).set_index("point")
@@ -196,7 +174,6 @@ def main():
     print("\nPipeline FTF+MFR (livello di regola, scenari di test in comune):")
     print(res[show].to_string(index=False, float_format="%.3f"))
     print(f"\nSalvato in: {os.path.join(out_dir, 'replay_pipeline.csv')}")
-
 
 if __name__ == "__main__":
     main()
