@@ -1,40 +1,8 @@
 """
-Sweep della soglia di decisione del TempBERT-FTF (senza riaddestrare).
-
-Cosa fa:
-  1. ricarica lo split (stesso di training) e il modello salvato da train_tempBERT
-     (models/ftf_detector/<subdir>/temp_bert/{model.pt, meta.joblib});
-  2. calcola P(attacco) su validation e test;
-  3. fa variare la soglia tau, scegliendo i punti di funzionamento SOLO sulla validation
-     e riportando le metriche corrispondenti sul test;
-  4. salva probabilità, curve, tabella dei punti scelti, grafici e latenza di inferenza.
-
-Prerequisito: load_data_ftf deve poter restituire anche i metadati (scenario_id, label, round)
-delle righe di validation e test. Aggiungi in utils.py (senza rompere le chiamate esistenti):
-
-    def load_data_ftf(dataset_path: str, return_meta: bool = False):
-        ...  # codice esistente invariato, fino al return
-        if return_meta:
-            meta = {
-                "val": pd.DataFrame({
-                    "scenario_id": scenarios_val,
-                    "label": y_val,
-                    "round": df_trainval.loc[val_mask, ROUND_COL].reset_index(drop=True),
-                }),
-                "test": pd.DataFrame({
-                    "scenario_id": scenarios_test,
-                    "label": y_test,
-                    "round": df.loc[test_mask, ROUND_COL].reset_index(drop=True),
-                }),
-            }
-            return (X_train, X_val, X_test, y_train, y_val, y_test, profiles_train,
-                    scenarios_train, scenarios_val, scenarios_test, meta)
-        return (X_train, X_val, X_test, y_train, y_val, y_test, profiles_train,
-                scenarios_train, scenarios_val, scenarios_test)
+Sweep della soglia di decisione di TempBERT-FTF
 
 Uso:
-
-    python sweep_ftf_threshold.py --subdir 2_100 --expected-acc 0.87
+    python3 sweep_ftf_threshold.py --subdir 2_100 --expected-acc 0.87
 """
 import argparse
 import json
@@ -57,10 +25,6 @@ sys.path.append(root)
 from training.utils import load_data_ftf  # noqa: E402
 from mitigation.tempbert_arch import DEVICE, TempBert, build_windows  # noqa: E402
 
-
-# ----------------------------------------------------------------------------
-# Inferenza
-# ----------------------------------------------------------------------------
 def load_model(model_dir):
     meta = joblib.load(os.path.join(model_dir, "meta.joblib"))
     scaler, params, features = meta["scaler"], meta["params"], meta["features"]
@@ -70,13 +34,11 @@ def load_model(model_dir):
     model.eval()
     return model, scaler, params, features
 
-
 def make_windows(X, groups, features, scaler, window):
     """Stessa pre-elaborazione del training: QuantileTransformer fittato sul train + finestre per scenario."""
     X = X[features]  # stesso ordine di colonne usato in training
     Xs = scaler.transform(np.asarray(X, dtype=np.float64)).astype(np.float32)
     return build_windows(Xs, np.asarray(groups), window)
-
 
 @torch.no_grad()
 def predict_proba(model, seq, valid, batch_size=512):
@@ -89,10 +51,6 @@ def predict_proba(model, seq, valid, batch_size=512):
         out.append(torch.softmax(logits, dim=-1)[:, 1].cpu().numpy())
     return np.concatenate(out)
 
-
-# ----------------------------------------------------------------------------
-# Metriche e sweep
-# ----------------------------------------------------------------------------
 def metrics_at(y, p, tau):
     y = np.asarray(y).astype(int)
     pred = (p >= tau).astype(int)
@@ -113,20 +71,15 @@ def metrics_at(y, p, tau):
         "tp": tp, "fp": fp, "fn": fn, "tn": tn,
     }
 
-
 def make_tau_grid(p_val, n_lin=201, n_quant=101):
-    """Griglia lineare + quantili delle probabilità (utile se le probabilità sono sature vicino a 0/1)."""
     lin = np.linspace(0.0, 1.0, n_lin)
     quant = np.quantile(p_val, np.linspace(0.0, 1.0, n_quant))
     return np.unique(np.concatenate([lin, quant, [0.5]]))
 
-
 def sweep(y, p, taus):
     return pd.DataFrame([metrics_at(y, p, t) for t in taus])
 
-
 def pick_points(dv, recalls=(0.5, 0.7, 0.8, 0.9, 0.95), fprs=(0.01, 0.05, 0.10)):
-    """Sceglie i tau sulla VALIDATION. recall e fpr sono non crescenti in tau."""
     pts = {
         "tau_0.5": 0.5,
         "max_accuracy": float(dv.loc[dv.accuracy.idxmax(), "tau"]),
@@ -142,15 +95,6 @@ def pick_points(dv, recalls=(0.5, 0.7, 0.8, 0.9, 0.95), fprs=(0.01, 0.05, 0.10))
 
 
 def pick_points_by_accuracy(dsel, targets=(0.85, 0.80, 0.75, 0.70, 0.65, 0.60, 0.55), tol=0.02):
-    """
-    Punti per livello di accuracy. L'accuracy NON è monotona in tau: è massima in tau* e scende
-    verso la prevalenza di classe (~0.5) agli estremi, quindi ogni livello si raggiunge due volte:
-      - ramo "fn" (tau > tau*): FTF conservativo, pochi falsi positivi e molti falsi negativi;
-      - ramo "fp" (tau < tau*): FTF sensibile, molti falsi positivi e pochi falsi negativi.
-    Gli estremi sono i casi limite: tau=0 (FTF sempre positivo, MFR sempre attivo) e
-    tau>1 (FTF sempre negativo, MFR mai attivo: nessuna difesa).
-    Un livello non raggiungibile (accuratezza più vicina oltre `tol` dal target) viene saltato.
-    """
     d = dsel.sort_values("tau").reset_index(drop=True)
     i_star = int(d.accuracy.values.argmax())
     tau_star = float(d.tau.iloc[i_star])
@@ -168,7 +112,6 @@ def pick_points_by_accuracy(dsel, targets=(0.85, 0.80, 0.75, 0.70, 0.65, 0.60, 0
             seen.add(tau)
             pts[f"acc~{t:.2f}_{branch}"] = tau
     return pts
-
 
 def plot_curves(dv, dt, out_dir):
     try:
@@ -203,10 +146,6 @@ def plot_curves(dv, dt, out_dir):
     plt.savefig(os.path.join(out_dir, "roc.png"), dpi=150)
     plt.close(fig)
 
-
-# ----------------------------------------------------------------------------
-# Main
-# ----------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--subdir", default="2_100", help="K_Wpktin del modello, es. 2_100")
@@ -258,7 +197,7 @@ def main():
         print(f"ATTENZIONE: attesa {args.expected_acc:.4f}. Split, scaler o colonne potrebbero non coincidere "
               f"con quelli del training: i risultati dello sweep non sono affidabili.")
 
-    # 4) salvataggio probabilità (servono anche per il replay della pipeline)
+    # 4) salvataggio probabilità
     meta["val"].assign(p_attack=p_val).to_csv(os.path.join(out_dir, "probs_val.csv"), index=False)
     meta["test"].assign(p_attack=p_te).to_csv(os.path.join(out_dir, "probs_test.csv"), index=False)
 
