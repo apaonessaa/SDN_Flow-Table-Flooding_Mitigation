@@ -7,8 +7,8 @@
 
 ```bash
 # Run FTFM Controller
-$ FLOW_TABLE_SIZE=250 IDLE_TIMEOUT=5 HARD_TIMEOUT=10 LOG_LEVEL=DEBUG ryu-manager --verbose --observe-links ftfm_controller.py
+$ FLOW_TABLE_SIZE=10 IDLE_TIMEOUT=3 HARD_TIMEOUT=4 LOG_LEVEL=DEBUG ryu-manager --verbose --observe-links ftfm_controller.py
 
 # Run Test net
-$ python3 testnet.py
+(test) $ python3 testnet.py
 ```

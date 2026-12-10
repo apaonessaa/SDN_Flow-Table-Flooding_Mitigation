@@ -17,7 +17,7 @@ import csv
 import time
 import threading
 from collections import defaultdict, deque, namedtuple
-from hashlib import md5
+from hashlib import md5 as H
 from eventlet import tpool
 from contextlib import contextmanager
 
@@ -70,7 +70,7 @@ class FTFMController(app_manager.RyuApp):
     FLOW_TABLE_THRESHOLD = float(os.environ.get('FLOW_TABLE_THRESHOLD', '0.8'))
     K_FACTOR = int(os.environ.get('K_FACTOR', '2'))
     W_PKTIN = int(os.environ.get('W_PKTIN', '100'))
-    MAX_COLLATERAL_PORT = int(os.environ.get('MAX_COLLATERAL_PORT', '0'))
+    MAX_COLLATERAL_PORT = int(os.environ.get('MAX_COLLATERAL_PORT', '5'))
     LOG_LEVEL = os.environ.get('LOG_LEVEL', 'INFO')
 
     FTF_MODEL_DIR = os.environ.get('FTF_MODEL_DIR', root + '/mitigation/ftf/')
@@ -96,10 +96,7 @@ class FTFMController(app_manager.RyuApp):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.ftf = load_tempbert(self.FTF_MODEL_DIR, self.device, FTF_ORDER)
         self.mfr = load_tempbert(self.MFR_MODEL_DIR, self.device, MFR_ORDER)
-        self.logger.info(f"TempBERT su {self.device}:\n"
-                            f"\tFTF window={self.ftf['window']} n_feat={self.ftf['n_feat']}\n"
-                            f"\tMFR window={self.mfr['window']} n_feat={self.mfr['n_feat']}\n")
-
+    
         # W_pktin per FTF and MFR
         self.w_round_per_ft = defaultdict(lambda: deque(maxlen=self.ftf["window"]))
         self.w_round_per_fr = defaultdict(lambda: defaultdict(lambda: deque(maxlen=self.mfr["window"])))
@@ -116,10 +113,13 @@ class FTFMController(app_manager.RyuApp):
         self.T = float("{:.2f}".format(self.IDLE_TIMEOUT / self.K_FACTOR))
         self.collector = hub.spawn(self._collector)
 
-        self.logger.info(f"Flow Table Size={self.FLOW_TABLE_SIZE}:\n"
-                            f"Idle Timeout={self.IDLE_TIMEOUT}\n"
-                            f"Hard Timeout={self.HARD_TIMEOUT}\n"
-                            f"T={self.T}\n")
+        self.logger.info(f"\n[+] TempBERT su {self.device}:\n"
+                            f"\t- FTF window={self.ftf['window']} n_feat={self.ftf['n_feat']}\n"
+                            f"\t- MFR window={self.mfr['window']} n_feat={self.mfr['n_feat']}\n")
+        self.logger.info(f"\n[+] Flow Table Size={self.FLOW_TABLE_SIZE}:\n"
+                            f"[+] Idle Timeout={self.IDLE_TIMEOUT}\n"
+                            f"[+] Hard Timeout={self.HARD_TIMEOUT}\n"
+                            f"[+] T={self.T}\n")
 
     def _collector(self):
         """Polling: T = idle_timeout / K, K>1."""
@@ -136,11 +136,11 @@ class FTFMController(app_manager.RyuApp):
         datapath = ev.datapath
         if ev.state == MAIN_DISPATCHER:
             if datapath.id not in self.datapaths:
-                self.logger.info('Switch registrato: %016x', datapath.id)
+                self.logger.info('Registered switch: %016x', datapath.id)
                 self.datapaths[datapath.id] = datapath
         elif ev.state == DEAD_DISPATCHER:
             if self.datapaths.pop(datapath.id, None) is not None:
-                self.logger.info('Switch disconnesso: %016x', datapath.id)
+                self.logger.info('Disconnected switch: %016x', datapath.id)
 
     @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
     def switch_features_handler(self, ev):
@@ -234,7 +234,7 @@ class FTFMController(app_manager.RyuApp):
             if n >= self.BLK_MIN_ROUNDS:
                 self.blocked[key] = now + self.BLK_TTL
                 macs = PairOfMAC(k[1].lower(), k[2].lower())
-                self.logger.debug('[BLOCK] dpid=%016x port=%s src=%s dst=%s strikes=%d', dpid, k[0], macs.src, macs.dst, n)
+                self.logger.debug('[BLOCKER] dpid=%016x port=%s src=%s dst=%s strikes=%d', dpid, k[0], macs.src, macs.dst, n)
         for k in [k for k, u in self.blocked.items() if u <= now]:
             del self.blocked[k]
         for k in [k for k, (n, t) in self.strikes.items() if now - t > self.STRIKE_TTL]:
@@ -275,7 +275,7 @@ class FTFMController(app_manager.RyuApp):
         mfr_rows = self._scale(self.mfr, [fe.get_flow_feature(s) for s in stats])
         seen, hashes = self._fr_last_seen[dpid], []
         for stat, row in zip(stats, mfr_rows):
-            h = md5(str(stat.match).encode()).hexdigest()
+            h = H(str(stat.match).encode()).hexdigest()
             self.w_round_per_fr[dpid][h].append(row)
             seen[h] = rnd
             hashes.append(h)
@@ -349,22 +349,21 @@ class FTFMController(app_manager.RyuApp):
         return tpool.execute(self._forward_many, model, windows)
 
     # ----------------------------------------------------------------- #
-    # Detection FTF, poi MFR + eviction durante la lease
+    # Detection FTF, MFR + eviction
     # ----------------------------------------------------------------- #
     def _detect(self, dpid, stats, ftf_win):
         if self.datapaths.get(dpid) is None:
             return None
         (ftf_pred,), _, c = self._infer(self.ftf["model"], [ftf_win])
         if ftf_pred:
-            self.logger.info(f"[!] FTF Attack Detected on DPID={dpid:016x}")
+            self.logger.info(f"[FTF-DETECTION] Flow Table Flooding attack detected on dpid={dpid:016x}")
         return ftf_pred
 
     def _mitigate(self, dpid, stats, fr_snap):
         if self.datapaths.get(dpid) is None:
             return None
 
-        n_malicious = n_rules_wildcard = n_wc_msgs = n_strict = 0
-        n_collat = 0
+        n_malicious = 0
         
         windows = [pad_window(snap, self.mfr["window"], self.mfr["n_feat"])
                        for snap in fr_snap]
@@ -376,27 +375,21 @@ class FTFMController(app_manager.RyuApp):
         n_malicious = len(malicious_stats)
         datapath = self.datapaths.get(dpid)
         if datapath is not None and malicious_stats:
-            self.logger.info(f"[!] {n_malicious} regole malevole su DPID={dpid:016x}")
-            evicted, remaining, n_wc_msgs, n_collat = self._evict_by_port(datapath, malicious_stats, legit_stats)
-            n_rules_wildcard = len(evicted)
+            self.logger.info(f"[MFR-DETECTION] {n_malicious} malicious flow rule on dpid={dpid:016x}")
+            evicted, remaining = self._evict_by_port(datapath, malicious_stats, legit_stats)
             for stat in remaining:
                 self.delete_flow(datapath, stat.match, priority=stat.priority, strict=True)
-                n_strict += 1
-            self.logger.info('[EVICTION] dpid=%016x wildcard_msgs=%d covered=%d strict_msgs=%d',
-                                dpid, n_wc_msgs, n_rules_wildcard, n_strict)
+            self.logger.info('[EVICTION] dpid=%016x', dpid)
             self._update_blocker(dpid, malicious_stats)
     
     def _evict_by_port(self, datapath, malicious_stats, legit_stats):
         by_port = defaultdict(list)
         for stat in malicious_stats:
             by_port[stat.match['in_port']].append(stat)
-        legit_by_port, legit_real_by_port = defaultdict(int), defaultdict(int)
+        legit_by_port = defaultdict(int)
         for stat in legit_stats:
             legit_by_port[stat.match['in_port']] += 1
-            if stat.match['eth_src'].lower() in self.REAL_MACS:
-                legit_real_by_port[stat.match['in_port']] += 1
-
-        evicted, remaining, n_wc_msgs, n_collat = [], [], 0, 0
+        evicted, remaining = [], []
         for in_port, group in by_port.items():
             collateral = legit_by_port.get(in_port, 0)
             if len(group) < 2 or collateral > self.MAX_COLLATERAL_PORT:
@@ -404,9 +397,7 @@ class FTFMController(app_manager.RyuApp):
                 continue
             parser = datapath.ofproto_parser
             self.delete_flow(datapath, parser.OFPMatch(in_port=in_port), priority=1, strict=False)
-            n_wc_msgs += 1
-            n_collat += legit_real_by_port.get(in_port, 0)
-            self.logger.info('[EVICTION-L0] Dpid=%016x discarded in_port=%s covered=%d collateral=%d',
+            self.logger.info('[EVICTION-L0] dpid=%016x discarded in_port=%s covered=%d collateral=%d',
                              datapath.id, in_port, len(group), collateral)
             evicted.extend(group)
-        return evicted, remaining, n_wc_msgs, n_collat
+        return evicted, remaining
