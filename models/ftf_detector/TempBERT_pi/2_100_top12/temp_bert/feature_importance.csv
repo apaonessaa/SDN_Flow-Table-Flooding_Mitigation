@@ -1,0 +1,13 @@
+model,feature,importance
+TempBERT2_100_top12,src_mac_entropy,0.07891133115171656
+TempBERT2_100_top12,payload_entropy_mean,0.04928660039536128
+TempBERT2_100_top12,payload_size_entropy,0.040285511272756015
+TempBERT2_100_top12,src_ip_entropy,0.01908470841260901
+TempBERT2_100_top12,dst_ip_entropy,0.011372630593685384
+TempBERT2_100_top12,payload_entropy_cv,0.007796777966763324
+TempBERT2_100_top12,pkts_entropy,0.00692167042356886
+TempBERT2_100_top12,ft_psi,0.005479239004566349
+TempBERT2_100_top12,bytes_entropy,0.0002558258816126813
+TempBERT2_100_top12,mean_bytes,-0.0012613005398108168
+TempBERT2_100_top12,durations_entropy,-0.00971175934281332
+TempBERT2_100_top12,mean_pkts,-0.01041714443676589

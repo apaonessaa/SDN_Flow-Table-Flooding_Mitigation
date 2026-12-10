@@ -1,0 +1,14 @@
+{
+  "best_value": 0.7685070607790209,
+  "best_params": {
+    "num_attention_heads": 4,
+    "head_dim": 8,
+    "num_hidden_layers": 2,
+    "intermediate_size": 64,
+    "dropout": 0.2907295051629232,
+    "learning_rate": 0.00024898345768763566,
+    "weight_decay": 7.165266507937093e-06,
+    "batch_size": 256
+  },
+  "n_complete": 11
+}
