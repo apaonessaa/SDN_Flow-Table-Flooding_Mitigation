@@ -14,7 +14,7 @@ cat <<'EOF' | bash
 
 PROJECT="$(pwd)" 
 
-python3 "$PROJECT/utils/split_pcap_sessions.py" --input "$PROJECT/../Monday-WorkingHours.pcap" --outdir "$PROJECT/training/pcaps/scenarios" --segment-seconds 600
+python3 "$PROJECT/utils/pcap/split_pcap_sessions.py" --input "$PROJECT/../Monday-WorkingHours.pcap" --outdir "$PROJECT/feature_collector/pcaps/scenarios" --segment-seconds 600
 EOF
 ```
 
@@ -26,16 +26,16 @@ cat <<'EOF' | bash
 
 PROJECT="$(pwd)"
 
-for SCENARIO_DIR in "$PROJECT"/training/pcaps/scenarios/*.pcap; do
+for SCENARIO_DIR in "$PROJECT"/feature_collector/pcaps/scenarios/*.pcap; do
     SCENARIO=$(basename "$SCENARIO_DIR" .pcap)
-    mkdir -p "$PROJECT/training/pcaps/traffics/$SCENARIO/"
+    mkdir -p "$PROJECT/feature_collector/pcaps/traffics/$SCENARIO/"
 done
 
-for SCENARIO_DIR in "$PROJECT"/training/pcaps/traffics/*/; do
+for SCENARIO_DIR in "$PROJECT"/feature_collector/pcaps/traffics/*/; do
     SCENARIO=$(basename "$SCENARIO_DIR")
-    python3 "$PROJECT/utils/remap_split_by_host_pcap.py" \
-        "$PROJECT/training/pcaps/scenarios/$SCENARIO.pcap" \
-        "$PROJECT/training/pcaps/traffics/$SCENARIO/traffic" \
+    python3 "$PROJECT/utils/pcap/remap_split_by_host_pcap.py" \
+        "$PROJECT/feature_collector/pcaps/scenarios/$SCENARIO.pcap" \
+        "$PROJECT/feature_collector/pcaps/traffics/$SCENARIO/traffic" \
         -n 14 -d 7
 done
 EOF

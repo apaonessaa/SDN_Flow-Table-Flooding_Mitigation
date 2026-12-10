@@ -30,10 +30,9 @@ torch.set_num_interop_threads(1)
 # Modules loader
 current = os.path.dirname(os.path.realpath(__file__))
 root = os.path.dirname(current)
-sys.path.append(root)
-from mitigation.feature_ext import FeatureExt
 
-from mitigation.tempbert_arch import TempBert, pad_window
+from feature_ext import FeatureExt
+from tempbert_arch import TempBert, pad_window
 
 FTF_ORDER = [
     "payload_entropy_mean", "payload_entropy_cv", "payload_size_entropy",

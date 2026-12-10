@@ -1,5 +1,11 @@
 # **README**
 
+Run the online test campaign for case 1 and case 2, for the aggressive and stealth attack profiles, and set the number of repetitions:
+
+```bash
+$ python3 test_online_campaign.py --campaign --cases 1,2 --profiles aggressive,stealth --reps 3 --isolate 
+```
+
 ## Baseline Controller
 
 ```txt

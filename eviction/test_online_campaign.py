@@ -23,6 +23,7 @@ from test_attack.ftf_attack import FTFAttack
 from topology import TestOnlineTopology, CASE_1, CASE_2, CORE, attacker_percentage
 
 current = T.current
+root = T.root
 ATTACKER_LEVELS = {CASE_1: [1, 2, 3], CASE_2: [5, 10, 15]}
 PROFILES = {
     "aggressive": dict(npkts=375, anp=10, anm=50),
@@ -63,7 +64,6 @@ def parse_args():
     ap.add_argument("--profile", choices=sorted(PROFILES), default="aggressive")
     ap.add_argument("--attack-window", type=float, default=None,
                     help="solo A=0: secondi di pausa al posto dell'attacco")
-    ap.add_argument("--pcap-dir", default="scenario_016", help="cartella in pcaps/ del traffico benigno")
     ap.add_argument("--no-cli", action="store_true")
     ap.add_argument("--idle", type=float, default=10.0)
     ap.add_argument("--warmup", type=float, default=60.0)
@@ -92,7 +92,7 @@ def parse_args():
 # ---------------------------------------------------------------------------
 def main(args):
     case, n_att = args.case, args.attackers
-    pcap_prefix = f"{current}/pcaps/{args.pcap_dir}/"
+    pcap_prefix = f"{current}/pcaps/scenario_016/"
     topo = TestOnlineTopology(case=case, n_attackers=n_att)
     flow_table_size, idle_timeout, hard_timeout, k_factor = 250, 5, 10, 2
     prof = PROFILES[args.profile]

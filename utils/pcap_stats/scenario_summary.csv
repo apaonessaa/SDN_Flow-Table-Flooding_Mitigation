@@ -1,3 +1,0 @@
-scenario,hosts,packets,bytes,flows,tcp_dur_p50,tcp_dur_p90,tcp_dur_p95,tcp_dur_p99,tcp_dur_max,pair_gap_p50,pair_gap_p90,pair_gap_p95,pair_gap_p99,pair_gap_max
-scenario_016,15,138279,63816195,14987,2.044,64.066,116.185,184.196,593.395,0.0,0.171,1.379,10.037,356.801
-ALL_SCENARIOS,15,138279,63816195,14987,2.044,64.066,116.185,184.196,593.395,0.0,0.171,1.379,10.037,356.801

@@ -6,9 +6,14 @@
 - TempBERT architecture
 
 ```bash
-# Run FTFM Controller
-$ FLOW_TABLE_SIZE=10 IDLE_TIMEOUT=3 HARD_TIMEOUT=4 LOG_LEVEL=DEBUG ryu-manager --verbose --observe-links ftfm_controller.py
+$ ryu-manager --verbose --observe-links ftfm_controller.py
+```
 
-# Run Test net
-(test) $ python3 testnet.py
+Define the env variable for the FTFM controller:
+
+```bash
+FLOW_TABLE_SIZE=300 
+IDLE_TIMEOUT=5 
+HARD_TIMEOUT=10 
+LOG_LEVEL=DEBUG
 ```

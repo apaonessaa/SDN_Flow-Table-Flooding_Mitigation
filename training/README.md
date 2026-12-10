@@ -1,7 +1,5 @@
 # **README**
 
-## Training
-
 ```bash
 # Training the FTF models
 $ python3 ftf_main.py
