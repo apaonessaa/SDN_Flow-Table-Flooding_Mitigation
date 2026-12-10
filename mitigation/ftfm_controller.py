@@ -50,7 +50,7 @@ def load_tempbert(model_dir, device, order):
     meta = joblib.load(os.path.join(model_dir, "meta.joblib"))
     params, features = meta["params"], meta["features"]
     model = TempBert(len(features), params["window"], params)
-    model.load_state_dict(torch.load(os.path.join(model_dir, "model.pt"), map_location=device))
+    model.load_state_dict(torch.load(os.path.join(model_dir, "model.pt"), map_location=device, weights_only=True))
     model.to(device).eval()
     return {
         "model": model, "scaler": meta["scaler"],
@@ -65,15 +65,15 @@ class FTFMController(app_manager.RyuApp):
     FLOW_TABLE_SIZE = int(os.environ.get('FLOW_TABLE_SIZE', '200'))
     IDLE_TIMEOUT = int(os.environ.get('IDLE_TIMEOUT', '5'))
     HARD_TIMEOUT = int(os.environ.get('HARD_TIMEOUT', '10'))
+    LOG_LEVEL = os.environ.get('LOG_LEVEL', 'INFO')
 
     FLOW_TABLE_THRESHOLD = float(os.environ.get('FLOW_TABLE_THRESHOLD', '0.8'))
-    K_FACTOR = int(os.environ.get('K_FACTOR', '2'))
-    W_PKTIN = int(os.environ.get('W_PKTIN', '100'))
     MAX_COLLATERAL_PORT = int(os.environ.get('MAX_COLLATERAL_PORT', '5'))
-    LOG_LEVEL = os.environ.get('LOG_LEVEL', 'INFO')
 
     FTF_MODEL_DIR = os.environ.get('FTF_MODEL_DIR', root + '/mitigation/ftf/')
     MFR_MODEL_DIR = os.environ.get('MFR_MODEL_DIR', root + '/mitigation/mfr/')
+    K_FACTOR = int(os.environ.get('K_FACTOR', '2'))
+    W_PKTIN = int(os.environ.get('W_PKTIN', '100'))
 
     FR_PRUNE_GRACE  = int(os.environ.get('FR_PRUNE_GRACE', '3'))
     BLK_TTL         = float(os.environ.get('BLK_TTL', '30'))
@@ -115,7 +115,7 @@ class FTFMController(app_manager.RyuApp):
         self.logger.info(f"\n[+] TempBERT su {self.device}:\n"
                             f"\t- FTF window={self.ftf['window']} n_feat={self.ftf['n_feat']}\n"
                             f"\t- MFR window={self.mfr['window']} n_feat={self.mfr['n_feat']}\n")
-        self.logger.info(f"\n[+] Flow Table Size={self.FLOW_TABLE_SIZE}:\n"
+        self.logger.info(f"\n[+] Flow Table Size={self.FLOW_TABLE_SIZE}\n"
                             f"[+] Idle Timeout={self.IDLE_TIMEOUT}\n"
                             f"[+] Hard Timeout={self.HARD_TIMEOUT}\n"
                             f"[+] T={self.T}\n")
@@ -287,30 +287,23 @@ class FTFMController(app_manager.RyuApp):
 
         run_ftf = ready and not busy and not ftf_active
         run_mit = ftf_active and not busy   
-        skipped = busy and (ready or ftf_active)
 
         if run_ftf:
             ftf_win = pad_window(self.w_round_per_ft[dpid], self.ftf["window"], self.ftf["n_feat"])
         if run_ftf or run_mit:
             fr_snap = [tuple(self.w_round_per_fr[dpid][h]) for h in hashes]
 
-        res = None
-        ftf_run = ftf_pred = mfr_run = 0
         if fr_snap is not None:
             self._detecting.add(dpid)
             try:
                 if run_ftf:
                     pred = self._detect(dpid, stats, ftf_win)
-                    ftf_run = int(pred is not None)
-                    ftf_pred = int(bool(pred))
                     self._ftf_until[dpid] = (time.time() + self.FTF_TTL) if pred else None
                 if self._ftf_until.get(dpid) is not None:
                     # MFR detection + eviction + packet-in blocker
-                    res = self._mitigate(dpid, stats, fr_snap)
-                    mfr_run = int(res is not None)
+                    self._mitigate(dpid, stats, fr_snap)
             finally:
                 self._detecting.discard(dpid)
-        res = res or {}
 
     # ----------------------------------------------------------------- #
     # Feature -> Matrix (n, F) and only one transform

@@ -9,3 +9,4 @@
 **feature_collector/datasets/**
 **eviction/pcaps/**
 **accuracy/logs**
+**mitigation/.env**
