@@ -51,8 +51,7 @@ class TempBert(nn.Module):
             num_labels=2,
         )
 
-# Parameters excluded from weight decay (in addition to biases and LayerNorm - i.e., 
-# tensors with ndim < 2).
+# Parameters excluded from weight decay
 # As in FT-Transformer (Gorishniy et al., 2021, App. E.3): the tokenizer/input projection 
 # and [CLS] do not undergo weight decay.
 NO_DECAY_PREFIXES = ("tokenizer.", "proj.", "cls")
@@ -121,19 +120,7 @@ def scale_features(X_fit, *X_others):
 def init_uniform_(*tensors, fan_in):
     """
     Uniform rule for all input parameters in FeatBERT and TempBERT (feature tokens, 
-    round projection, [CLS]):
-        
-        U(-1/sqrt(fan_in), +1/sqrt(fan_in)).
-
-    This corresponds to `kaiming_uniform_(a=sqrt(5))` - the default for `nn.Linear` and 
-    the scheme used in the FT-Transformer codebase.    
-    
-        `fan_in = d` for token vectors (weights, biases, and the `[CLS]` token, following 
-            the `(n, d)` layout from the original code). 
-        `fan_in = F` for the `Linear(F, d)` layer in TempBERT (which aligns with the 
-        PyTorch default). 
-    
-    The BERT encoder retains the HuggingFace initialization.
+    round projection, [CLS])
     """
     bound = float(fan_in) ** -0.5
     for t in tensors:
