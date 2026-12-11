@@ -126,7 +126,6 @@ def plan_cpus(args):
             info("*** --isolate ignorato: servono almeno 4 core\n")
     return ctl, ovs
 
-
 def affinity_masks(proc):
     """Maschere di affinity distinte dei thread del processo (verifica del pinning)."""
     masks = set()

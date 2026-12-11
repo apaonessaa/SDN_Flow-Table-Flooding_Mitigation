@@ -119,17 +119,12 @@ def get_phases(ev, t_last, stages, skip):
 # Occupazione della tabella (switch vittima)
 # ---------------------------------------------------------------------------
 def occupancy(flows, sw, size):
-    """occ = regole (senza table-miss) / dimensione tabella;
-    occ_atk = regole con MAC sorgente NON reale / dimensione tabella."""
     d = flows[(flows["switch"] == sw) & (flows["flows_total"] >= 0)].sort_values("ts")
     tot = np.clip(d["flows_total"].values - 1, 0, None) / size
     atk = np.clip(d["flows_total"].values - d["flows_valid"].values, 0, None) / size
     return pd.DataFrame({"ts": d["ts"].values, "occ": tot, "occ_atk": atk})
 
-
 def hold_intervals(df, col, t0, t1):
-    """Ogni campione vale fino al successivo (sample-and-hold), ritagliato a [t0, t1].
-    Ritorna [(inizio, fine, valore), ...]."""
     if df.empty or t1 <= t0:
         return []
     ts, v = df["ts"].values, df[col].values
@@ -142,10 +137,7 @@ def hold_intervals(df, col, t0, t1):
             out.append((float(s2), float(e2), float(x)))
     return out
 
-
 def episodes(iv, thr, gap):
-    """Episodi sopra soglia; due episodi separati da <= gap secondi sono uno solo.
-    Ritorna ([[inizio, fine], ...], aperto_a_fine_finestra)."""
     eps = []
     for s, e, x in iv:
         if x < thr:
@@ -157,15 +149,12 @@ def episodes(iv, thr, gap):
     open_end = bool(iv) and iv[-1][2] >= thr
     return eps, open_end
 
-
 def clear_time(eps, open_end, t_det):
-    """(secondi dalla detection al rientro sotto soglia, rientrata?, detection dentro un episodio?)"""
     for i, (s, e) in enumerate(eps):
         if s <= t_det <= e:
             still_open = open_end and i == len(eps) - 1
             return (NAN if still_open else e - t_det), (not still_open), True
     return NAN, NAN, False
-
 
 def occupancy_metrics(occ, args, ph, out, warns):
     f0, f1 = ph["flood"]
@@ -205,7 +194,6 @@ def occupancy_metrics(occ, args, ph, out, warns):
 # Report del controller FTFM (lease FTF -> MFR)
 # ---------------------------------------------------------------------------
 def report_metrics(rep, ph, out, warns):
-    """Ritorna il timestamp assoluto del primo positivo FTF sullo switch vittima (o NaN)."""
     if not REPORT_NEEDED <= set(rep.columns):
         warns.append(f"report senza colonne {sorted(REPORT_NEEDED - set(rep.columns))}")
         return NAN
@@ -214,7 +202,7 @@ def report_metrics(rep, ph, out, warns):
     pre = rep[rep.timestamp < f0]
     fl = rep[(rep.timestamp >= f0) & (rep.timestamp < f1)]
     v = fl[fl.dpid == vd]
-    det = v[v.ftf_pred == 1]                      # primo vero positivo dell'FTF
+    det = v[v.ftf_pred == 1]
 
     out["n_rounds_victim"] = len(v)
     out["n_detection_runs_victim"] = int(v.detection_run.sum())
@@ -240,23 +228,20 @@ def report_metrics(rep, ph, out, warns):
     if "flow_table_occupancy" in rep.columns and len(v):
         out["rep_occ_max_victim"] = float(v.flow_table_occupancy.max())
 
-    # tempi per round (solo righe dello switch vittima nella fase flood)
     for c in ("round_wall_s", "prep_wall_s", "prep_cpu_s"):
         if c in v.columns and len(v):
             out[f"rep_{c}_p50"] = float(v[c].quantile(.5))
             out[f"rep_{c}_max"] = float(v[c].max())
-    runs = v[v.detection_run == 1]                # qualsiasi inferenza (FTF e/o MFR)
+    runs = v[v.detection_run == 1]
     for c in ("infer_wall_s", "infer_cpu_s"):
         if c in runs.columns and len(runs):
             out[f"rep_{c}_mean_det"] = float(runs[c].mean())
             out[f"rep_{c}_max_det"] = float(runs[c].max())
-    mruns = v[v.mfr_run == 1]                     # round con MFR: costo della mitigazione
+    mruns = v[v.mfr_run == 1]
     for c in ("mitig_wall_s", "mitig_cpu_s"):
         if c in mruns.columns and len(mruns):
             out[f"rep_{c}_mean_det"] = float(mruns[c].mean())
             out[f"rep_{c}_max_det"] = float(mruns[c].max())
-
-    # regolarita' del polling (dovrebbe essere T = idle/k, es. 5 s)
     b0 = ph["benign"][0]
     w = rep[(rep.dpid == vd) & (rep.timestamp >= b0) & (rep.timestamp < f1)]
     dts = np.diff(np.sort(w.timestamp.values))
@@ -267,7 +252,6 @@ def report_metrics(rep, ph, out, warns):
         warns.append("report vuoto")
     return float(det.timestamp.min()) if len(det) else NAN
 
-
 # ---------------------------------------------------------------------------
 # Latenza
 # ---------------------------------------------------------------------------
@@ -275,36 +259,31 @@ def touches_victim(src, dst):
     a, b = HOST_SWITCH.get(src), HOST_SWITCH.get(dst)
     if a is None or b is None:
         return None
-    # topologia a linea s1-s2-s3: ogni coppia su switch diversi passa da s2
     return a != b or a == VICTIM_SWITCH
 
-
 def quantile_inf(values, q):
-    """Quantile 'higher' senza aritmetica: funziona anche con inf (pacchetti persi)."""
     a = np.sort(np.asarray(values, dtype=float))
     if a.size == 0:
         return NAN
     return float(a[int(math.ceil(q * (a.size - 1)))])
 
-
 def lat_stats(d, slow_ms):
     n = len(d)
     if n == 0:
         return {"n": 0, "loss": NAN, "p50_rx": NAN, "p95": NAN, "p99": NAN, "slow": NAN}
-    rtt = d["rtt_ms"].astype(float).fillna(np.inf).values      # pacchetto perso = RTT infinito
+    rtt = d["rtt_ms"].astype(float).fillna(np.inf).values
     rx = rtt[np.isfinite(rtt)]
     return {"n": n,
             "loss": 100.0 * float(np.mean(~np.isfinite(rtt))),
             "p50_rx": float(np.median(rx)) if len(rx) else NAN,
             "p95": quantile_inf(rtt, .95),
             "p99": quantile_inf(rtt, .99),
-            "slow": 100.0 * float(np.mean(rtt > slow_ms))}     # persi + RTT > soglia
-
+            "slow": 100.0 * float(np.mean(rtt > slow_ms))} 
 
 def latency_metrics(lat, ph, args, out, warns):
-    lat = lat[lat["src"] != lat["dst"]].copy()                 # niente ping (h,h): loopback
+    lat = lat[lat["src"] != lat["dst"]].copy()
     if args.old_ping_ts:
-        lat["ts"] = lat["ts"] - lat["rtt_ms"].fillna(0.0) / 1000.0   # ricezione -> invio
+        lat["ts"] = lat["ts"] - lat["rtt_ms"].fillna(0.0) / 1000.0
     if lat.empty:
         warns.append("nessun dato di latenza")
         return
@@ -326,18 +305,17 @@ def latency_metrics(lat, ph, args, out, warns):
             out[f"lat_{g}_{name}_n"] = st["n"]
             out[f"lat_{g}_{name}_loss"] = st["loss"]
             out[f"lat_{g}_{name}_slow"] = st["slow"]
-    # variazione benign -> flood, e differenza tra coppie che passano da s2 e coppie di controllo
+
     for k in ("slow", "loss"):
         dv = out[f"lat_victim_flood_{k}"] - out[f"lat_victim_benign_{k}"]
         dc = out[f"lat_control_flood_{k}"] - out[f"lat_control_benign_{k}"]
         out[f"d_{k}_victim"] = dv
         out[f"d_{k}_control"] = dc
-        out[f"did_{k}"] = dv - dc            # NaN se manca uno dei due gruppi
+        out[f"did_{k}"] = dv - dc
     if out["lat_benign_n"] < 30:
         warns.append("pochi pacchetti di latenza nella fase benigna: aumenta --warmup o abbassa --skip")
     if out["lat_victim_benign_n"] == 0 or out["lat_control_benign_n"] == 0:
         warns.append("manca un gruppo di coppie (victim/control): did_* non calcolabile")
-
 
 # ---------------------------------------------------------------------------
 # CPU
@@ -355,7 +333,6 @@ def cpu_metrics(res, ph, out, warns):
     if len(s) and out["cpu_system_flood_ge95_pct"] > 50:
         warns.append(f"VM satura: CPU di sistema >= 95% nel {out['cpu_system_flood_ge95_pct']:.0f}% "
                      "dei campioni del flood; le latenze non sono attribuibili al controller")
-
 
 # ---------------------------------------------------------------------------
 # Una run
@@ -413,7 +390,6 @@ def analyze(path, rid, args):
     out["avvisi"] = " | ".join(warns) if warns else "-"
     return out
 
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("runs", nargs="+", help="<cartella>:<run_id>")
@@ -434,7 +410,7 @@ def main():
         d, rid = spec.rsplit(":", 1)
         try:
             rows.append(analyze(d, rid, args))
-        except Exception as e:           # una run rotta non blocca le altre
+        except Exception as e:
             print(f"[ERRORE] {spec}: {type(e).__name__}: {e}")
     if not rows:
         return
@@ -451,7 +427,6 @@ def main():
     if df.groupby("controller").size().max() > 1:
         print("\nMEDIANA PER CONTROLLER (numeri)")
         print(df.groupby("controller").median(numeric_only=True).T.round(3).to_string())
-
 
 if __name__ == "__main__":
     main()
