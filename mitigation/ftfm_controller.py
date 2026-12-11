@@ -46,6 +46,15 @@ MFR_ORDER = [
     "packets_per_seconds", "bytes_per_seconds", "psi",
 ]
 
+def require_int_env(name):
+    value = os.environ.get(name)
+    if value is None:
+        sys.exit(f"Error: The env variable {name} is required.")
+    try:
+        return int(value)
+    except ValueError:
+        sys.exit(f"Error: The env variable {name} must to be an integer: {value}.")
+
 def load_tempbert(model_dir, device, order):
     meta = joblib.load(os.path.join(model_dir, "meta.joblib"))
     params, features = meta["params"], meta["features"]
@@ -62,24 +71,29 @@ PairOfMAC = namedtuple('PairOfMAC', ['src', 'dst'])
 
 class FTFMController(app_manager.RyuApp):
     OFP_VERSIONS = [ofproto_v1_4.OFP_VERSION]
-    FLOW_TABLE_SIZE = int(os.environ.get('FLOW_TABLE_SIZE', '200'))
-    IDLE_TIMEOUT = int(os.environ.get('IDLE_TIMEOUT', '5'))
-    HARD_TIMEOUT = int(os.environ.get('HARD_TIMEOUT', '10'))
+
+    # Required
+    FLOW_TABLE_SIZE     = require_int_env('FLOW_TABLE_SIZE')
+    IDLE_TIMEOUT        = require_int_env('IDLE_TIMEOUT')
+    HARD_TIMEOUT        = require_int_env('HARD_TIMEOUT')
+    
+    # TempBERT
+    FTF_MODEL_DIR   = os.environ.get('FTF_MODEL_DIR', root + '/mitigation/ftf/')
+    MFR_MODEL_DIR   = os.environ.get('MFR_MODEL_DIR', root + '/mitigation/mfr/')
+    K_FACTOR        = int(os.environ.get('K_FACTOR', '2'))
+    W_PKTIN         = int(os.environ.get('W_PKTIN', '100'))
+
+    # Detection & Eviction Parameters
+    FLOW_TABLE_THRESHOLD    = float(os.environ.get('FLOW_TABLE_THRESHOLD', '0.8'))
+    MAX_COLLATERAL_PORT     = int(os.environ.get('MAX_COLLATERAL_PORT', '5'))
+    FR_PRUNE_GRACE          = int(os.environ.get('FR_PRUNE_GRACE', '3'))
+    BLK_TTL                 = float(os.environ.get('BLK_TTL', '30'))
+    BLK_MIN_ROUNDS          = int(os.environ.get('BLK_MIN_ROUNDS', '2'))
+    STRIKE_TTL              = float(os.environ.get('STRIKE_TTL', '30'))
+    FTF_TTL                 = float(os.environ.get('FTF_TTL', '30'))
+
+    # Logging
     LOG_LEVEL = os.environ.get('LOG_LEVEL', 'INFO')
-
-    FLOW_TABLE_THRESHOLD = float(os.environ.get('FLOW_TABLE_THRESHOLD', '0.8'))
-    MAX_COLLATERAL_PORT = int(os.environ.get('MAX_COLLATERAL_PORT', '5'))
-
-    FTF_MODEL_DIR = os.environ.get('FTF_MODEL_DIR', root + '/mitigation/ftf/')
-    MFR_MODEL_DIR = os.environ.get('MFR_MODEL_DIR', root + '/mitigation/mfr/')
-    K_FACTOR = int(os.environ.get('K_FACTOR', '2'))
-    W_PKTIN = int(os.environ.get('W_PKTIN', '100'))
-
-    FR_PRUNE_GRACE  = int(os.environ.get('FR_PRUNE_GRACE', '3'))
-    BLK_TTL         = float(os.environ.get('BLK_TTL', '30'))
-    BLK_MIN_ROUNDS  = int(os.environ.get('BLK_MIN_ROUNDS', '2'))
-    STRIKE_TTL      = float(os.environ.get('STRIKE_TTL', '30'))
-    FTF_TTL         = float(os.environ.get('FTF_TTL', '30'))
 
     def __init__(self, *args, **kwargs):
         super(FTFMController, self).__init__(*args, **kwargs)
@@ -112,13 +126,22 @@ class FTFMController(app_manager.RyuApp):
         self.T = float("{:.2f}".format(self.IDLE_TIMEOUT / self.K_FACTOR))
         self.collector = hub.spawn(self._collector)
 
-        self.logger.info(f"\n[+] TempBERT su {self.device}:\n"
-                            f"\t- FTF window={self.ftf['window']} n_feat={self.ftf['n_feat']}\n"
-                            f"\t- MFR window={self.mfr['window']} n_feat={self.mfr['n_feat']}\n")
-        self.logger.info(f"\n[+] Flow Table Size={self.FLOW_TABLE_SIZE}\n"
-                            f"[+] Idle Timeout={self.IDLE_TIMEOUT}\n"
-                            f"[+] Hard Timeout={self.HARD_TIMEOUT}\n"
+        self.logger.info(f"\n[+] FLOW TABLE SIZE={self.FLOW_TABLE_SIZE}\n"
+                            f"[+] IDLE TIMEOUT={self.IDLE_TIMEOUT}\n"
+                            f"[+] HARD TIMEOUT={self.HARD_TIMEOUT}\n"
                             f"[+] T={self.T}\n")
+        self.logger.debug(f"[+] TempBERT on {self.device.upper()}:\n"
+                    f"\t- FTF window={self.ftf['window']} n_feat={self.ftf['n_feat']} @ {self.FTF_MODEL_DIR}\n"
+                    f"\t- MFR window={self.mfr['window']} n_feat={self.mfr['n_feat']} @ {self.MFR_MODEL_DIR}\n"
+                    f"\t- K={self.K_FACTOR}\n"
+                    f"\t- W_PKTIN={self.W_PKTIN}\n")
+        self.logger.debug(f"[+] FLOW TABLE THRESHOLD={self.FLOW_TABLE_THRESHOLD}\n"
+                            f"[+] FTF TTL={self.FTF_TTL}\n"
+                            f"[+] MAX COLLATERAL PORT={self.MAX_COLLATERAL_PORT}\n"
+                            f"[+] FR PRUNE GRACE={self.FR_PRUNE_GRACE}\n"
+                            f"[+] BLK MIN ROUNDS={self.BLK_MIN_ROUNDS}\n"
+                            f"[+] STRIKE TTL={self.STRIKE_TTL}\n"
+                            f"[+] BLK TTL={self.BLK_TTL}\n")
 
     def _collector(self):
         """Polling: T = idle_timeout / K, K>1."""
