@@ -1,8 +1,7 @@
 """
 Replay della pipeline FTF+MFR per ogni punto di funzionamento di FTF.
 
-Uso:
-    python3 replay_pipeline.py
+$ python3 replay_pipeline.py
 """
 import argparse
 import json

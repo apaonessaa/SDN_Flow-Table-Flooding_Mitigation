@@ -85,12 +85,12 @@ class FTFMController(app_manager.RyuApp):
 
     # Detection & Eviction Parameters
     FLOW_TABLE_THRESHOLD    = float(os.environ.get('FLOW_TABLE_THRESHOLD', '0.8'))
+    FTF_TTL                 = float(os.environ.get('FTF_TTL', '30'))
     MAX_COLLATERAL_PORT     = int(os.environ.get('MAX_COLLATERAL_PORT', '5'))
     FR_PRUNE_GRACE          = int(os.environ.get('FR_PRUNE_GRACE', '3'))
-    BLK_TTL                 = float(os.environ.get('BLK_TTL', '30'))
     BLK_MIN_ROUNDS          = int(os.environ.get('BLK_MIN_ROUNDS', '2'))
     STRIKE_TTL              = float(os.environ.get('STRIKE_TTL', '30'))
-    FTF_TTL                 = float(os.environ.get('FTF_TTL', '30'))
+    BLK_TTL                 = float(os.environ.get('BLK_TTL', '30'))
 
     # Logging
     LOG_LEVEL = os.environ.get('LOG_LEVEL', 'INFO')
@@ -116,7 +116,7 @@ class FTFMController(app_manager.RyuApp):
         self._round_idx = defaultdict(int)
         self._fr_last_seen = defaultdict(dict)
         tpool.set_num_threads(1)
-        self._detecting = set()                 # inferenza/mitigazione in corso sul dpid
+        self._detecting = set()                 # inference/mitigation in progress on dpid
 
         # Packet-In Blocker
         self.blocked = {}                       # (dpid, in_port, eth_src, eth_dst) -> lease time
@@ -126,22 +126,22 @@ class FTFMController(app_manager.RyuApp):
         self.T = float("{:.2f}".format(self.IDLE_TIMEOUT / self.K_FACTOR))
         self.collector = hub.spawn(self._collector)
 
-        self.logger.info(f"\n[+] FLOW TABLE SIZE={self.FLOW_TABLE_SIZE}\n"
-                            f"[+] IDLE TIMEOUT={self.IDLE_TIMEOUT}\n"
-                            f"[+] HARD TIMEOUT={self.HARD_TIMEOUT}\n"
-                            f"[+] T={self.T}\n")
-        self.logger.debug(f"[+] TempBERT on {self.device.upper()}:\n"
+        self.logger.info(f"\n[INFO] FLOW TABLE SIZE={self.FLOW_TABLE_SIZE}\n"
+                            f"[INFO] IDLE TIMEOUT={self.IDLE_TIMEOUT}\n"
+                            f"[INFO] HARD TIMEOUT={self.HARD_TIMEOUT}\n"
+                            f"[INFO] T={self.T}\n")
+        self.logger.debug(f"[DEBUG] TempBERT on {self.device.upper()}:\n"
                     f"\t- FTF window={self.ftf['window']} n_feat={self.ftf['n_feat']} @ {self.FTF_MODEL_DIR}\n"
                     f"\t- MFR window={self.mfr['window']} n_feat={self.mfr['n_feat']} @ {self.MFR_MODEL_DIR}\n"
                     f"\t- K={self.K_FACTOR}\n"
                     f"\t- W_PKTIN={self.W_PKTIN}\n")
-        self.logger.debug(f"[+] FLOW TABLE THRESHOLD={self.FLOW_TABLE_THRESHOLD}\n"
-                            f"[+] FTF TTL={self.FTF_TTL}\n"
-                            f"[+] MAX COLLATERAL PORT={self.MAX_COLLATERAL_PORT}\n"
-                            f"[+] FR PRUNE GRACE={self.FR_PRUNE_GRACE}\n"
-                            f"[+] BLK MIN ROUNDS={self.BLK_MIN_ROUNDS}\n"
-                            f"[+] STRIKE TTL={self.STRIKE_TTL}\n"
-                            f"[+] BLK TTL={self.BLK_TTL}\n")
+        self.logger.debug(f"[DEBUG] FLOW TABLE THRESHOLD={self.FLOW_TABLE_THRESHOLD}\n"
+                            f"[DEBUG] FTF TTL={self.FTF_TTL}\n"
+                            f"[DEBUG] MAX COLLATERAL PORT={self.MAX_COLLATERAL_PORT}\n"
+                            f"[DEBUG] FR PRUNE GRACE={self.FR_PRUNE_GRACE}\n"
+                            f"[DEBUG] BLK MIN ROUNDS={self.BLK_MIN_ROUNDS}\n"
+                            f"[DEBUG] STRIKE TTL={self.STRIKE_TTL}\n"
+                            f"[DEBUG] BLK TTL={self.BLK_TTL}\n")
 
     def _collector(self):
         """Polling: T = idle_timeout / K, K>1."""

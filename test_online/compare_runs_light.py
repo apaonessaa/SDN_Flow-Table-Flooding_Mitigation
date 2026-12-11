@@ -2,14 +2,6 @@
 """
 compare_runs_light.py - confronto sintetico baseline vs FTFM sulle run di test_online.py.
 
-Versione ridotta di compare_runs.py: poche metriche invece di ~45, scelte per
-raccontare in modo leggibile il punto di forza principale di FTFM (detection/eviction
-e Packet-In Blocker) e il suo costo (latenza, CPU, RAM), senza la copertura
-esaustiva ma anche senza il rumore statistico di troppe metriche correlate.
-
-Richiede report FTFM del controller con lease FTF -> MFR (colonne ftf_run, ftf_pred, mfr_run).
-Riusa le utility di lettura/fasi di analyze_run.py.
-
 Uso:
     python3 compare_runs_light.py --session logs/session_<id>.json
     python3 compare_runs_light.py logs/ftfm:<id> logs/baseline:<id> ...
@@ -26,7 +18,6 @@ import analyze_run as ar
 
 NAN = float("nan")
 
-
 # ---------------------------------------------------------------------------
 # Helper
 # ---------------------------------------------------------------------------
@@ -36,32 +27,25 @@ def _num(df, cols):
             df[c] = pd.to_numeric(df[c], errors="coerce")
     return df
 
-
 def _opt(d, name):
     return ar._read(os.path.join(d, name), False)
 
-
 def tw_mean(iv):
-    """Media pesata per durata su una lista di intervalli (s, e, valore)."""
     dur = sum(e - s for s, e, _ in iv)
     return sum((e - s) * x for s, e, x in iv) / dur if dur > 0 else NAN
 
-
 def cum_diff(df, col, t0, t1):
-    """Incremento di un contatore cumulativo tra t0 e t1 (interpolazione lineare)."""
     if df is None or df.empty or t1 <= t0:
         return NAN
     d = df.sort_values("ts")
     ts, v = d["ts"].values, d[col].astype(float).values
     return float(np.interp(t1, ts, v) - np.interp(t0, ts, v))
 
-
 # ---------------------------------------------------------------------------
 # Blocchi di metriche (solo l'essenziale)
 # ---------------------------------------------------------------------------
 def occupancy_metrics(flows, victim, size, ph, a, out, warns):
-    """Efficacia sulla tabella + sopravvivenza delle flow valide/non valide."""
-    occ = ar.occupancy(flows, victim, size)  # 'occ' = regole / dimensione tabella
+    occ = ar.occupancy(flows, victim, size)
     if occ.empty:
         warns.append("nessun campione di flow per lo switch vittima")
         return
@@ -134,7 +118,6 @@ def latency_metrics(lat, ph, a, out, warns):
         out[f"ping_extra_loss_pct{suf}"] = (vl - cl) if not (math.isnan(vl) or math.isnan(cl)) else NAN
 
 def resource_metrics(res, acct, ph, out, warns):
-    """CPU e RAM di Ryu nelle fasi flood e benigna."""
     if res is not None:
         ryu = _num(res[res["name"] == "ryu"].copy(), ["rss_mb"])
         for name in ("flood", "benign"):
@@ -162,9 +145,6 @@ REPORT_COLS = {"timestamp", "dpid", "ftf_detected", "ftf_run", "ftf_pred", "mfr_
                "n_eviction_msgs_strict", "n_rules_wildcard", "n_collateral_real_wildcard"}
 
 def detection_metrics(rep, ph, victim, out, warns):
-    """Difesa FTF -> MFR nel flood e in fase benigna (per round) ed eviction nel flood.
-    ftf_pred/ftf_run = FTF positiva/eseguita nel round; mfr_run = MFR eseguita nel round
-    (cioe' lease attiva e switch non occupato)."""
     if rep is None or not REPORT_COLS <= set(rep.columns):
         warns.append("manca il report FTFM o ha colonne mancanti "
                      f"{sorted(REPORT_COLS - set(rep.columns)) if rep is not None else ''}")
@@ -217,9 +197,6 @@ def detection_metrics(rep, ph, victim, out, warns):
     out["rules_per_wildcard_msg_flood"] = n_wc_rules / n_wc_msgs if n_wc_msgs > 0 else NAN
 
 def timing_metrics(rep, ph, victim, out, warns):
-    """Tempo di estrazione feature (ogni round, FTF e MFR separati) e tempo di
-    inferenza (solo nei round in cui e' stata effettivamente eseguita), nel flood
-    e in fase benigna. Solo FTFM: il baseline non estrae feature ne' fa inferenza."""
     cols = ["prep_ftf_wall_s", "prep_mfr_wall_s", "infer_ftf_wall_s", "infer_mfr_wall_s",
             "ftf_run", "mfr_run"]
     if rep is None or not (set(cols) | {"timestamp", "dpid"}) <= set(rep.columns):
@@ -242,7 +219,6 @@ def timing_metrics(rep, ph, victim, out, warns):
         out[f"infer_mfr_ms_mean_{name}"] = float(rm.infer_mfr_wall_s.mean()) * 1000 if len(rm) else NAN
 
 def _delta(rep_d, col, t0, t1):
-    """Incremento di un contatore cumulativo del controller tra t0 e t1."""
     d = rep_d.sort_values("timestamp")
     def at(t):
         s = d.loc[d.timestamp < t, col]
@@ -251,9 +227,6 @@ def _delta(rep_d, col, t0, t1):
 
 
 def blocker_metrics(rep, ph, victim, out, warns):
-    """Packet-In 'bloccati' dal blocker nel flood sullo switch vittima.
-    Bloccato = nessun flow-mod e nessun apprendimento MAC, ma il pacchetto viene comunque inoltrato.
-    Benigno = MAC sorgente e destinazione in REAL_MACS; malevolo = tutto il resto."""
     cols = ["n_blocked_pktin", "n_pktin_total", "n_pktin_real", "n_blocked_pktin_real",
             "n_pktin_atk", "n_blocked_pktin_atk", "n_real_pairs_seen", "n_real_pairs_blocked_cum",
             "n_blocked_pairs_real"]
@@ -288,7 +261,6 @@ def blocker_metrics(rep, ph, victim, out, warns):
     out["real_pairs_blocked_pct_flood"] = 100.0 * new_blk / seen_end if seen_end > 0 else NAN
     out["real_pairs_blocked_mean_flood"] = (float(rf.n_blocked_pairs_real.mean())
                                            if len(rf) else NAN)
-
 
 # ---------------------------------------------------------------------------
 # Una run
@@ -329,13 +301,6 @@ def analyze_one(d, rid, a):
     out["avvisi"] = " | ".join(dict.fromkeys(warns)) if warns else "-"
     return out
 
-
-# ---------------------------------------------------------------------------
-# Le metriche: (sezione, chiave, etichetta, direzione: +1 piu'=meglio, -1 meno=meglio)
-# Ordine scelto per mettere avanti i punti di forza di FTFM (detection/eviction/blocker,
-# efficacia sulla tabella) e mostrare per ultimo il costo (latenza, CPU, RAM).
-# Le etichette vengono troncate a 53 caratteri in render().
-# ---------------------------------------------------------------------------
 METRICS = [
     ("PUNTI DI FORZA - detection, eviction e blocker", None, None, None),
     ("", "mfr_active_pct_flood", "round di flood con MFR attiva [%]", +1),
@@ -399,7 +364,6 @@ METRICS = [
     ("", "infer_mfr_ms_mean_benign", "inferenza MFR, media [ms] (round eseg., benigno)", -1),
 ]
 
-
 def boot_ci(x, n=10000, seed=0):
     x = np.asarray(x, float)
     if len(x) < 2:
@@ -409,14 +373,12 @@ def boot_ci(x, n=10000, seed=0):
     lo, hi = np.quantile(m, [0.025, 0.975])
     return float(lo), float(hi)
 
-
 def f(x):
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return "-"
     if isinstance(x, (float, np.floating)) and math.isinf(x):
         return "inf"
     return f"{x:.4g}"
-
 
 def summarize(df, a):
     rows, lines = [], []
@@ -445,7 +407,6 @@ def summarize(df, a):
         lines.append(("R", r))
     return pd.DataFrame(rows), lines
 
-
 def render(df, lines, a):
     out = []
     n_by = df.groupby("controller").size().to_dict()
@@ -468,7 +429,6 @@ def render(df, lines, a):
     for _, r in df.sort_values(["pair", "controller"]).iterrows():
         out.append(f"  pair {r['pair']} {r['controller']:8s} {r['run_id']}: {r['avvisi']}")
     return "\n".join(out)
-
 
 # ---------------------------------------------------------------------------
 def main(argv=None):
@@ -512,7 +472,6 @@ def main(argv=None):
         fh.write(text + "\n")
     print(text)
     print(f"\nFile: {a.out}_runs.csv  {a.out}_summary.csv  {a.out}_report.txt")
-
 
 if __name__ == "__main__":
     main()

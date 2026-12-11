@@ -1,20 +1,6 @@
 #!/usr/bin/env python3
 """
 Monitor Mininet per i test online (confronto FTFM vs controller base).
-
-Campiona in due thread: flow rule (totali/valide) e latenza ping (RTT medio e
-packet loss per coppia). Ogni campione ha un timestamp epoch (`ts`), allineabile
-alla colonna `timestamp` del report dei controller.
-
-Output in OUTPUT_DIR, con prefisso <label>_<data>:
-  _flows.csv, _latency.csv, _events.csv, _summary.txt
-
-Uso dalla CLI Mininet (label = nome del controller sotto test):
-    mininet> py monitor = start_monitor(net, label="ftfm")      # oppure "baseline"
-    mininet> py monitor.mark("attack_start")
-    mininet> py FloodAttack(...).start()
-    mininet> py monitor.mark("attack_end")
-    mininet> py monitor.stop()
 """
 import os
 import re
@@ -36,15 +22,9 @@ _TX_RE = re.compile(r'(\d+) packets transmitted')
 MONITOR_INTERVAL = 1.0
 HOST_MACS = ['00:00:00:00:00:01', '00:00:00:00:00:02',
             '00:00:00:00:00:03', '00:00:00:00:00:04']
-
-# Una flow e' "valida" se matcha un MAC degli host reali (o e' la table-miss verso il controller)
 _VALID_RE = re.compile('|'.join(HOST_MACS) + '|actions=CONTROLLER', re.I)
 
-
 def get_flow_counts(switch_name: str, valid_re=_VALID_RE):
-    """(totale, valide) delle flow rule dello switch con una sola chiamata a
-    ovs-ofctl. Il totale include table-miss ed eventuali entry iniettate
-    dall'attacco. Restituisce (-1, -1) in caso di errore."""
     try:
         r = subprocess.run(['ovs-ofctl', '-O', 'OpenFlow14', 'dump-flows', switch_name],
                            capture_output=True, text=True, timeout=5)
@@ -59,13 +39,8 @@ def get_flow_counts(switch_name: str, valid_re=_VALID_RE):
         return -1, -1
 
 class NetworkMonitor:
-    """Campiona flow rule e latenza finche' non viene chiamato stop() o scade
-    `duration`. start() ritorna subito: la CLI Mininet resta libera."""
-
     def __init__(self, net: Mininet, switches, ping_pairs, out_prefix, interval: float = MONITOR_INTERVAL,
                  duration: Optional[float] = None, label: str = "monitor", host_macs=None, ping_interval: float = 1.0):
-        """switches / ping_pairs / host_macs: se omessi si usano le costanti del
-        modulo. out_prefix: path (senza suffisso) dei file di output"""
         self.net, self.interval, self.duration, self.label = net, interval, duration, label
         self.switches = list(switches)
         self.ping_pairs = list(ping_pairs)
@@ -127,19 +102,18 @@ class NetworkMonitor:
     def _collect_pings(self):
         for s, dn, f, p, path in self.ping_procs:
             try:
-                p.send_signal(signal.SIGINT)      # SIGINT: ping stampa il riepilogo finale
+                p.send_signal(signal.SIGINT)
                 p.wait(timeout=5)
             except Exception:
                 p.kill()
             f.close()
-
-            got, total = {}, 0                    # got: seq -> (ts_invio, rtt_ms)
+            got, total = {}, 0
             with open(path) as fh:
                 for line in fh:
                     m = _PING_RE.match(line)
                     if m:
                         ts_rx, seq, rtt = float(m.group(1)), int(m.group(2)), float(m.group(3))
-                        got.setdefault(seq, (ts_rx - rtt / 1000.0, rtt))   # setdefault: ignora i (DUP!)
+                        got.setdefault(seq, (ts_rx - rtt / 1000.0, rtt)) 
                         continue
                     m = _TX_RE.search(line)
                     if m:
@@ -148,12 +122,12 @@ class NetworkMonitor:
                 continue
 
             seq_ref = min(got)
-            ts_ref = got[seq_ref][0]              # istante di invio del primo pacchetto ricevuto
+            ts_ref = got[seq_ref][0]
             for seq in range(1, max(max(got), total) + 1):
                 if seq in got:
                     ts, rtt = got[seq]
                     self.lat_rows.append((round(ts, 3), s, dn, rtt, 0.0))
-                else:                             # pacchetto perso: invio stimato dalla cadenza
+                else:
                     ts = ts_ref + (seq - seq_ref) * self.ping_interval
                     self.lat_rows.append((round(ts, 3), s, dn, '', 100.0))
         self.lat_rows.sort(key=lambda r: r[0])
@@ -170,12 +144,11 @@ class NetworkMonitor:
         self._flows_thread.join(timeout=timeout)
 
     def stop(self, write_report: bool = True) -> Optional[str]:
-        """Ferma il monitor e (default) scrive i file. Restituisce il prefisso dei file."""
-        if self._stopped:       # idempotente: si puo' chiamare anche nel finally
+        if self._stopped:
             return self._report
         self._stopped = True
         self._stop.set()
-        self.wait(timeout=15)    # un campione di latenza puo' durare qualche secondo
+        self.wait(timeout=15)
         self._collect_pings()
         info(f"[monitor:{self.label}] Fermato. Campioni: flow={len(self.flow_rows)}, "
              f"latenza={len(self.lat_rows)}\n")

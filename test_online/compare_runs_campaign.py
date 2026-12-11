@@ -2,24 +2,7 @@
 """
 compare_runs_campaign.py - analisi della campagna "attaccanti crescenti" (baseline vs FTFM).
 
-Riusa da compare_runs_light.py (che resta invariato) i blocchi di metriche, la lista METRICS,
-summarize() e render(). Cambia:
-  * configurazione = (caso, profilo, A); le run A=0 (uniche, condivise) sono rilette in ogni (caso, profilo); le coppie baseline/FTFM sono appaiate per ripetizione;
-  * switch bersaglio da meta["target_switches"]: caso 1 = s2, caso 2 = tutti. Le metriche per
-    switch (occupazione, difesa, blocker, tempi) sono calcolate per ciascuno e poi aggregate:
-    SOMMA per i conteggi (SUM_KEYS), MEDIA per percentuali e medie. Dettaglio per switch in
-    <out>_perswitch.csv;
-  * gruppi di ping: 'victim' = il percorso attraversa almeno uno switch bersaglio, 'control' = no.
-    Topologia a stella (core = meta["core_switch"]). Nel caso 2 'control' e' vuoto: il riferimento
-    e' la run A=0;
-  * fasi dagli eventi: benigna = [benign_start+skip, attack_start], flood = [attack_start,
-    attack_end]. Per A=0 la finestra ha la stessa durata dell'attacco (pausa).
-    NB: il flood include quindi anche gli Stage 0/1, non solo lo Stage 2;
-  * report: per (caso, profilo) una tabella di trend sulle metriche chiave (colonne = A,
-    cella = mediana baseline / mediana FTFM), poi il dettaglio completo per ogni A.
-
-Uso:
-    python3 compare_runs_campaign.py --session logs/session_<id>.json
+$ python3 compare_runs_campaign.py --session logs/session_<id>.json
 """
 import argparse
 import json
@@ -81,7 +64,6 @@ def get_phases(d, rid, skip):
 
 
 def latency_metrics(lat, ph, a, out, warns, host_switch, core, targets):
-    """Come compare_runs_light.latency_metrics, ma i gruppi victim/control seguono gli switch bersaglio."""
     if lat is None:
         warns.append("manca la latenza dei ping")
         return
@@ -132,8 +114,6 @@ def aggregate(per_sw):
 
 
 def analyze_one(d, rid, a, ref_case=None, ref_profile=None):
-    """ref_case/ref_profile: per le run A=0 (condivise) -> riletta come riferimento di quel
-    caso/profilo, con gli switch bersaglio di quel caso."""
     meta, flows, lat, _ev, res, rep, _atk = ar.load_run(d, rid)
     targets = meta.get("target_switches") or [meta.get("victim_switch") or "s2"]
     if ref_case is not None:
@@ -231,7 +211,6 @@ def main(argv=None):
     configs = sorted({(sp["case"], sp["profile"]) for sp in specs if sp.get("case") and not sp.get("ref")})
     rows, sw_rows = [], []
     for sp in specs:
-        # una run A=0 (ref) viene analizzata una volta per ogni (caso, profilo)
         variants = configs if sp.get("ref") else [(None, None)]
         for rc_, rp_ in variants:
             try:

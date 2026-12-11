@@ -98,7 +98,7 @@ def main(args):
     prof = PROFILES[args.profile]
     npkts, anp, anm = prof["npkts"], prof["anp"], prof["anm"]
     targets = topo.target_switches()
-    attackers = dict(topo.attackers)               # {nome: switch}
+    attackers = dict(topo.attackers)
     info(f"Case {case}, A={n_att}, profile={args.profile} => npkts={npkts}, ANP={anp}, ANM={anm}, "
          f"targets={targets}\n")
     if n_att == 0 and args.attack_window is None:
@@ -174,7 +174,7 @@ def main(args):
             "controller_app": T.CONTROLLER_APPS[args.controller],
             "controller_app_sha1": T.file_sha1(T.CONTROLLER_APPS[args.controller]),
             "ryu_pid": ryu_proc.pid, "warmup": args.warmup, "tail": args.tail,
-            "valid_match": args.valid_match, "pcap_dir": args.pcap_dir,
+            "valid_match": args.valid_match,
             "args": vars(args), "env": T.env_info(), "started": time(),
         }
         meta_path = f"{log_path}/meta_{log_timestamp}.json"
@@ -262,7 +262,7 @@ def main(args):
         mark("attack_end")
         rcs = [r if isinstance(r, int) else 1 for r in (at.returncode for at in attacks)]
         mark(f"attack_worker_rc={max(rcs, default=0)}")
-        if attacks:                                    # compatibilita' con analyze_run.py
+        if attacks:
             try:
                 shutil.copyfile(f"{P('ftf')}_{next(iter(attackers))}.csv", f"{P('ftf')}.csv")
             except OSError:
@@ -306,8 +306,7 @@ def orchestrate(args):
     pass_args = ["--no-cli", "--idle", str(args.idle), "--warmup", str(args.warmup),
                  "--tail", str(args.tail), "--log-level", args.log_level,
                  "--ft-threshold", str(args.ft_threshold), "--valid-match", args.valid_match,
-                 "--probe-pairs", str(args.probe_pairs), "--seed", str(args.seed),
-                 "--pcap-dir", args.pcap_dir]
+                 "--probe-pairs", str(args.probe_pairs), "--seed", str(args.seed)]
     for flag, val in (("--controller-cpus", args.controller_cpus), ("--ovs-cpus", args.ovs_cpus),
                       ("--real-macs", args.real_macs)):
         if val:
@@ -335,7 +334,7 @@ def orchestrate(args):
                      "profile": prof, "attackers": A, "rep": rep, "pos": pos, "rc": rc,
                      "ref": A == 0,
                      "attack_duration_s": dur})
-        T.write_json(session_path, runs)             # salvataggio incrementale
+        T.write_json(session_path, runs)
         sleep(args.cooldown)
         return dur if rc == 0 else None
 
@@ -352,9 +351,6 @@ def orchestrate(args):
                         if d:
                             durations.append(d)
 
-    # A=0: senza attacco la run e' identica per tutti i casi e profili -> una sola serie,
-    # con finestra = massima durata di attacco osservata in tutta la campagna.
-    # (case/profile passati al figlio sono fittizi; l'analisi la riusa per ogni configurazione.)
     window = math.ceil(max(durations)) if durations else 120
     if not durations:
         info("*** ATTENZIONE: nessuna durata di attacco disponibile, finestra A=0 = 120 s\n")

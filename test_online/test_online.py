@@ -1,27 +1,6 @@
 #!/usr/bin/python
 """
 Test online FTF: confronto FTFM vs baseline.
-
-Singola run:
-    sudo python3 test_online.py --controller ftfm --no-cli --warmup 60 --isolate
-Campagna di confronto (N coppie, ordine alternato ftfm/baseline, poi analisi):
-    sudo python3 test_online.py --pairs 5 --warmup 60 --isolate
-
-REAL_MACS (MAC dei client legittimi, per le metriche del Packet-In Blocker):
-    di default sono letti dagli host Mininet gia' creati e passati al controller
-    PRIMA del suo avvio (la rete viene costruita, ma non avviata, prima del controller).
-    A mano: --real-macs "00:00:00:00:00:01,00:00:00:00:00:02"  (utile solo se la topologia
-    assegna MAC fissi, altrimenti Mininet li genera diversi a ogni run).
-
-File scritti in logs/<controller>/ (prefisso <id> = timestamp della run):
-    meta_<id>.json           parametri, ambiente, affinity reale, switch vittima, coppie di probe, REAL_MACS
-    events_<id>.csv          marker di fase
-    resources_<id>.csv       CPU%/RAM per processo (ResourceMonitor, 0.5 s)
-    cpuacct_<id>.csv         CPU-secondi CUMULATIVI, context switch, steal della VM (1 s)
-    portstats_<id>.csv       contatori di tutte le porte degli switch (carico offerto)
-    setup_<id>.csv           latenza di setup di flow NUOVE (probe a freddo)
-    network_<id>_*.csv       flow rule e ping (NetworkMonitor)
-    ftf_<id>.csv, report_<id>.txt, controller_<id>.log
 """
 import argparse
 import csv
@@ -64,12 +43,11 @@ CONTROLLER_APPS = {
     "baseline": "baseline_controller.py",
 }
 PROFILES = [
-    "aggressive", "moderate", "stealth"
+    "aggressive", "stealth"
 ]
 
 _RTT_RE = re.compile(r'time=([\d.]+) ms')
 _MAC_RE = re.compile(r'^(?:[0-9a-f]{2}:){5}[0-9a-f]{2}$')
-
 
 # ---------------------------------------------------------------------------
 # Utilita'
@@ -139,7 +117,6 @@ def parse_cpus(spec):
 
 
 def plan_cpus(args):
-    """(core controller, core ovs). --isolate: controller su 0, ovs su 1, resto altrove."""
     ctl = parse_cpus(args.controller_cpus) if args.controller_cpus else None
     ovs = parse_cpus(args.ovs_cpus) if args.ovs_cpus else None
     if args.isolate:
@@ -163,9 +140,7 @@ def affinity_masks(proc):
         pass
     return [list(m) for m in sorted(masks)]
 
-
 def host_switch_map(net):
-    """{host: switch a cui e' collegato}, ricavato dai link reali."""
     m = {}
     for h in net.hosts:
         link = h.defaultIntf().link
@@ -174,7 +149,6 @@ def host_switch_map(net):
         other = link.intf2 if link.intf1.node is h else link.intf1
         m[h.name] = other.node.name
     return m
-
 
 def victim_switch_name(topo, sw_of, attacker):
     v = getattr(topo, "victim_dpid", None)
@@ -239,11 +213,6 @@ def build_probe_pairs(switch_names, sw_of, victim, excluded, n_per_group, prng):
 # Strumenti di misura aggiuntivi
 # ---------------------------------------------------------------------------
 class CounterSampler(threading.Thread):
-    """Ogni `interval` s: (1) contatori di TUTTE le porte degli switch (lato root
-    namespace, quindi senza toccare le shell degli host): da qui carico offerto
-    dall'attaccante, traffico benigno consegnato, drop; (2) CPU-secondi cumulativi
-    di ryu/ovs, context switch e tempi di sistema incl. steal. I CPU-secondi
-    cumulativi non dipendono dal campionamento di cpu_percent()."""
     PORT_STATS = ("rx_packets", "rx_bytes", "tx_packets", "tx_bytes", "rx_dropped", "tx_dropped")
 
     def __init__(self, net, procs, port_path, cpu_path, interval=1.0):
@@ -299,14 +268,6 @@ class CounterSampler(threading.Thread):
 
 
 class SetupProbe(threading.Thread):
-    """Latenza di setup di flow NUOVE. Ogni coppia viene sondata con un solo ping ogni
-    `period` s (> hard_timeout): la flow e' scaduta, quindi il primo pacchetto passa dal
-    controller (packet-in + flow-mod, in entrambe le direzioni). ARP e' statico, quindi
-    il tempo misurato e' quello del controller. Gruppi: 'victim' (percorso via switch
-    attaccato) e 'control' (non ci passa): la differenza isola l'effetto della tabella
-    piena dal rumore della VM. Se una flow e' tenuta calda dal replay l'RTT e' ~0.05 ms
-    (si vede e si filtra in analisi)."""
-
     def __init__(self, net, pairs, out_path, period, timeout=2):
         super().__init__(daemon=True)
         self.net, self.pairs, self.period, self.timeout = net, pairs, period, timeout

@@ -1,8 +1,7 @@
 """
 Grafici a partire dai CSV di sweep_ftf_threshold.py e replay_pipeline.py.
 
-Uso:
-    python3 plot_test_curves.py
+$ python3 plot_test_curves.py
 """
 import argparse
 import json

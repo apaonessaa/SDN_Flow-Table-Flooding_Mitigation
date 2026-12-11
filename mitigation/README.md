@@ -17,7 +17,6 @@ LOG_LEVEL=DEBUG
 Launch:
 
 ```bash
-$ set -a
-$ source .env
-$ ryu-manager --verbose --observe-links ftfm_controller.py
+$ set -a && . .env
+$ ryu-manager ftfm_controller.py
 ```

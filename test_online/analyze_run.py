@@ -1,29 +1,6 @@
 #!/usr/bin/env python3
 """
 analyze_run.py - analisi per fase delle run online (baseline o FTFM).
-
-Uso:
-    python analyze_run.py logs/ftfm:1794756082 logs/baseline:1794755441
-        [--thr 0.8] [--gap 5] [--skip 30] [--slow-ms 10] [--old-ping-ts]
-        [--out analysis.csv]
-
-Ogni argomento e' "<cartella>:<run_id>". Legge (se presenti) questi file:
-    meta_<id>.json, events_<id>.csv, network_<id>_flows.csv,
-    network_<id>_latency.csv, resources_<id>.csv, report_<id>.txt (solo FTFM),
-    ftf_<id>.csv (stage dell'attacco).
-
-Il report FTFM deve avere le colonne del controller con lease FTF -> MFR:
-    ftf_run, ftf_pred (FTF eseguita / positiva in QUESTO round), mfr_run (MFR eseguita),
-    ftf_detected (lease attiva a fine round), detection_run (qualsiasi inferenza).
-
-FASI (tutte ricavate da events_<id>.csv e, se c'e', da ftf_<id>.csv):
-    idle    : idle_start      -> benign_start  (nessun traffico)
-    benign  : benign_start+skip -> attack_start (solo traffico benigno; si scartano
-              i primi --skip secondi, dove c'e' il picco di avvio dei replay)
-    prelude : attack_start    -> inizio stage 2 (stima dei timeout, nessun flooding)
-    flood   : inizio stage 2  -> attack_end (la tabella si sta riempiendo)
-    tail    : attack_end      -> traffic_end
-Senza ftf_<id>.csv "prelude" e' vuota e "flood" parte da attack_start.
 """
 import argparse
 import json
@@ -35,22 +12,20 @@ import pandas as pd
 
 NAN = float("nan")
 
-# --- topologia: tenere allineato a TestOnlineTopology -----------------------
 HOST_SWITCH = {}
 for _i in range(1, 7):
-    HOST_SWITCH[f"h{_i}"] = 1      # h1-h6   su s1
+    HOST_SWITCH[f"h{_i}"] = 1
 for _i in range(7, 12):
-    HOST_SWITCH[f"h{_i}"] = 3      # h7-h11  su s3
+    HOST_SWITCH[f"h{_i}"] = 3
 for _i in range(12, 16):
-    HOST_SWITCH[f"h{_i}"] = 2      # h12-h15 su s2
-VICTIM_SWITCH = 2                  # switch attaccato (dpid = numero dello switch)
+    HOST_SWITCH[f"h{_i}"] = 2 
+VICTIM_SWITCH = 2
 
 LAT_PHASES = ("benign", "flood", "tail")
 GROUP_PHASES = ("benign", "flood")
 
 REPORT_NEEDED = {"timestamp", "dpid", "detection_run", "ftf_detected",
                  "ftf_run", "ftf_pred", "mfr_run"}
-
 
 # ---------------------------------------------------------------------------
 # Lettura file
@@ -72,7 +47,6 @@ def _read(path, required, **kw):
             raise ValueError(f"nessuna riga in {path}")
         return None
     return df
-
 
 def load_run(d, rid):
     p = lambda name: os.path.join(d, name)
@@ -99,12 +73,10 @@ def load_run(d, rid):
         rep["timestamp"] = pd.to_numeric(rep["timestamp"], errors="coerce")
     return meta, flows, lat, ev, res, rep, atk
 
-
 # ---------------------------------------------------------------------------
 # Fasi
 # ---------------------------------------------------------------------------
 def attack_stages(atk):
-    """{stage: (ts_start, ts_end)} dal CSV scritto dal worker dell'attacco."""
     stages = {}
     if atk is None or "stage" not in atk.columns:
         return stages
@@ -114,7 +86,6 @@ def attack_stages(atk):
         except (ValueError, KeyError):
             pass
     return stages
-
 
 def get_phases(ev, t_last, stages, skip):
     m, rc = {}, None
@@ -135,7 +106,7 @@ def get_phases(ev, t_last, stages, skip):
     end = m.get("traffic_end", t_last)
     ref = a0
     if 2 in stages and a0 <= stages[2][0] < a1:
-        ref = stages[2][0]                       # inizio reale del flooding
+        ref = stages[2][0] 
     b0 = min(m["benign_start"] + skip, a0)
     ph = {"idle": (m["idle_start"], m["benign_start"]),
           "benign": (b0, a0),
@@ -143,7 +114,6 @@ def get_phases(ev, t_last, stages, skip):
           "flood": (ref, a1),
           "tail": (a1, end)}
     return ph, complete, rc
-
 
 # ---------------------------------------------------------------------------
 # Occupazione della tabella (switch vittima)

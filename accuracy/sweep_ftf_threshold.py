@@ -1,8 +1,7 @@
 """
 Sweep della soglia di decisione di TempBERT-FTF
 
-Uso:
-    python3 sweep_ftf_threshold.py --subdir 2_100 --expected-acc 0.87
+$ python3 sweep_ftf_threshold.py --subdir 2_100 --expected-acc 0.87
 """
 import argparse
 import json
