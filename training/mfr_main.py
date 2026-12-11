@@ -61,8 +61,9 @@ if __name__ == "__main__":
                 storage_path=os.path.join(dataset_model_dir, "tempbert_study.db"),
                 best_params_path=os.path.join(dataset_model_dir, "best_params_tempbert_partial.json"),
             )
-        except RuntimeError:
-            continue
+        except RuntimeError as e:
+            print(e)
+            best_tempBERT_params = None
         if best_tempBERT_params is not None:
             save_best_params_csv(best_tempBERT_params, os.path.join(dataset_model_dir, "best_params_tempbert.csv"))
             tempbert_param_rows.append({"dataset": subdir, **best_tempBERT_params})
