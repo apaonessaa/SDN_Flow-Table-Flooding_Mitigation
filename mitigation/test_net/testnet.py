@@ -11,7 +11,8 @@ from mininet.cli import CLI
 import sys
 import os
 current = os.path.dirname(os.path.realpath(__file__))
-root = os.path.dirname(current)
+parent = os.path.dirname(current)
+root = os.path.dirname(parent)
 sys.path.append(root)
 
 from utils.sim_utils import *
